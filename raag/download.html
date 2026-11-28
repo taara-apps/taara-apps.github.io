@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Download Raag</title>
+  <meta name="description" content="Download Raag, a free music player for GNOME, and install it in a minute. Or build it yourself.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#222226" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="taara.css">
+  <link rel="stylesheet" href="style.css">
+    <script>
+    // Before anything is drawn: the style picked on this site, and a flag for the scripted parts.
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("js");
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch {}
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      root.dataset.shownTheme = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true">
+    <!-- icons, used as <svg><use href="#name"/></svg> -->
+    <symbol id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/>
+    </symbol>
+    <symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <rect x="8" y="8" width="12" height="12" rx="2"/>
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/>
+      <circle cx="12" cy="9.5" r="2.5"/>
+    </symbol>
+    <symbol id="repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 2l3 3-3 3"/>
+      <path d="M4 11V9a4 4 0 0 1 4-4h12"/>
+      <path d="M7 22l-3-3 3-3"/>
+      <path d="M20 13v2a4 4 0 0 1-4 4H4"/>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/>
+      <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>
+    </symbol>
+    <symbol id="code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <symbol id="info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v6M12 7.5v.5"/>
+    </symbol>
+    <symbol id="warning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.3 4.2L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/>
+      <path d="M12 10v4M12 17.5v.5"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="10.5" cy="10.5" r="6.5"/>
+      <path d="M15.5 15.5L20 20"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="28" height="28"> Raag</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="./#features">Features</a></li>
+        <li><a href="download.html" aria-current="page">Download</a></li>
+        <li hidden data-repo-only><a data-repo-link href="#">Source Code</a></li>
+        <li><a href="../">Taara</a></li>
+      </ul>
+      <button class="icon-button theme-toggle" type="button" aria-label="Use dark style" title="Use dark style">
+        <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+        <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+      </button>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap narrow">
+        <span class="eyebrow">Version 0.2.2</span>
+        <h1>Download Raag</h1>
+        <p>For Linux with GNOME 49 or later. Raag is free, and always will be.</p>
+        <div class="actions left" hidden data-repo-only>
+          <a class="button primary" data-repo-link data-repo-path="/releases/latest" href="#"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download Raag</a>
+          <a class="button" data-repo-link href="#"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source Code</a>
+        </div>
+        <ul class="requirements">
+          <li><b>GNOME 49 or later</b><span>Fedora 43, Ubuntu 26.04, Debian testing, Arch or openSUSE Tumbleweed.</span></li>
+          <li><b>A 64-bit PC</b><span>The ready-built app is for x86_64. On other computers, build it yourself.</span></li>
+          <li><b>About 6 MB</b><span>It uses the GTK, libadwaita and GStreamer your system already has.</span></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="wrap narrow dl-main">
+      <section class="dl-section" id="install" aria-labelledby="install-title">
+        <h2 id="install-title">Install</h2>
+        <p class="intro">It takes a minute, installs for you only, and needs no administrator password.</p>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Download the app</h3>
+              <p>Get <code>raag-0.2.2-x86_64-linux.tar.gz</code><span hidden data-repo-only> from the <a data-repo-link data-repo-path="/releases/latest" href="#">latest release</a></span>.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Install it</h3>
+              <p>In a terminal, from the folder you saved it to:</p>
+              <pre><code>tar xf raag-*-x86_64-linux.tar.gz
+cd raag-*-x86_64-linux
+./install.sh</code></pre>
+              <p>It puts Raag in your home folder, in <code>~/.local</code>.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Open Raag</h3>
+              <p>Find Raag among your apps. It reads your Music folder the first time it starts.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="callout">
+          <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
+          <p>Raag plays through your system’s GStreamer. For AAC (<code>.m4a</code>) files and the list of outputs, install the plugins and tools below for your distribution.</p>
+        </div>
+
+        <h3 id="plugins">The plugins it plays with</h3>
+        <p><b>Fedora</b></p>
+        <pre><code>sudo dnf install gstreamer1-plugins-good gstreamer1-plugin-libav pipewire-utils</code></pre>
+        <p><b>Ubuntu and Debian</b></p>
+        <pre><code>sudo apt install gstreamer1.0-plugins-good gstreamer1.0-libav pipewire-bin</code></pre>
+        <p><b>Arch Linux, Manjaro and EndeavourOS</b></p>
+        <pre><code>sudo pacman -S --needed gst-plugins-good gst-libav pipewire</code></pre>
+        <p><b>openSUSE Tumbleweed</b></p>
+        <pre><code>sudo zypper install gstreamer-plugins-good gstreamer-plugins-libav pipewire-tools</code></pre>
+
+        <h3 id="flatpak">As a Flatpak</h3>
+        <p>Each release also has <code>raag-0.2.2.flatpak</code>, which brings everything with it, including what YouTube Music needs:</p>
+        <pre><code>flatpak install --user raag-0.2.2.flatpak</code></pre>
+        <p>If Flatpak asks to add Flathub for the GNOME runtime, say yes.</p>
+
+        <h3 id="update">Update</h3>
+        <p>Download the new version and install it the same way. Your library, favourites, playlists and settings stay as they are.</p>
+
+        <h3 id="uninstall">Uninstall</h3>
+        <p>From the folder you installed it from:</p>
+        <pre><code>./uninstall.sh</code></pre>
+        <p>Your library and settings stay, so installing again picks up where you left off. Your music files are never touched.</p>
+      </section>
+
+      <section class="dl-section" id="build" aria-labelledby="build-title">
+        <h2 id="build-title">Build It Yourself</h2>
+        <p class="intro">Raag is free software: you can read, change and share its code under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL</a>, version 3 or later. It’s written in Rust, and the first build takes a few minutes.</p>
+        <h3 id="build-needs">What you need</h3>
+        <p>libadwaita 1.8 or later, GTK 4, GStreamer with the base and good plugins, Blueprint, and Rust 1.96 or later. On Fedora:</p>
+        <pre><code>sudo dnf install git gcc rust cargo blueprint-compiler gtk4-devel libadwaita-devel gstreamer1-devel \
+    gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugin-libav pipewire-utils</code></pre>
+        <p>The <a href="https://github.com/taara-apps/raag#build-from-source">README</a> lists the packages for Ubuntu, Debian, Arch and openSUSE. If your distribution’s Rust is older, install it with <a href="https://rustup.rs">rustup</a>.</p>
+
+        <h3 id="build-install">Build and install</h3>
+        <pre><code><span hidden data-repo-only>git clone <span data-repo-url></span>.git
+cd raag
+</span>cargo run --release          # try it without installing
+./scripts/install-local.sh   # install for your user</code></pre>
+        <p>To update, get the latest code and run <code>./scripts/install-local.sh</code> again.</p>
+
+        <h3 id="packagers">For distributions</h3>
+        <p>Raag builds and installs with Meson, which runs Cargo:</p>
+        <pre><code>meson setup _build --prefix=/usr
+meson compile -C _build
+meson install -C _build</code></pre>
+      </section>
+
+      <section class="dl-section" id="troubleshooting" aria-labelledby="trouble-title">
+        <h2 id="trouble-title">If Something’s Not Right</h2>
+        <div class="faq">
+          <details>
+            <summary>It says my GNOME is too old <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div><p>Raag needs libadwaita 1.8, which came with GNOME 49. Fedora 42, Ubuntu 24.04, Debian 13 and openSUSE Leap 16 are too old for the ready-built app; the Flatpak works on them, because it brings its own GNOME.</p></div>
+          </details>
+          <details>
+            <summary>Some songs don’t play <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div><p>AAC (<code>.m4a</code>) files need GStreamer’s libav plugin. Install the plugins for your distribution, listed under <a href="#plugins">Install</a>, then start Raag again.</p></div>
+          </details>
+          <details>
+            <summary>My songs don’t show up in the GNOME search <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div><p>GNOME looks for search providers when you log in, so log out and back in once after installing. With the Flatpak, also turn on Raag in <b>Settings → Search</b>.</p></div>
+          </details>
+          <details>
+            <summary>No lyrics show for a song <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div><p>Raag starts offline. Put a <code>.lrc</code> file with the same name next to the song, or turn off <b>Work Offline</b> in <b>Preferences → Online</b> so Raag can look the lyrics up.</p></div>
+          </details>
+          <details>
+            <summary>The list of outputs is empty <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div><p>The Audio Output panel asks PipeWire which outputs there are, with <code>pactl</code> or <code>pw-dump</code>. Install PipeWire’s tools for your distribution, listed under <a href="#plugins">Install</a>.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="dl-section" id="release-notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">What’s New</h2>
+        <article class="release">
+          <header>
+            <h3>Raag 0.2.2</h3>
+            <time datetime="2026-11-22">November 22, 2026</time>
+          </header>
+          <p>Sign in to YouTube Music with a cookies file.</p>
+          <ul>
+            <li>Choose a cookies file exported from music.youtube.com to sign in, for a browser Raag can’t read or when Raag runs as a Flatpak.</li>
+          </ul>
+        </article>
+        <article class="release">
+          <header>
+            <h3>Raag 0.2.1</h3>
+            <time datetime="2026-11-22">November 22, 2026</time>
+          </header>
+          <p>A bug fix for the Flatpak.</p>
+          <ul>
+            <li>Downloading from YouTube Music works again in the Flatpak.</li>
+          </ul>
+        </article>
+        <article class="release">
+          <header>
+            <h3>Raag 0.2</h3>
+            <time datetime="2026-11-21">November 21, 2026</time>
+          </header>
+          <p>A new Home, playlists you can share, and a faster, lighter app.</p>
+          <ul>
+            <li>Home is planned fresh on each visit: picks for right now, a line from a song you love, and shelves that learn from what you play.</li>
+            <li>Playlists are standard .m3u8 files, and you can export them.</li>
+            <li>Add songs to several playlists at once, with a tick for each.</li>
+            <li>Edit a song’s or album’s details and cover, with Undo.</li>
+            <li>Drop music on the window to add it to your library.</li>
+            <li>Find songs, albums and artists from the GNOME search.</li>
+            <li>Replay Gain, a volume slider in the player, and it keeps playing in the background.</li>
+            <li>Select several songs or albums to play or add them together.</li>
+            <li>Smooth motion that respects reduced motion, and more of the app works from the keyboard.</li>
+          </ul>
+        </article>
+        <article class="release">
+          <header>
+            <h3>Raag 0.1</h3>
+            <time datetime="2026-11-13">November 13, 2026</time>
+          </header>
+          <p>The first release.</p>
+          <ul>
+            <li>Your music library with albums, artists, favourites, playlists and mixes that learn what you like.</li>
+            <li>Lyrics in time with the song, with Punjabi and Hindi also shown in Latin letters.</li>
+            <li>Search that forgives typos and looks inside lyrics.</li>
+            <li>Optional YouTube Music: search, stream and download, with or without an account.</li>
+          </ul>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <p class="byline"><img src="icon.svg" alt="" width="24" height="24"> Raag</p>
+          <p>Play your music. A music player for GNOME by Nave Kuhar, part of Taara.</p>
+          <p>Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL</a>, version 3 or later.</p>
+        </div>
+        <nav aria-labelledby="f-learn">
+          <h2 id="f-learn">Learn</h2>
+          <ul>
+            <li><a href="./#features">Features</a></li>
+            <li><a href="./#tour">A Look Around</a></li>
+            <li><a href="./#faq">Questions</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="f-get">
+          <h2 id="f-get">Get Raag</h2>
+          <ul>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="download.html#build">Build It Yourself</a></li>
+            <li><a href="download.html#release-notes">What’s New</a></li>
+            <li hidden data-repo-only><a data-repo-link href="#">Source Code</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Thanks to</h2>
+          <ul>
+            <li><a href="https://lrclib.net">LRCLIB</a></li>
+            <li><a href="https://gstreamer.freedesktop.org">GStreamer</a></li>
+            <li><a href="https://www.gnome.org">The GNOME project</a></li>
+          </ul>
+        </div>
+      </div>
+      <a class="taara-band" href="../">
+        <span class="taara-logo"><img src="taara-mark.svg" alt="" width="40" height="40"><img src="taara-wordmark-on-dark.svg" alt="Taara" width="98" height="32"></span>
+        <span>Small, focused apps for the GNOME desktop. Raag is one of them.</span>
+      </a>
+      <div class="footer-bottom">
+        <p>© 2026 Nave Kuhar</p>
+        <div class="appearance" role="radiogroup" aria-labelledby="style-label">
+          <span id="style-label">Style</span>
+          <span class="segmented">
+            <label><input type="radio" name="theme" value="system" checked> System</label>
+            <label><input type="radio" name="theme" value="light"> Light</label>
+            <label><input type="radio" name="theme" value="dark"> Dark</label>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

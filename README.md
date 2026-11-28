@@ -7,12 +7,11 @@ The website for Taara, a family of small open source apps for GNOME. It is a pla
 | Path | What it is |
 | --- | --- |
 | `index.html` | Home page: hero, apps, principles, try Raag, contribute |
-| `raag/index.html` | Raag's app page |
+| `raag/` | Raag's site: home and download pages, with the same styles as Din's site (its own copy) |
 | `din/` | Din's site, copied from `docs/` in Din's repository (it has its own styles) |
 | `assets/css/site.css` | Page layout and website-only tokens |
 | `assets/js/theme.js` | Light and dark style toggle (follows the system until the visitor picks one) |
 | `assets/icons/` | Draft icons for the planned apps |
-| `assets/screenshots/` | Raag screenshots, copied from the Raag repo |
 | `taara-brand/` | The brand kit. Colours come from `tokens.css`, logos and the Raag icon are used straight from here |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
@@ -33,4 +32,4 @@ Then open http://localhost:8000.
 
 ## Adding an app
 
-Copy an `<article class="app-card">` block in `index.html`, and for an app page copy `raag/` to a new folder and change the text, icon and links.
+Copy an `<article class="app-card">` block in `index.html`, and for an app's site copy `raag/` to a new folder and change the text, icon and links.
