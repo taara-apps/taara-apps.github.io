@@ -291,12 +291,3 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--dusk); outline-
   .nav-link { padding: 11px 8px; }
   .site-footer { margin-top: 60px; }
 }
-
-/* Screenshots in the style the page is shown in (theme.js sets data-theme). */
-.shot-dark { display: none; }
-[data-theme="dark"] .shot-light { display: none; }
-[data-theme="dark"] .shot-dark { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .shot-light { display: none; }
-  :root:not([data-theme]) .shot-dark { display: block; }
-}
