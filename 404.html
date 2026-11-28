@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page Not Found — Taara</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#222226" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/assets/taara-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/taara.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/family.css">
+  <script>
+    // Before anything is drawn: the style picked on this site, and a flag for the scripted parts.
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("js");
+      let theme = null;
+      try { theme = localStorage.getItem("theme"); } catch {}
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      root.dataset.shownTheme = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
+  <script src="/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true">
+    <!-- icons, used as <svg><use href="#name"/></svg>
+
+  <header class="topbar">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/"><span class="taara-logo"><img src="/assets/taara-mark.svg" alt="" width="28" height="28"><img class="logo-light" src="/assets/taara-wordmark.svg" alt="Taara" width="74" height="24"><img class="logo-dark" src="/assets/taara-wordmark-on-dark.svg" alt="Taara" width="74" height="24"></span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#apps">Apps</a></li>
+        <li><a href="/din/">Din</a></li>
+        <li><a href="/raag/">Raag</a></li>
+        <li><a href="https://github.com/taara-apps">GitHub</a></li>
+      </ul>
+      <button class="icon-button theme-toggle" type="button" aria-label="Use dark style" title="Use dark style">
+        <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+        <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+      </button>
+      <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main" class="lost">
+    <div class="wrap narrow">
+      <p class="big" aria-hidden="true">404</p>
+      <h1>Page Not Found</h1>
+      <p>There’s nothing at this address. It may have moved, or there may be a typo in it.</p>
+      <div class="actions">
+        <a class="button primary" href="/">Go to Taara</a>
+        <a class="button" href="/din/">Din</a>
+        <a class="button" href="/raag/">Raag</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-bottom">
+        <p>© 2026 Nave Kuhar</p>
+        <div class="appearance" role="radiogroup" aria-labelledby="style-label">
+          <span id="style-label">Style</span>
+          <span class="segmented">
+            <label><input type="radio" name="theme" value="system" checked> System</label>
+            <label><input type="radio" name="theme" value="light"> Light</label>
+            <label><input type="radio" name="theme" value="dark"> Dark</label>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
