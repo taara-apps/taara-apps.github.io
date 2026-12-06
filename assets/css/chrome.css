@@ -1,0 +1,85 @@
+/* Shared chrome: the header, footer, buttons and badges every page of the site uses.
+   Pages with their own stylesheet (Din) load this after it. */
+:root { --accent-bg: #1c71d8; --on-accent: #ffffff; --ember-hover: #9c3700; }
+[data-theme="dark"] { --ember-hover: #ffbe6f; }
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  padding: 11px 18px; border-radius: var(--radius-sm);
+  background: var(--accent-bg); color: var(--on-accent); font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; color: var(--on-accent); }
+
+
+.container { max-width: 1152px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* Header */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding-top: 12px; padding-bottom: 12px;
+}
+.brand-link { display: flex; align-items: center; min-height: 44px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.nav-link {
+  color: var(--ink); text-decoration: none; font-weight: 700;
+  padding: 11px 12px; border-radius: var(--radius-sm);
+}
+.nav-link:hover { color: var(--ink); background: var(--surface-300); }
+.nav-github {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--ink); background: var(--surface-300); text-decoration: none; font-weight: 700;
+  padding: 11px 18px; border-radius: var(--radius-sm);
+}
+.nav-github:hover { color: var(--ink); background: var(--border); }
+.theme-toggle {
+  width: 44px; height: 44px; border: 0; border-radius: var(--radius-pill);
+  background: var(--surface-300); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { background: var(--border); }
+.theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* Buttons (pills) */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 24px;
+  border-radius: var(--radius-pill); font-weight: 700; text-decoration: none;
+}
+.btn-star { background: var(--star); color: var(--night); }
+.btn-star:hover { color: var(--night); background: #f8e45c; }
+.btn-outline-dark { border: 1px solid #77767b; color: #ffffff; }
+.btn-outline-dark:hover { color: #ffffff; border-color: #deddda; }
+.btn-accent { background: var(--accent-bg); color: var(--on-accent); }
+.btn-accent:hover { color: var(--on-accent); background: #1a5fb4; }
+.btn-neutral { background: var(--surface-300); color: var(--ink); }
+.btn-neutral:hover { color: var(--ink); background: var(--border); }
+
+.badge {
+  font-size: 12px; line-height: 16px; font-weight: 700;
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  background: var(--surface-300); color: var(--ink); white-space: nowrap;
+}
+.badge-star { background: var(--star-tint); }
+
+/* Footer */
+.site-footer { margin-top: 96px; background: var(--surface-300); }
+.footer-inner {
+  padding-top: 36px; padding-bottom: 36px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+}
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-brand p { font-size: 12px; line-height: 16px; color: var(--ink-muted); }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.footer-nav a { padding: 11px 12px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.footer-nav a:hover { color: var(--ember); }
+
+
+.site-header .nav { min-height: 0; }
+.site-header { font-size: 15px; line-height: 22px; }
+.site-header a, .site-footer a { font-family: var(--font-sans); }
+/* Din's own buttons, shaped like the site's */
+.button { min-height: 44px; padding: 0 24px; }
+.button.primary { background: var(--accent-bg); color: var(--on-accent); filter: none; }
+.button.primary:hover { background: #1a5fb4; color: var(--on-accent); filter: none; }
+@media (max-width: 720px) { .container { padding-left: 16px; padding-right: 16px; } }
