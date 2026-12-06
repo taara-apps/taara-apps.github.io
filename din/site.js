@@ -10,7 +10,6 @@
 const REPO = "https://github.com/taara-apps/din";
 
 const root = document.documentElement;
-const darkQuery = matchMedia("(prefers-color-scheme: dark)");
 const icon = (name, cls = "icon") =>
   `<svg class="${cls}" aria-hidden="true"><use href="#${name}"/></svg>`;
 
@@ -25,62 +24,21 @@ const icon = (name, cls = "icon") =>
 }
 
 // -- light and dark ---------------------------------------------------------------------
-// The choice ("system", "light" or "dark") is kept in this browser only.
-function storedTheme() {
-  try {
-    const t = localStorage.getItem("theme");
-    return t === "light" || t === "dark" ? t : "system";
-  } catch {
-    return "system";
-  }
-}
-
-function applyTheme(choice) {
-  if (choice === "system") delete root.dataset.theme;
-  else root.dataset.theme = choice;
-  const shown = choice === "system" ? (darkQuery.matches ? "dark" : "light") : choice;
+// The choice itself (and the toggle in the header) is the whole site's: assets/js/theme.js.
+// Here we only keep the screenshots and the browser's colour in step with it.
+function syncTheme() {
+  const shown = root.dataset.theme === "dark" ? "dark" : "light";
   root.dataset.shownTheme = shown;
-  // Screenshots: <source media="(prefers-color-scheme: dark)"> only follows the system,
-  // so rewrite that part of the query to follow the choice.
-  const forced = {system: null, dark: "(min-width: 0px)", light: "(max-width: 0px)"}[choice];
+  // <source media="(prefers-color-scheme: dark)"> only follows the system, so rewrite
+  // that part of the query to follow the site's choice.
+  const forced = shown === "dark" ? "(min-width: 0px)" : "(max-width: 0px)";
   for (const source of document.querySelectorAll("source[data-media], source[media*='prefers-color-scheme']")) {
     source.dataset.media ??= source.media;
-    source.media = forced ? source.dataset.media.replace("(prefers-color-scheme: dark)", forced) : source.dataset.media;
+    source.media = source.dataset.media.replace("(prefers-color-scheme: dark)", forced);
   }
-  for (const meta of document.querySelectorAll("meta[name='theme-color']")) {
-    meta.dataset.media ??= meta.media;
-    meta.media = forced ? "all" : meta.dataset.media;
-    if (forced) meta.content = shown === "dark" ? "#222226" : "#fafafb";
-    else meta.content = meta.dataset.media.includes("dark") ? "#222226" : "#fafafb";
-  }
-  const toggle = document.querySelector(".theme-toggle");
-  if (toggle) {
-    const label = shown === "dark" ? "Use light style" : "Use dark style";
-    toggle.setAttribute("aria-label", label);
-    toggle.title = label;
-  }
-  for (const input of document.querySelectorAll("input[name='theme']")) input.checked = input.value === choice;
   refreshLightbox();
 }
-
-function chooseTheme(choice) {
-  try {
-    if (choice === "system") localStorage.removeItem("theme");
-    else localStorage.setItem("theme", choice);
-  } catch { /* not kept: fine */ }
-  applyTheme(choice);
-}
-
-document.querySelector(".theme-toggle")?.addEventListener("click", () => {
-  const shown = root.dataset.shownTheme;
-  const next = shown === "dark" ? "light" : "dark";
-  // Back to following the system when that's what it would show anyway.
-  chooseTheme((darkQuery.matches ? "dark" : "light") === next ? "system" : next);
-});
-for (const input of document.querySelectorAll("input[name='theme']")) {
-  input.addEventListener("change", () => chooseTheme(input.value));
-}
-darkQuery.addEventListener("change", () => applyTheme(storedTheme()));
+new MutationObserver(syncTheme).observe(root, {attributes: true, attributeFilter: ["data-theme"]});
 
 // -- menu on narrow screens -------------------------------------------------------------
 {
@@ -384,5 +342,5 @@ if (demo) startDemo(demo);
   }
 }
 
-applyTheme(storedTheme());
+syncTheme();
 })();

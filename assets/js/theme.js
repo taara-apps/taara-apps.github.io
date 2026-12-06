@@ -23,6 +23,30 @@
     }
   }
 
+  // The new style spreads out from the toggle like a light coming on
+  // (or going out), using the browser's view transitions. Browsers without
+  // them, and visitors who asked for less motion, just get a soft colour fade.
+  function fade(next, btn) {
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm) { apply(); return; }
+    if (!document.startViewTransition) {
+      root.classList.add("theme-fading");
+      apply();
+      window.setTimeout(function () { root.classList.remove("theme-fading"); }, 600);
+      return;
+    }
+    var r = btn.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    var t = document.startViewTransition(apply);
+    t.ready.then(function () {
+      root.animate(
+        { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
+        { duration: 900, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    });
+  }
+
   apply();
 
   if (mq) {
@@ -39,7 +63,7 @@
     btn.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       try { localStorage.setItem(KEY, next); } catch (e) {}
-      apply();
+      fade(next, btn);
     });
   });
 })();
