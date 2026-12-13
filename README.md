@@ -1,6 +1,6 @@
 # Taara website
 
-The website for Taara, a family of small open source apps for GNOME. It is a plain static site: HTML, one stylesheet and one small script. There is no build step.
+The website for Taara, a family of small open source apps for GNOME and the web. It is a plain static site: HTML, one stylesheet and one small script. There is no build step.
 
 ## Layout
 
@@ -9,9 +9,10 @@ The website for Taara, a family of small open source apps for GNOME. It is a pla
 | `index.html` | Home page: hero, apps, principles, try Raag, contribute |
 | `raag/` | Raag's site: home and download pages, with the same styles as Din's site (its own copy) |
 | `din/` | Din's site, copied from `docs/` in Din's repository (it has its own styles) |
+| `peti/` | Peti's overview page, using the shared Taara styles |
 | `assets/css/site.css` | Page layout and website-only tokens |
 | `assets/js/theme.js` | Light and dark style toggle (follows the system until the visitor picks one) |
-| `assets/icons/` | Draft icons for the planned apps |
+| `assets/icons/` | App icons used on the home page |
 | `taara-brand/` | The brand kit. Colours come from `tokens.css`, logos and the Raag icon are used straight from here |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
