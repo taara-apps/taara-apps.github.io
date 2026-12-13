@@ -9,7 +9,7 @@ The website for Taara, a family of small open source apps for GNOME and the web.
 | `index.html` | Home page: hero, apps, principles, try Raag, contribute |
 | `raag/` | Raag's site: home and download pages, with the same styles as Din's site (its own copy) |
 | `din/` | Din's site, copied from `docs/` in Din's repository (it has its own styles) |
-| `peti/` | Peti's overview page, using the shared Taara styles |
+| `apps/peti/` | Peti's overview page, using the shared Taara styles |
 | `assets/css/site.css` | Page layout and website-only tokens |
 | `assets/js/theme.js` | Light and dark style toggle (follows the system until the visitor picks one) |
 | `assets/icons/` | App icons used on the home page |
