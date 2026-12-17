@@ -395,6 +395,7 @@ td kbd + kbd { margin-left: 3px; }
 .requirements span { color: var(--muted); font-size: 0.95rem; }
 .release { border-radius: var(--radius-surface); background: var(--card); box-shadow: var(--shadow-1), 0 0 0 1px var(--edge); padding: 24px; }
 .release header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; }
+.release + .release { margin-top: 16px; }
 .release h3 { font-size: 1.3rem; margin: 0; }
 .release time { color: var(--muted); }
 .release ul { margin: 0; padding-left: 1.2em; }
