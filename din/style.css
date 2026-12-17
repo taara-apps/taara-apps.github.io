@@ -24,7 +24,7 @@
   --button-hover: var(--fill-hover);
   --shadow: var(--shadow-1), 0 0 0 1px var(--edge);
   --shadow-sm: var(--shadow-1), 0 0 0 1px var(--edge);
-  --topbar: color-mix(in srgb, var(--surface-100) 85%, transparent);
+  --topbar: var(--surface-100);
   /* calendar colours, only for the quick-add demo's events: in Din they mean "which calendar"
      (the person's calendars, from Din's palette). Nothing else on the site uses them. */
   --blue: #3584e4; --green: #2ec27e; --yellow: #e5a50a; --orange: #e66100;
@@ -110,8 +110,6 @@ kbd {
 .topbar {
   position: sticky; top: 0; z-index: 20;
   background: var(--topbar);
-  backdrop-filter: saturate(180%) blur(12px);
-  -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--line);
   padding-top: env(safe-area-inset-top);
 }
@@ -229,9 +227,9 @@ html:not(.js) .tabpanel + .tabpanel { margin-top: 48px; }
 .added { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
 .added li {
   display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; padding: 10px 14px;
-  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-box); animation: fade var(--motion) var(--ease);
+  background: var(--card); border-radius: var(--radius-box); box-shadow: var(--shadow-1), 0 0 0 1px var(--edge); animation: fade var(--motion) var(--ease);
 }
-.added li::before { content: ""; grid-row: span 2; width: 4px; align-self: stretch; border-radius: 2px; background: var(--dot, var(--blue)); }
+.added li::before { content: ""; grid-row: span 2; width: 10px; height: 10px; align-self: start; margin-top: 6px; border-radius: var(--radius-pill); background: var(--dot, var(--blue)); }
 .added b { color: var(--strong); font-size: 0.97rem; }
 .added span { color: var(--muted); font-size: 0.88rem; }
 
@@ -433,14 +431,15 @@ html:not(.js) .appearance, html:not(.js) .theme-toggle, html:not(.js) .qa-demo {
   width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
   background: transparent; color: #ffffff;
 }
-.lightbox::backdrop { background: rgb(0 0 0 / 75%); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.lightbox::backdrop { background: rgb(0 0 0 / 85%); }
 .lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: fade var(--motion) var(--ease); }
 .lightbox-bar { display: flex; justify-content: flex-end; padding: calc(12px + env(safe-area-inset-top)) 16px 0; }
 .lightbox .icon-button { background: var(--inkline); color: #ffffff; }
 .lightbox .icon-button:hover { background: #000000; }
 .lightbox figure { margin: 0; padding: 12px 20px; display: grid; place-items: center; min-height: 0; }
 .lightbox img { max-width: 100%; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); object-fit: contain; border-radius: var(--radius-box); box-shadow: var(--shadow-3); }
-.lightbox p { margin: 0 auto; padding: 0 20px calc(20px + env(safe-area-inset-bottom)); max-width: 760px; text-align: center; font-size: 0.95rem; text-shadow: 0 1px 3px rgb(0 0 0 / 63%); }
+.lightbox p { margin: 0 auto; padding: 0 20px calc(20px + env(safe-area-inset-bottom)); max-width: 760px; text-align: center; font-size: 0.95rem; }
+.lightbox p:not(:empty) { width: fit-content; max-width: min(760px, calc(100% - 40px)); margin-bottom: calc(20px + env(safe-area-inset-bottom)); padding: 8px 16px; border-radius: var(--radius-box); background: var(--inkline); }
 
 /* -- appearing on scroll -- */
 @media (prefers-reduced-motion: no-preference) {
