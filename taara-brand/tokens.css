@@ -31,12 +31,12 @@
   --window: #f1f3f5;
   --view: #ffffff;
   --fill: #e5e8eb;
-  --fill-hover: #d6d9dd;
+  --fill-hover: color-mix(in srgb, var(--fill) 93%, var(--accent));  /* fill with the 7 % hover tint */
   --text: #182431;
   --text-secondary: #5b6672;
   --separator: #e3e6ea;
   --accent: #241f31;
-  --accent-hover: #3d3846;
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, var(--on-accent));
   --on-accent: #ffffff;
   --accent-text: #241f31;
   --hover: rgba(36, 31, 49, 0.07);
@@ -61,13 +61,12 @@
   --ink-muted: var(--text-secondary);
   --accent-bg: var(--accent);
 
-  /* Brand art (hero, logos) */
+  /* Brand art (hero, logos): the night panel is the ink token in both styles,
+     the star is the star token. Inkline is the dark pill of tooltips and toasts. */
   --night: #241f31;
+  --inkline: #2b2a33;
   --sky: var(--night);
   --star: #f5c211;
-  --star-tint: #fcf3cf;
-  --ember: #c64600;
-  --dusk: #1a5fb4;
   --success: #1b8553;
   --error: #c01c28;
 }
@@ -75,12 +74,12 @@
   --window: #000000;
   --view: #1c1c1e;
   --fill: #2e2e2e;
-  --fill-hover: #3a3a3a;
+  --fill-hover: color-mix(in srgb, var(--fill) 90%, var(--accent));  /* fill with the 10 % hover tint */
   --text: #ffffff;
   --text-secondary: #a3a3a3;
   --separator: #333333;
   --accent: #deddda;
-  --accent-hover: #c9c8c5;
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, var(--on-accent));
   --on-accent: #241f31;
   --accent-text: #deddda;
   --hover: rgba(222, 221, 218, 0.10);
@@ -94,10 +93,6 @@
   --shadow-1: 0 6px 18px -4px rgba(0, 0, 0, 0.63);
   --shadow-2: 0 12px 36px -8px rgba(0, 0, 0, 0.63);
   --shadow-3: 0 18px 54px -12px rgba(0, 0, 0, 0.63);
-  --sky: #3d3846;
-  --star-tint: #3a3420;
-  --ember: #ffa348;
-  --dusk: #62a0ea;
   --success: #8ff0a4;
   --error: #ff7b63;
 }
@@ -106,12 +101,12 @@
     --window: #000000;
     --view: #1c1c1e;
     --fill: #2e2e2e;
-    --fill-hover: #3a3a3a;
+    --fill-hover: color-mix(in srgb, var(--fill) 90%, var(--accent));  /* fill with the 10 % hover tint */
     --text: #ffffff;
     --text-secondary: #a3a3a3;
     --separator: #333333;
     --accent: #deddda;
-    --accent-hover: #c9c8c5;
+    --accent-hover: color-mix(in srgb, var(--accent) 88%, var(--on-accent));
     --on-accent: #241f31;
     --accent-text: #deddda;
     --hover: rgba(222, 221, 218, 0.10);
@@ -125,10 +120,6 @@
     --shadow-1: 0 6px 18px -4px rgba(0, 0, 0, 0.63);
     --shadow-2: 0 12px 36px -8px rgba(0, 0, 0, 0.63);
     --shadow-3: 0 18px 54px -12px rgba(0, 0, 0, 0.63);
-    --sky: #3d3846;
-    --star-tint: #3a3420;
-    --ember: #ffa348;
-    --dusk: #62a0ea;
     --success: #8ff0a4;
     --error: #ff7b63;
   }

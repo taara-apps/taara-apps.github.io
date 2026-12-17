@@ -2,19 +2,15 @@
    come from taara-brand/tokens.css; this file adds the page layout. */
 
 :root, [data-theme="light"] {
-  --placeholder: #c0bfbc;
-  --deep: #241f31;
+  --placeholder: var(--field-edge);
+  --deep: var(--text);
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --placeholder: #5e5c64;
-  --deep: #ffffff;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --placeholder: #5e5c64;
-    --deep: #ffffff;
     color-scheme: dark;
   }
 }
@@ -115,8 +111,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* On the night hero the main action is a light pill: ink, not colour */
 .btn-star { background: #ffffff; color: var(--night); }
 .btn-star:hover { color: var(--night); background: #deddda; }
-.btn-outline-dark { border: 1px solid #9a9996; color: #ffffff; }
-.btn-outline-dark:hover { color: #ffffff; border-color: #ffffff; background: rgba(255, 255, 255, 0.10); }
+/* On night: the dark style's tokens (edge, hover and tint of the light ink) */
+.btn-outline-dark { border: 1px solid #77767f; color: #ffffff; }
+.btn-outline-dark:hover { color: #ffffff; border-color: #deddda; background: rgba(222, 221, 218, 0.10); }
 .btn-accent { background: var(--accent); color: var(--on-accent); }
 .btn-accent:hover { color: var(--on-accent); background: var(--accent-hover); }
 .btn-neutral { background: var(--fill); color: var(--ink); }
@@ -134,14 +131,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .hero {
   position: relative; overflow: hidden; background: var(--sky);
   border-radius: var(--radius-surface); padding: 96px 48px 108px; color: #ffffff;
+  box-shadow: 0 0 0 1px var(--edge);
 }
 .hero-star {
   position: absolute; right: -240px; bottom: -240px; width: 520px; height: 520px;
   border-radius: var(--radius-pill); background: var(--star);
-}
-.hero-ember {
-  position: absolute; right: 252px; bottom: 312px; width: 48px; height: 48px;
-  border-radius: var(--radius-pill); background: #ffa348;
 }
 .hero-body { position: relative; max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
 .hero .eyebrow { color: var(--star); }
@@ -240,10 +234,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   position: absolute; left: -200px; bottom: -200px; width: 440px; height: 440px;
   border-radius: var(--radius-pill); background: var(--star);
 }
-.showcase-ember {
-  position: absolute; left: 236px; bottom: 260px; width: 40px; height: 40px;
-  border-radius: var(--radius-pill); background: #ffa348;
-}
 .window {
   position: relative; width: 100%; max-width: 960px;
   border-radius: 12px 12px 0 0; overflow: hidden;
@@ -298,15 +288,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .title-1 { font-size: 28px; line-height: 34px; }
   .hero { padding: 48px 24px 160px; }
   .hero-star { right: -200px; bottom: -330px; }
-  .hero-ember { right: 120px; bottom: 96px; width: 36px; height: 36px; }
-  .hero-text { font-size: 17px; line-height: 26px; }
+    .hero-text { font-size: 17px; line-height: 26px; }
   .section, .about-split { padding-top: 60px; }
   .app-grid, .principle-grid, .feature-grid { grid-template-columns: 1fr; }
   .app-card { padding: 24px; }
   .try { padding: 24px; }
   .showcase { padding: 36px 16px 0; }
-  .showcase-ember { left: 150px; bottom: 210px; }
-  .app-hero-summary { font-size: 21px; line-height: 28px; }
+    .app-hero-summary { font-size: 21px; line-height: 28px; }
   .nav-link { padding: 11px 8px; }
   .site-footer { margin-top: 60px; }
 }
@@ -343,8 +331,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .compare-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .compare:not(.is-live) .compare-top, .compare:not(.is-live) .compare-label, .compare:not(.is-live) input { display: none; }
 .compare-top { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.compare-stage::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 18px rgba(255,255,255,.55); pointer-events: none; }
-.compare-label { position: absolute; top: 12px; padding: 4px 10px; border-radius: var(--radius-pill); background: rgba(36,31,49,.78); color: #fff; font-size: 12px; font-weight: 600; pointer-events: none; }
+.compare-stage::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #ffffff; box-shadow: 0 0 18px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.compare-label { position: absolute; top: 12px; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--inkline); color: #ffffff; font-size: 12px; font-weight: 600; pointer-events: none; }
 .compare-label-top { left: 12px; }
 .compare-label-base { right: 12px; }
 .compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
@@ -362,7 +350,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Screenshots sit on the page by themselves: rounded, with a soft shadow, no frame (as on Din's pages) */
 :root { --shot-shadow: var(--shadow-1); }
 .showcase { background: none; overflow: visible; padding: 0; border-radius: 0; }
-.showcase-star, .showcase-ember { display: none; }
+.showcase-star { display: none; }
 .window { border-radius: var(--radius-medium); box-shadow: var(--shot-shadow), 0 0 0 1px var(--edge); }
 .screenshot { border: 0; border-radius: var(--radius-box); box-shadow: var(--shot-shadow), 0 0 0 1px var(--edge); }
 .compare-stage { border: 0; box-shadow: var(--shot-shadow), 0 0 0 1px var(--edge); }

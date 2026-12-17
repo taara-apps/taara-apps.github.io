@@ -2,7 +2,7 @@
   <g transform="scale(0.5)">
   <clipPath id="t"><rect width="128" height="128" rx="28"/></clipPath>
   <rect width="128" height="128" rx="28" fill="#241f31"/>
-  <circle cx="34" cy="106" r="54" fill="#f6d32d" clip-path="url(#t)"/>
+  <circle cx="34" cy="106" r="54" fill="#f5c211" clip-path="url(#t)"/>
   <circle cx="92" cy="38" r="11" fill="#ffa348"/>
   </g>
   <g transform="translate(90,0)" fill="none" stroke="#241f31" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
