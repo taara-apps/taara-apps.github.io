@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns | Taara UI | Taara</title>
+<meta name="description" content="Selection, undo, empty states, loading, navigation and more. Taara UI 1.0, the design guide for Taara apps.">
+<meta name="theme-color" content="#241f31">
+<link rel="icon" type="image/svg+xml" href="../taara-brand/logos/taara-mark.svg">
+<link rel="stylesheet" href="../taara-brand/tokens.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/guide.css">
+<script src="../assets/js/theme.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="container site-header">
+  <a class="brand-link" href="../" aria-label="Taara home">
+    <img src="../taara-brand/logos/taara-mark.svg" width="36" height="36" alt="">
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a class="nav-link" href="../#apps">Apps</a>
+    <a class="nav-link" href="./" aria-current="page">Taara UI</a>
+    <a class="nav-link" href="../#contribute">Contribute</a>
+    <a class="nav-github" href="https://github.com/taara-apps">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+      GitHub
+    </a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark style" title="Switch to dark style" hidden>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="container guide">
+  <nav class="guide-nav" aria-label="Taara UI guide">
+    <p class="label">Taara UI 1.0</p>
+    <a class="guide-nav-link" href="./">Overview</a><a class="guide-nav-link" href="foundations.html">Foundations</a><a class="guide-nav-link" href="components.html">Components</a><a class="guide-nav-link" href="patterns.html" aria-current="page">Patterns</a><a class="guide-nav-link" href="platforms.html">Platforms</a><a class="guide-nav-link" href="accessibility.html">Accessibility</a><a class="guide-nav-link" href="tokens.html">Tokens</a>
+  </nav>
+  <main id="main" class="guide-main">
+    <div class="guide-head">
+      <p class="eyebrow-text">Taara UI</p>
+      <h1 class="title-1">Patterns</h1>
+      <p class="lead">Patterns tell how the components work together. Every Taara app uses them the same way.</p>
+    </div>
+    <nav class="on-page" aria-label="On this page"><p class="label">On this page</p><div class="chips"><a class="chip" href="#selection-and-hover">Selection and hover</a><a class="chip" href="#feedback-and-undo">Feedback and undo</a><a class="chip" href="#destructive-actions">Destructive actions</a><a class="chip" href="#empty-states">Empty states</a><a class="chip" href="#loading">Loading</a><a class="chip" href="#navigation">Navigation</a><a class="chip" href="#dialogs">Dialogs</a><a class="chip" href="#music-playback-raag">Music playback (Raag)</a><a class="chip" href="#keyboard">Keyboard</a><a class="chip" href="#adaptive-layout">Adaptive layout</a></div></nav>
+    <div class="prose">
+
+<h2 id="selection-and-hover">Selection and hover</h2>
+<ul>
+<li>Selected item: ink fill with on_accent text. This applies to sidebar rows, table and list rows, chips, toggle buttons, the current date and the current page number.</li>
+<li>Hover: a 7 % ink tint over the item. Menu items use the tint as a pill.</li>
+<li>"You are here" in secondary navigation, such as jump links: tint, not fill.</li>
+<li>One click selects a row. A double-click or Enter opens or plays it. On phones, one tap opens or plays it.</li>
+</ul>
+<h2 id="feedback-and-undo">Feedback and undo</h2>
+<ul>
+<li>After a small change (like, remove, add to playlist, move), show a toast for 5 seconds with <strong>Undo</strong>.</li>
+<li>Toasts are Inkline pills, centred, 16 px above the bottom bar.</li>
+<li>Success is a toast. Taara apps have no success pages.</li>
+<li>Show one toast at a time. A new toast replaces the old one.</li>
+</ul>
+<h2 id="destructive-actions">Destructive actions</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Loss</th>
+<th>What the app does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small, easy to redo (remove a song from a playlist)</td>
+<td>Do it at once, toast with Undo</td>
+</tr>
+<tr>
+<td>Large but in the app (delete a playlist)</td>
+<td>Alert dialog first, then a toast with Undo</td>
+</tr>
+<tr>
+<td>Can't be undone (empty the trash, remove a library folder's data)</td>
+<td>Alert dialog with a red <strong>Delete</strong> button; Cancel has the focus</td>
+</tr>
+</tbody>
+</table></div>
+<p>Alert dialogs have a short title as a question, one sentence on what happens, and two side-by-side pill buttons: Cancel, then the action.</p>
+<h2 id="empty-states">Empty states</h2>
+<p>An empty page shows <strong>Steps to start</strong>: a title, then two or three numbered first steps. An empty search shows a search icon, "No results", and one hint. Empty states never blame the user.</p>
+<h2 id="loading">Loading</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Wait</th>
+<th>Show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Under 0.5 s</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>A list or grid is loading</td>
+<td>Shimmer skeleton in the shape of the content</td>
+</tr>
+<tr>
+<td>A field is searching</td>
+<td>Spinner inside the field</td>
+</tr>
+<tr>
+<td>A task in a row (scan, import)</td>
+<td>Spinner at the row's end, then a toast when done</td>
+</tr>
+<tr>
+<td>A long task with known size</td>
+<td>Progress bar with the stop dot</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="navigation">Navigation</h2>
+<ul>
+<li>Desktop: header bar on top, sidebar on the left, content on the right, and an optional bottom bar (for example, Raag's now-playing bar).</li>
+<li>The header bar holds: a sidebar button (left), the title or the view switcher (centre), and the main menu (right).</li>
+<li>Album and detail pages show a circle Back button at the left of the header bar.</li>
+<li>The main menu has this order: Preferences (Ctrl+,), Keyboard Shortcuts (Ctrl+?), What's New, a separator, Donate to Taara, About <em>App</em>.</li>
+<li>The About window has these rows: Website, Report an Issue, Support Taara.</li>
+</ul>
+<h2 id="dialogs">Dialogs</h2>
+<ul>
+<li>Title centred at the top, close button at the top right, 24 px corners.</li>
+<li>Esc closes the dialog. The first field, or the close button, gets the focus.</li>
+<li>Preferences use the sidebar layout: sections on the left, grouped lists on the right.</li>
+</ul>
+<h2 id="music-playback-raag">Music playback (Raag)</h2>
+<p>Phones, one screen per step:</p>
+<ol>
+<li><strong>Album.</strong> Album header, then numbered songs. Tapping a song or Play All starts playback, and the mini player appears at the bottom.</li>
+<li><strong>Now playing.</strong> Opens when the mini player is tapped. The lyrics sheet at the bottom shows the current line and the next.</li>
+<li><strong>Lyrics.</strong> Swipe the sheet up or tap it. Swipe down to go back.</li>
+<li><strong>Queue.</strong> Opens with the Queue button. Drag a handle to change the order.</li>
+</ol>
+<p>Over 900 px the playing bar sits at the bottom of the window and shows the current lyric line in its middle: sung words in ink, the rest in secondary text. Clicking the bar, the line or the Queue button opens Now playing over the window, with Lyrics, Up Next and Details tabs. The player is on the left, and the open tab on the right; × or Esc closes it.</p>
+<p>Rules:</p>
+<ul>
+<li>Music keeps playing on every screen. Only Pause stops it.</li>
+<li>The mini player or the playing bar is always visible, except on Now playing itself.</li>
+<li>The playing song shows the playing indicator in every list.</li>
+<li>Removing a song from the queue or a playlist happens at once, with Undo in a toast.</li>
+<li>Every swipe has a button or menu item that does the same thing.</li>
+<li>Lyrics stay one size. The current line is ink, the others secondary. Sung words never grow.</li>
+<li>The timeline waves only while playing; flat when paused or with Reduce Motion. Its style is not a switch in the player.</li>
+<li>Ink is the only accent. Raag has no blue.</li>
+</ul>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td>Play or pause</td>
+</tr>
+<tr>
+<td>Ctrl+Right / Ctrl+Left</td>
+<td>Next song / previous song (or back to the start)</td>
+</tr>
+<tr>
+<td>Alt+Up / Alt+Down</td>
+<td>Move the selected song in the queue or a playlist</td>
+</tr>
+<tr>
+<td>Ctrl+Z</td>
+<td>Undo a removal or a move</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Close Now playing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="keyboard">Keyboard</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td>Play or pause (media apps)</td>
+</tr>
+<tr>
+<td>Ctrl+F</td>
+<td>Search</td>
+</tr>
+<tr>
+<td>Ctrl+,</td>
+<td>Preferences</td>
+</tr>
+<tr>
+<td>Ctrl+?</td>
+<td>Keyboard shortcuts</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>Close the menu or dialog</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Open or play the selected item</td>
+</tr>
+<tr>
+<td>Arrow keys</td>
+<td>Move through menus, lists and sliders</td>
+</tr>
+<tr>
+<td>Ctrl+Q / Ctrl+W</td>
+<td>Quit / close the window</td>
+</tr>
+</tbody>
+</table></div>
+<p>On macOS, Cmd replaces Ctrl.</p>
+<h2 id="adaptive-layout">Adaptive layout</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<thead>
+<tr>
+<th>Window width</th>
+<th>Layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>900 px and wider</td>
+<td>Sidebar shown, full table with all columns</td>
+</tr>
+<tr>
+<td>600 to 899 px</td>
+<td>Sidebar as an overlay; the table hides the Album column</td>
+</tr>
+<tr>
+<td>Under 600 px</td>
+<td>Phone layout: Orbit bar (floating capsule tab bar), a mini player above it, lists instead of tables, 44 px touch targets</td>
+</tr>
+</tbody>
+</table></div>
+    </div>
+    <a class="next-page" href="platforms.html"><span class="row-text"><span>Next</span><strong>Platforms</strong></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="../taara-brand/logos/taara-mark.svg" width="28" height="28" alt="">
+      <p>Taara UI 1.0, 17 December 2026. The one design system for every Taara app.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="../#apps">All apps</a>
+      <a href="https://github.com/taara-apps">GitHub</a>
+      <a href="./">Taara UI</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

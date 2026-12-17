@@ -1,0 +1,132 @@
+/* Taara UI guide pages. Layout only: every value comes from taara-brand/tokens.css. */
+
+.guide {
+  display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 48px;
+  padding-top: 36px; align-items: start;
+}
+
+/* Side navigation: sidebar style, accent fill for the page you are on */
+.guide-nav {
+  position: sticky; top: 24px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.guide-nav .label { padding: 0 14px 8px; }
+.guide-nav-link {
+  color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600;
+  padding: 10px 14px; border-radius: var(--radius-pill); min-height: 40px;
+  transition: background-color var(--motion) var(--ease);
+}
+.guide-nav-link:hover { color: var(--ink); background: var(--hover); }
+.guide-nav-link[aria-current="page"],
+.guide-nav-link[aria-current="page"]:hover { background: var(--accent); color: var(--on-accent); }
+
+.guide-main { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+.guide-head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+.guide-section { display: flex; flex-direction: column; gap: 18px; }
+
+/* Jump links: chips; "you are here" would be the tint */
+.on-page { display: flex; flex-direction: column; gap: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px;
+  border-radius: var(--radius-pill); background: var(--fill); color: var(--ink);
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: background-color var(--motion) var(--ease);
+}
+.chip:hover { color: var(--ink); background: var(--fill-hover); }
+
+/* Running text from the guide */
+.prose { display: flex; flex-direction: column; gap: 16px; max-width: 880px; }
+.prose h2 { font-size: 28px; line-height: 36px; font-weight: 600; padding-top: 24px; scroll-margin-top: 24px; }
+.prose h3 { font-size: 20px; line-height: 28px; font-weight: 600; padding-top: 12px; scroll-margin-top: 24px; }
+.prose h2:first-child { padding-top: 0; }
+.prose p, .prose li { max-width: 72ch; }
+.prose ul, .prose ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.prose li::marker { color: var(--ink-muted); }
+.prose code, .mono-name {
+  font-family: var(--font-mono); font-size: 0.875em;
+  padding: 1px 6px; border-radius: var(--radius-mark); background: var(--fill);
+}
+.prose pre.code-block { margin: 0; }
+.prose em { color: var(--ink-muted); }
+a.ext::after { content: " \2197"; }
+
+/* Tables: 12 px corners, zebra rows, scroll sideways on phones */
+.table-wrap {
+  overflow-x: auto; border-radius: var(--radius-medium);
+  background: var(--view); box-shadow: var(--shadow-1), 0 0 0 1px var(--edge);
+}
+.table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 12px 16px; }
+.table-wrap th {
+  font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink-muted); border-bottom: 1px solid var(--separator); white-space: nowrap;
+}
+.table-wrap tbody tr:nth-child(even) { background: var(--hover); }
+.table-wrap td:first-child { font-weight: 600; }
+.table-wrap td code { white-space: nowrap; }
+.swatch {
+  display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px;
+  border-radius: var(--radius-mark); box-shadow: inset 0 0 0 1px var(--field-edge);
+}
+
+/* The 12 rules as cards */
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.rule {
+  position: relative; display: flex; flex-direction: column; gap: 10px;
+  padding: 24px; border-radius: var(--radius-surface);
+  background: var(--view); box-shadow: var(--shadow-1), 0 0 0 1px var(--edge);
+}
+.rule p { color: var(--ink-muted); }
+.rule-example { font-size: 14px; line-height: 20px; padding-top: 10px; border-top: 1px solid var(--separator); }
+.rule-example strong { color: var(--ink); font-weight: 600; }
+.rule-num {
+  width: 34px; height: 34px; border-radius: var(--radius-pill);
+  background: var(--accent); color: var(--on-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.never-list, .check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.never-list li, .check-list li { position: relative; padding-left: 32px; max-width: 72ch; }
+.never-list li::before, .check-list li::before {
+  content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px;
+  border-radius: var(--radius-small); box-shadow: inset 0 0 0 1.8px var(--field-edge);
+}
+/* A round "no" mark: a circle with a line through it */
+.never-list li::before { border-radius: var(--radius-pill); box-shadow: inset 0 0 0 1.8px var(--danger); }
+.never-list li::after {
+  content: ""; position: absolute; left: 4px; top: 11px; width: 12px; height: 1.8px;
+  background: var(--danger); transform: rotate(-45deg);
+}
+
+.next-page {
+  display: flex; align-items: center; gap: 16px; padding: 14px 24px; min-height: 64px;
+  border-radius: var(--radius-box); background: var(--view);
+  box-shadow: var(--shadow-1), 0 0 0 1px var(--edge);
+  color: var(--ink); text-decoration: none; max-width: 420px; margin-left: auto; width: 100%;
+  transition: background-color var(--motion) var(--ease);
+}
+.next-page:hover { color: var(--ink); background: var(--hover); }
+.next-page svg { color: var(--ink-muted); flex: none; }
+
+/* Under 900 px the side navigation becomes a row of pills above the page */
+@media (max-width: 899px) {
+  .guide { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 12px; }
+  .guide-nav {
+    position: static; flex-direction: row; flex-wrap: wrap; gap: 6px;
+  }
+  .guide-nav .label { flex-basis: 100%; padding: 0 0 2px; }
+  .guide-nav-link { background: var(--fill); min-height: 44px; display: inline-flex; align-items: center; }
+  .guide-nav-link:hover { background: var(--fill-hover); }
+}
+@media (max-width: 720px) {
+  .prose h2 { font-size: 24px; line-height: 32px; }
+  .rule-grid { grid-template-columns: 1fr; }
+  .table-wrap th, .table-wrap td { padding: 10px 12px; }
+  .next-page { max-width: none; }
+}

@@ -1,0 +1,109 @@
+// Taara UI tokens for Slint.  DRAFT, 2026-12-17.
+// Values come from tokens.json.  Check against your Slint version and fix what
+// doesn't compile.  Set Taara.dark from the system colour scheme at start-up
+// (for example from Palette.color-scheme in std-widgets).
+
+export global Taara {
+    in-out property <bool> dark: false;
+
+    // colour
+    out property <color> window-bg: Taara.dark ? #000000 : #f1f3f5;
+    out property <color> view-bg: Taara.dark ? #1c1c1e : #ffffff;
+    out property <color> fill: Taara.dark ? #2e2e2e : #e5e8eb;
+    out property <color> text: Taara.dark ? #ffffff : #182431;
+    out property <color> text-secondary: Taara.dark ? #a3a3a3 : #5b6672;
+    out property <color> separator: Taara.dark ? #333333 : #e3e6ea;
+    out property <color> accent: Taara.dark ? #deddda : #241f31;
+    out property <color> on-accent: Taara.dark ? #241f31 : #ffffff;
+    out property <color> tint: Taara.dark ? #deddda47 : #241f3124;   // 28 % and 14 %
+    out property <color> hover: Taara.dark ? #deddda1a : #241f3112;  // 10 % and 7 %
+    out property <color> danger: Taara.dark ? #ff7b63 : #c01c28;
+    out property <color> danger-fill: Taara.dark ? #c01c28 : #e01b24;
+    out property <color> success: Taara.dark ? #8ff0a4 : #1b8553;
+    out property <color> warning: Taara.dark ? #f8e45c : #9c6e03;
+    out property <color> star: #f5c211;
+
+    // type
+    out property <string> font: "Lexend";
+    out property <length> headline: 32px;
+    out property <length> body: 16px;
+    out property <length> label: 14px;
+    out property <length> caption: 12px;
+
+    // corners (pill = height / 2)
+    out property <length> radius-surface: 24px;
+    out property <length> radius-box: 16px;
+    out property <length> radius-medium: 12px;
+    out property <length> radius-small: 8px;
+
+    // sizes
+    out property <length> button-height: 34px;
+    out property <length> button-large-height: 48px;
+    out property <length> control-height: 36px;
+    out property <length> field-height: 40px;
+    out property <length> icon-button: 34px;
+    out property <length> touch-min: 44px;
+    out property <length> icon-stroke: 1.8px;
+
+    // focus, motion
+    out property <length> focus-width: 2px;
+    out property <length> focus-gap: 2px;
+    out property <duration> motion: 350ms;
+    out property <easing> ease: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+// Example component: the Taara pill button.
+export component PillButton inherits Rectangle {
+    in property <string> text;
+    // plain (fill) by default; set primary for the one main action
+    in property <bool> primary: false;
+    callback clicked;
+
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
+    forward-focus: focus;
+    height: Taara.button-height;
+    min-width: label.preferred-width + 32px;
+    border-radius: self.height / 2;
+    background: root.primary ? Taara.accent : Taara.fill;
+
+    label := Text {
+        text: root.text;
+        color: root.primary ? Taara.on-accent : Taara.text;
+        font-family: Taara.font;
+        font-size: Taara.label;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    // Space and Enter press the button
+    focus := FocusScope {
+        key-pressed(event) => {
+            if (event.text == " " || event.text == Key.Return) {
+                root.clicked();
+                return accept;
+            }
+            return reject;
+        }
+    }
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+    // hover tint
+    Rectangle {
+        border-radius: root.border-radius;
+        background: touch.has-hover ? Taara.hover : transparent;
+        animate background { duration: Taara.motion; easing: Taara.ease; }
+    }
+    // focus ring: 2 px in the accent colour, 2 px from the edge
+    if focus.has-focus: Rectangle {
+        x: -(Taara.focus-width + Taara.focus-gap);
+        y: -(Taara.focus-width + Taara.focus-gap);
+        width: root.width + 2 * (Taara.focus-width + Taara.focus-gap);
+        height: root.height + 2 * (Taara.focus-width + Taara.focus-gap);
+        border-radius: self.height / 2;
+        border-width: Taara.focus-width;
+        border-color: Taara.accent;
+    }
+}
