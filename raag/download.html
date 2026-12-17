@@ -118,7 +118,7 @@
         <h1>Download Raag</h1>
         <p>For Linux with GNOME 49 or later. Raag is free, and always will be.</p>
         <div class="actions left" hidden data-repo-only>
-          <a class="button primary" data-repo-link data-repo-path="/releases/latest" href="#"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download Raag</a>
+          <a class="button primary large" data-repo-link data-repo-path="/releases/latest" href="#"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download Raag</a>
           <a class="button" data-repo-link href="#"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source Code</a>
         </div>
         <ul class="requirements">
@@ -159,7 +159,7 @@ cd raag-*-x86_64-linux
         </ol>
         <div class="callout">
           <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
-          <p>Raag plays through your system’s GStreamer. For AAC (<code>.m4a</code>) files and the list of outputs, install the plugins and tools below for your distribution.</p>
+          <p>Raag plays through your system's GStreamer. For AAC (<code>.m4a</code>) files and the list of outputs, install the plugins and tools below for your distribution.</p>
         </div>
 
         <h3 id="plugins">The plugins it plays with</h3>
@@ -187,13 +187,13 @@ cd raag-*-x86_64-linux
       </section>
 
       <section class="dl-section" id="build" aria-labelledby="build-title">
-        <h2 id="build-title">Build It Yourself</h2>
-        <p class="intro">Raag is free software: you can read, change and share its code under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL</a>, version 3 or later. It’s written in Rust, and the first build takes a few minutes.</p>
+        <h2 id="build-title">Build it yourself</h2>
+        <p class="intro">Raag is free software: you can read, change and share its code under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL</a>, version 3 or later. It's written in Rust, and the first build takes a few minutes.</p>
         <h3 id="build-needs">What you need</h3>
         <p>libadwaita 1.8 or later, GTK 4, GStreamer with the base and good plugins, Blueprint, and Rust 1.96 or later. On Fedora:</p>
         <pre><code>sudo dnf install git gcc rust cargo blueprint-compiler gtk4-devel libadwaita-devel gstreamer1-devel \
     gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugin-libav pipewire-utils</code></pre>
-        <p>The <a href="https://github.com/taara-apps/raag#build-from-source">README</a> lists the packages for Ubuntu, Debian, Arch and openSUSE. If your distribution’s Rust is older, install it with <a href="https://rustup.rs">rustup</a>.</p>
+        <p>The <a href="https://github.com/taara-apps/raag#build-from-source">README</a> lists the packages for Ubuntu, Debian, Arch and openSUSE. If your distribution's Rust is older, install it with <a href="https://rustup.rs">rustup</a>.</p>
 
         <h3 id="build-install">Build and install</h3>
         <pre><code><span hidden data-repo-only>git clone <span data-repo-url></span>.git
@@ -210,18 +210,18 @@ meson install -C _build</code></pre>
       </section>
 
       <section class="dl-section" id="troubleshooting" aria-labelledby="trouble-title">
-        <h2 id="trouble-title">If Something’s Not Right</h2>
+        <h2 id="trouble-title">If something's not right</h2>
         <div class="faq">
           <details>
             <summary>It says my GNOME is too old <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
             <div><p>Raag needs libadwaita 1.8, which came with GNOME 49. Fedora 42, Ubuntu 24.04, Debian 13 and openSUSE Leap 16 are too old for the ready-built app; the Flatpak works on them, because it brings its own GNOME.</p></div>
           </details>
           <details>
-            <summary>Some songs don’t play <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>AAC (<code>.m4a</code>) files need GStreamer’s libav plugin. Install the plugins for your distribution, listed under <a href="#plugins">Install</a>, then start Raag again.</p></div>
+            <summary>Some songs don't play <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div><p>AAC (<code>.m4a</code>) files need GStreamer's libav plugin. Install the plugins for your distribution, listed under <a href="#plugins">Install</a>, then start Raag again.</p></div>
           </details>
           <details>
-            <summary>My songs don’t show up in the GNOME search <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <summary>My songs don't show up in the GNOME search <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
             <div><p>GNOME looks for search providers when you log in, so log out and back in once after installing. With the Flatpak, also turn on Raag in <b>Settings → Search</b>.</p></div>
           </details>
           <details>
@@ -230,13 +230,13 @@ meson install -C _build</code></pre>
           </details>
           <details>
             <summary>The list of outputs is empty <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>The Audio Output panel asks PipeWire which outputs there are, with <code>pactl</code> or <code>pw-dump</code>. Install PipeWire’s tools for your distribution, listed under <a href="#plugins">Install</a>.</p></div>
+            <div><p>The Audio Output panel asks PipeWire which outputs there are, with <code>pactl</code> or <code>pw-dump</code>. Install PipeWire's tools for your distribution, listed under <a href="#plugins">Install</a>.</p></div>
           </details>
         </div>
       </section>
 
       <section class="dl-section" id="release-notes" aria-labelledby="notes-title">
-        <h2 id="notes-title">What’s New</h2>
+        <h2 id="notes-title">What's new</h2>
         <article class="release">
           <header>
             <h3>Raag 0.2.2</h3>
@@ -244,7 +244,7 @@ meson install -C _build</code></pre>
           </header>
           <p>Sign in to YouTube Music with a cookies file.</p>
           <ul>
-            <li>Choose a cookies file exported from music.youtube.com to sign in, for a browser Raag can’t read or when Raag runs as a Flatpak.</li>
+            <li>Choose a cookies file exported from music.youtube.com to sign in, for a browser Raag can't read or when Raag runs as a Flatpak.</li>
           </ul>
         </article>
         <article class="release">
@@ -267,7 +267,7 @@ meson install -C _build</code></pre>
             <li>Home is planned fresh on each visit: picks for right now, a line from a song you love, and shelves that learn from what you play.</li>
             <li>Playlists are standard .m3u8 files, and you can export them.</li>
             <li>Add songs to several playlists at once, with a tick for each.</li>
-            <li>Edit a song’s or album’s details and cover, with Undo.</li>
+            <li>Edit a song's or album's details and cover, with Undo.</li>
             <li>Drop music on the window to add it to your library.</li>
             <li>Find songs, albums and artists from the GNOME search.</li>
             <li>Replay Gain, a volume slider in the player, and it keeps playing in the background.</li>
@@ -304,7 +304,7 @@ meson install -C _build</code></pre>
           <h2 id="f-learn">Learn</h2>
           <ul>
             <li><a href="./#features">Features</a></li>
-            <li><a href="./#tour">A Look Around</a></li>
+            <li><a href="./#tour">A look around</a></li>
             <li><a href="./#faq">Questions</a></li>
           </ul>
         </nav>
@@ -312,8 +312,8 @@ meson install -C _build</code></pre>
           <h2 id="f-get">Get Raag</h2>
           <ul>
             <li><a href="download.html">Download</a></li>
-            <li><a href="download.html#build">Build It Yourself</a></li>
-            <li><a href="download.html#release-notes">What’s New</a></li>
+            <li><a href="download.html#build">Build it yourself</a></li>
+            <li><a href="download.html#release-notes">What's new</a></li>
             <li hidden data-repo-only><a data-repo-link href="#">Source Code</a></li>
           </ul>
         </nav>

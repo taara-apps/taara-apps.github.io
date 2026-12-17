@@ -37,6 +37,8 @@ a { color: var(--accent-text); text-underline-offset: 0.18em; }
 a:hover { color: var(--accent-text); text-decoration-thickness: 2px; }
 /* Focus: 2 px accent ring with a 2 px gap, keyboard only */
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* On the night hero the accent ring is too dark to see: use the light ink */
+.hero :focus-visible { outline-color: #deddda; }
 ::selection { background: var(--tint); }
 .mono, code, pre, .code-block { font-variant-ligatures: none; }
 
@@ -85,11 +87,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Shared type */
 .eyebrow {
   font-size: 12px; line-height: 16px; font-weight: 600;
-  letter-spacing: 0.08em; text-transform: uppercase;
 }
 .label {
   font-size: 12px; line-height: 16px; font-weight: 600;
-  letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted);
+  color: var(--ink-muted);
 }
 .display { font-size: 60px; line-height: 68px; font-weight: 600; letter-spacing: -0.02em; }
 .title-1 { font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -0.01em; }
@@ -103,11 +104,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 /* Buttons (pills) */
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px;
-  border-radius: var(--radius-pill); font-size: 15px; font-weight: 600; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 20px;
+  border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; text-decoration: none;
   transition: background-color var(--motion) var(--ease), border-color var(--motion) var(--ease);
 }
 .btn svg { stroke-width: 1.8; }
+/* One main action per screen gets the large button */
+.btn-large { min-height: 48px; padding: 0 28px; }
+@media (pointer: coarse) { .btn { min-height: 44px; } .btn-large { min-height: 48px; } }
 /* On the night hero the main action is a light pill: ink, not colour */
 .btn-star { background: #ffffff; color: var(--night); }
 .btn-star:hover { color: var(--night); background: #deddda; }
@@ -243,7 +247,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   max-width: 960px; width: 100%; margin: 0 auto;
   border-radius: var(--radius-box); overflow: hidden; border: 1px solid var(--border);
 }
-.try-text .mono { font-size: 13px; overflow-wrap: anywhere; }
+.try-text .mono { font-size: 12px; overflow-wrap: anywhere; }
 
 .about-split { padding-top: 96px; display: flex; flex-wrap: wrap; gap: 48px; }
 .about-name { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
@@ -300,7 +304,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 
 /* Raag page: a longer app page with a video and alternating sections. */
-.demo-note { max-width: 760px; margin: 18px auto 0; text-align: center; font-size: 13px; line-height: 20px; color: var(--ink-muted); }
+.demo-note { max-width: 760px; margin: 18px auto 0; text-align: center; font-size: 12px; line-height: 16px; color: var(--ink-muted); }
 .video-frame { border-radius: var(--radius-box); overflow: hidden; background: var(--night); border: 1px solid var(--border); }
 .video-frame video { display: block; width: 100%; height: auto; }
 .video-text { max-width: 760px; }
@@ -309,7 +313,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .split-text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .split-shot { flex: 1.3 1 420px; min-width: 0; }
 .split-shot .screenshot, .shot-trio .screenshot { max-width: none; }
-.eyebrow-text { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.eyebrow-text { font-size: 12px; line-height: 16px; font-weight: 600;  color: var(--ink-muted); }
 .tick-list { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .tick-list li { position: relative; padding-left: 26px; color: var(--ink-muted); }
 .tick-list li::before {
@@ -337,7 +341,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .compare-label-base { right: 12px; }
 .compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
 .compare-stage:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.compare figcaption { font-size: 13px; color: var(--ink-muted); }
+.compare figcaption { font-size: 12px; color: var(--ink-muted); }
 
 /* Style change: the new style grows out from the toggle */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
