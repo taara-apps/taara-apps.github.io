@@ -45,8 +45,8 @@
 
 /* Buttons (pills) */
 .btn {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 24px;
-  border-radius: var(--radius-pill); font-weight: 600; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 20px;
+  border-radius: var(--radius-pill); font-size: 14px; font-weight: 600; text-decoration: none;
 }
 .btn-star { background: #ffffff; color: var(--night); }
 .btn-star:hover { color: var(--night); background: #deddda; }
@@ -84,7 +84,9 @@
 .site-header { font-size: 16px; line-height: 24px; }
 .site-header a, .site-footer a { font-family: var(--font-sans); }
 /* Din's own buttons, shaped like the site's */
-.button { min-height: 44px; padding: 0 24px; }
+.button { padding: 5px 20px; }
+.button.large, .btn-large { min-height: 48px; padding: 0 28px; }
+@media (pointer: coarse) { .btn, .button { min-height: 44px; } .button.large, .btn-large { min-height: 48px; } }
 .button.primary { background: var(--accent); color: var(--on-accent); filter: none; }
 .button.primary:hover { background: var(--accent-hover); color: var(--on-accent); filter: none; }
 @media (max-width: 720px) {

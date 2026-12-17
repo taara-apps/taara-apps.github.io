@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Download — Din</title>
-  <meta name="description" content="Download Din 1.0 for Linux as a Flatpak, build it yourself, and see what’s new.">
+  <title>Download Din</title>
+  <meta name="description" content="Download Din 1.0 for Linux as a Flatpak, build it yourself, and see what's new.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1f3f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -112,13 +112,13 @@
         <h1>Download Din</h1>
         <p>For any Linux distribution with Flatpak. Din is free, and always will be.</p>
         <div class="actions left" hidden data-repo-only>
-          <a class="button primary" data-repo-link data-repo-path="/releases/latest" href="#"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download the Flatpak</a>
+          <a class="button primary large" data-repo-link data-repo-path="/releases/latest" href="#"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Download the Flatpak</a>
           <a class="button" data-repo-link href="#"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source Code</a>
         </div>
         <ul class="requirements">
           <li><b>Linux with Flatpak</b><span>Included with most distributions that come with GNOME.</span></li>
-          <li><b>GNOME’s calendar service</b><span>Comes with GNOME; for online accounts, and to show Din’s calendars in GNOME Calendar.</span></li>
-          <li><b>About 2 MB</b><span>Plus GNOME’s runtime, which comes from Flathub by itself.</span></li>
+          <li><b>GNOME's calendar service</b><span>Comes with GNOME; for online accounts, and to show Din's calendars in GNOME Calendar.</span></li>
+          <li><b>About 2 MB</b><span>Plus GNOME's runtime, which comes from Flathub by itself.</span></li>
         </ul>
       </div>
     </header>
@@ -126,7 +126,7 @@
     <div class="wrap narrow dl-main">
       <section class="dl-section" id="install" aria-labelledby="install-title">
         <h2 id="install-title">Install</h2>
-        <p class="intro">It takes a minute. The first time, Flatpak also downloads GNOME’s runtime, which other GNOME apps share.</p>
+        <p class="intro">It takes a minute. The first time, Flatpak also downloads GNOME's runtime, which other GNOME apps share.</p>
         <ol class="steps">
           <li>
             <div>
@@ -161,21 +161,21 @@
 
         <h3 id="uninstall">Uninstall</h3>
         <pre><code>flatpak uninstall io.github.taara_apps.Din</code></pre>
-        <p>Add <code>--delete-data</code> to remove Din’s settings too. Your events stay in your calendars either way.</p>
+        <p>Add <code>--delete-data</code> to remove Din's settings too. Your events stay in your calendars either way.</p>
       </section>
 
       <section class="dl-section" id="build" aria-labelledby="build-title">
-        <h2 id="build-title">Build It Yourself</h2>
+        <h2 id="build-title">Build it yourself</h2>
         <p class="intro">Din is free software: you can read, change and share its code under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL</a>, version 3 or later.</p>
         <h3 id="build-flatpak">As a Flatpak</h3>
-        <p>You’ll need the Flatpak builder and the GNOME SDK, a one-time download of about 1 GB. The build script installs Din for you and makes a <code>.flatpak</code> file to share.</p>
+        <p>You'll need the Flatpak builder and the GNOME SDK, a one-time download of about 1 GB. The build script installs Din for you and makes a <code>.flatpak</code> file to share.</p>
         <pre><code><span hidden data-repo-only>git clone <span data-repo-url></span>.git din
 cd din
 </span>flatpak install --user flathub org.flatpak.Builder org.gnome.Sdk//50
 tools/build-flatpak.sh</code></pre>
 
         <h3 id="run-from-source">From the source folder</h3>
-        <p>To work on Din, run it straight from the source with <a href="https://docs.astral.sh/uv/">uv</a>. It uses your system’s GTK, so install that first (these are the Fedora names; all of them come with Fedora Workstation):</p>
+        <p>To work on Din, run it straight from the source with <a href="https://docs.astral.sh/uv/">uv</a>. It uses your system's GTK, so install that first (these are the Fedora names; all of them come with Fedora Workstation):</p>
         <pre><code>sudo dnf install python3-gobject gtk4 libadwaita evolution-data-server
 uv venv --python /usr/bin/python3 --system-site-packages .venv
 uv sync
@@ -189,50 +189,50 @@ meson install -C build</code></pre>
       </section>
 
       <section class="dl-section" id="troubleshooting" aria-labelledby="trouble-title">
-        <h2 id="trouble-title">If Something’s Not Right</h2>
+        <h2 id="trouble-title">If something's not right</h2>
         <div class="faq">
           <details>
-            <summary>Flatpak says the runtime wasn’t found <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <summary>Flatpak says the runtime wasn't found <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
             <div>
-              <p>Add Flathub, where GNOME’s runtime comes from, then install Din again:</p>
+              <p>Add Flathub, where GNOME's runtime comes from, then install Din again:</p>
               <pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo</code></pre>
             </div>
           </details>
           <details>
-            <summary>My calendars don’t show up <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>The calendars on your computer are in Din’s folder (<code>~/.var/app/io.github.taara_apps.Din/data/din/calendars/</code>); the first time it starts, Din moves over the ones GNOME had. Online accounts come from GNOME’s calendar service (evolution-data-server): add them in <b>Settings → Online Accounts</b>, and check that the calendars are shown in <b>Preferences → Calendars</b>.</p></div>
+            <summary>My calendars don't show up <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div><p>The calendars on your computer are in Din's folder (<code>~/.var/app/io.github.taara_apps.Din/data/din/calendars/</code>); the first time it starts, Din moves over the ones GNOME had. Online accounts come from GNOME's calendar service (evolution-data-server): add them in <b>Settings → Online Accounts</b>, and check that the calendars are shown in <b>Preferences → Calendars</b>.</p></div>
           </details>
           <details>
-            <summary>Reminders don’t come when Din is closed <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <summary>Reminders don't come when Din is closed <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
             <div><p>Turn on <b>Run in background</b> and <b>Start at login</b> in Preferences. Closing the window then keeps Din running, hidden, and it starts by itself when you log in.</p></div>
           </details>
           <details>
-            <summary>There’s no weather under the dates <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <summary>There's no weather under the dates <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
             <div><p>In <b>Preferences → Weather and Places</b>, set your place, and check that <b>Look up places and weather online</b> and <b>Show weather</b> are on. The forecast covers about the next two weeks.</p></div>
           </details>
           <details>
-            <summary>My events don’t appear in the Activities search <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <summary>My events don't appear in the Activities search <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
             <div><p>GNOME Shell looks for search providers when you log in, so log out and back in once after installing Din.</p></div>
           </details>
         </div>
       </section>
 
       <section class="dl-section" id="release-notes" aria-labelledby="notes-title">
-        <h2 id="notes-title">What’s New</h2>
+        <h2 id="notes-title">What's new</h2>
         <article class="release">
           <header>
             <h3>Din 1.0</h3>
             <time datetime="2026-11-28">November 28, 2026</time>
           </header>
-          <p>Din 1.0 keeps your calendars safe on your computer and fits right into GNOME.</p>
+          <p>Din 1.0 keeps your calendars safe on your computer and works closely with GNOME.</p>
           <ul>
-            <li><b>Your calendars, as plain files:</b> written safely, with a backup of each one’s previous version. The calendars GNOME had are moved over by themselves.</li>
+            <li><b>Your calendars, as plain files:</b> written safely, with a backup of each one's previous version. The calendars GNOME had are moved over by themselves.</li>
             <li><b>In GNOME Calendar and the top bar,</b> with reminders even while Din is closed.</li>
             <li><b>Click an event</b> to see its details at a glance.</li>
             <li><b>Repeating events</b> are set on their own page, described in a plain sentence.</li>
             <li><b>Any time zone:</b> show your calendar in another zone, for working with a team abroad.</li>
             <li><b>Imports</b> can be undone, big ones show their progress, and you can drop calendar files on the window.</li>
-            <li><b>For everyone:</b> dates follow your region, the window works down to phone size, and screen readers hear each event’s day and calendar.</li>
+            <li><b>For everyone:</b> dates follow your region, the window works down to phone size, and screen readers hear each event's day and calendar.</li>
             <li><b>Private by default:</b> weather and place lookups stay off until you turn them on.</li>
           </ul>
         </article>
@@ -244,10 +244,10 @@ meson install -C build</code></pre>
           <p>The first release of Din, part of the Taara family of apps.</p>
           <ul>
             <li><b>Your calendars:</b> the ones GNOME already has, and Google, Microsoft 365, Nextcloud or iCloud from Online Accounts, with day, week, month, year and agenda views.</li>
-            <li><b>Quick add:</b> type “Lunch with Sam tomorrow 1pm” and Din works out the rest.</li>
-            <li><b>Invitations:</b> see who’s coming, answer Yes, Maybe or No, invite people, and join video meetings in one click.</li>
+            <li><b>Quick add:</b> type "Lunch with Sam tomorrow 1pm" and Din works out the rest.</li>
+            <li><b>Invitations:</b> see who's coming, answer Yes, Maybe or No, invite people, and join video meetings in one click.</li>
             <li><b>Weather and places:</b> the forecast under each date, and opening hours, with a warning when a place is closed or closes before the event ends.</li>
-            <li><b>Reminders:</b> several per event, with snooze, travel time and a “Time to Leave” notification, even while the window is closed.</li>
+            <li><b>Reminders:</b> several per event, with snooze, travel time and a "Time to Leave" notification, even while the window is closed.</li>
             <li><b>Tasks</b> next to your events, a <b>bottom bar</b> you arrange yourself, and <b>printing</b> with a live preview.</li>
             <li><b>Fast with big calendars:</b> years of history and thousands of events.</li>
             <li><b>Install:</b> as a Flatpak, on any Linux with GNOME.</li>
