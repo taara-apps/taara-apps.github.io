@@ -87,4 +87,7 @@
 .button { min-height: 44px; padding: 0 24px; }
 .button.primary { background: var(--accent); color: var(--on-accent); filter: none; }
 .button.primary:hover { background: var(--accent-hover); color: var(--on-accent); filter: none; }
-@media (max-width: 720px) { .container { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 720px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+  .nav-link { padding: 11px 8px; }
+}
