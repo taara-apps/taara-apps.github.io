@@ -144,7 +144,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .hero-body { position: relative; max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
 .hero .eyebrow { color: var(--star); }
 .hero-text { font-size: 19px; line-height: 28px; color: #deddda; max-width: 540px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .hero .actions { padding-top: 12px; }
 
 /* App cards */
