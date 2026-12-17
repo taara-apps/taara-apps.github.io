@@ -2,6 +2,8 @@
 
 The website for Taara, a family of small open source apps for GNOME and the web. It is a plain static site: HTML, one stylesheet and one small script. There is no build step.
 
+The site follows Taara UI 1.0: ink colours (near-black in light style, light grey in dark), the Lexend font at 16 px, pill controls, the kit's corner scale and "deep float" shadows, 1.8 px outline icons and 350 ms motion that stops. Fonts are served from `assets/fonts/`, so the site makes no calls to other servers.
+
 ## Layout
 
 | Path | What it is |
@@ -13,7 +15,8 @@ The website for Taara, a family of small open source apps for GNOME and the web.
 | `assets/css/site.css` | Page layout and website-only tokens |
 | `assets/js/theme.js` | Light and dark style toggle (follows the system until the visitor picks one) |
 | `assets/icons/` | App icons used on the home page |
-| `taara-brand/` | The brand kit. Colours come from `tokens.css`, logos and the Raag icon are used straight from here |
+| `assets/fonts/` | Lexend and JetBrains Mono (SIL Open Font License), shared by every page |
+| `taara-brand/` | The brand kit. Colours, corners, shadows, motion and fonts come from `tokens.css` (Taara UI 1.0); `raag/taara.css` and `din/taara.css` are copies of it, logos and the Raag icon are used straight from here |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 All links are relative, so the site works at `https://taara-apps.github.io/` or under a project path such as `https://taara-apps.github.io/website/`.

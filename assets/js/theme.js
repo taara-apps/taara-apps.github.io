@@ -32,7 +32,7 @@
     if (!document.startViewTransition) {
       root.classList.add("theme-fading");
       apply();
-      window.setTimeout(function () { root.classList.remove("theme-fading"); }, 600);
+      window.setTimeout(function () { root.classList.remove("theme-fading"); }, 350);
       return;
     }
     var r = btn.getBoundingClientRect();
@@ -42,7 +42,7 @@
     t.ready.then(function () {
       root.animate(
         { clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
-        { duration: 900, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
+        { duration: 350, easing: "cubic-bezier(.2,0,.2,1)", pseudoElement: "::view-transition-new(root)" }
       );
     });
   }
