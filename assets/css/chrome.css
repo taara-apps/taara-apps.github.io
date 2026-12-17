@@ -50,8 +50,8 @@
 }
 .btn-star { background: #ffffff; color: var(--night); }
 .btn-star:hover { color: var(--night); background: #deddda; }
-.btn-outline-dark { border: 1px solid #9a9996; color: #ffffff; }
-.btn-outline-dark:hover { color: #ffffff; border-color: #ffffff; }
+.btn-outline-dark { border: 1px solid #77767f; color: #ffffff; }
+.btn-outline-dark:hover { color: #ffffff; border-color: #deddda; background: rgba(222, 221, 218, 0.10); }
 .btn-accent { background: var(--accent); color: var(--on-accent); }
 .btn-accent:hover { color: var(--on-accent); background: var(--accent-hover); }
 .btn-neutral { background: var(--fill); color: var(--ink); }

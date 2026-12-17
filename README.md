@@ -4,6 +4,8 @@ The website for Taara, a family of small open source apps for GNOME and the web.
 
 The site follows Taara UI 1.0: ink colours (near-black in light style, light grey in dark), the Lexend font at 16 px, pill controls, the kit's corner scale and "deep float" shadows, 1.8 px outline icons and 350 ms motion that stops. Fonts are served from `assets/fonts/`, so the site makes no calls to other servers.
 
+Every colour comes from the Taara UI palette (`taara-brand/tokens.css`, from the kit's `tokens.json`): ink for the accent, and colour only for meaning (red for danger, green for success, gold for the star). Hover colours are mixed from the tokens. The only other colours are in the app icons and the logo, and the calendar colours in Din's quick-add demo, where they stand for the person's calendars.
+
 ## Layout
 
 | Path | What it is |
@@ -12,6 +14,7 @@ The site follows Taara UI 1.0: ink colours (near-black in light style, light gre
 | `raag/` | Raag's site: home and download pages, with the same styles as Din's site (its own copy) |
 | `din/` | Din's site, copied from `docs/` in Din's repository (it has its own styles) |
 | `apps/peti/` | Peti's overview page, using the shared Taara styles |
+| `design/` | The Taara UI 1.0 guide: overview and the 12 rules, foundations, components, patterns, platforms, accessibility and tokens (with the token files to download in `design/files/`). Its styles are in `assets/css/guide.css` |
 | `assets/css/site.css` | Page layout and website-only tokens |
 | `assets/js/theme.js` | Light and dark style toggle (follows the system until the visitor picks one) |
 | `assets/icons/` | App icons used on the home page |

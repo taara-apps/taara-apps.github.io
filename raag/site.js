@@ -50,8 +50,8 @@ function applyTheme(choice) {
   for (const meta of document.querySelectorAll("meta[name='theme-color']")) {
     meta.dataset.media ??= meta.media;
     meta.media = forced ? "all" : meta.dataset.media;
-    if (forced) meta.content = shown === "dark" ? "#222226" : "#fafafb";
-    else meta.content = meta.dataset.media.includes("dark") ? "#222226" : "#fafafb";
+    if (forced) meta.content = shown === "dark" ? "#000000" : "#f1f3f5";
+    else meta.content = meta.dataset.media.includes("dark") ? "#000000" : "#f1f3f5";
   }
   const toggle = document.querySelector(".theme-toggle");
   if (toggle) {
