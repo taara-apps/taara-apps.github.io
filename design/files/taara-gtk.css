@@ -1,0 +1,164 @@
+/* Taara UI stylesheet for GTK 4 + libadwaita.  DRAFT, 2026-12-17.
+ *
+ * Needs libadwaita 1.6 or newer (CSS variables) and GTK 4.20 or newer
+ * (prefers-color-scheme media queries arrived in GTK 4.19.3). On older GTK,
+ * move the dark block into style-dark.css, which libadwaita loads by itself.  Load it at GTK_STYLE_PROVIDER_PRIORITY_APPLICATION.
+ * CSS node names of AdwDialog, AdwToast and similar widgets can change between
+ * libadwaita versions: check them in the GTK Inspector (Ctrl+Shift+D) and fix
+ * the selectors that don't match.  Values come from tokens.json.
+ */
+
+/* ---------- colour tokens ---------- */
+:root {
+  --accent-bg-color: #241f31;
+  --accent-fg-color: #ffffff;
+  --accent-color: #241f31;
+  --window-bg-color: #f1f3f5;
+  --window-fg-color: #182431;
+  --view-bg-color: #ffffff;
+  --view-fg-color: #182431;
+  --headerbar-bg-color: #f1f3f5;
+  --headerbar-fg-color: #182431;
+  --sidebar-bg-color: #f1f3f5;
+  --sidebar-fg-color: #182431;
+  --card-bg-color: #ffffff;
+  --card-fg-color: #182431;
+  --dialog-bg-color: #ffffff;
+  --dialog-fg-color: #182431;
+  --popover-bg-color: #ffffff;
+  --popover-fg-color: #182431;
+  --destructive-bg-color: #e01b24;
+  --destructive-fg-color: #ffffff;
+  --destructive-color: #c01c28;
+  --error-color: #c01c28;
+  --success-color: #1b8553;
+  --warning-color: #9c6e03;
+
+  --taara-fill: #e5e8eb;
+  --taara-text-secondary: #5b6672;
+  --taara-separator: #e3e6ea;
+  --taara-tint: alpha(#241f31, 0.14);
+  --taara-hover: alpha(#241f31, 0.07);
+  --taara-star: #f5c211;
+  --taara-field-edge: #7c838c;
+  --taara-success-fill: #1b8553;
+  --taara-pill-dark: #2b2a33;
+  --taara-shadow-1: 0 6px 18px -4px alpha(black, 0.35);
+  --taara-shadow-2: 0 12px 36px -8px alpha(black, 0.35);
+  --taara-shadow-3: 0 18px 54px -12px alpha(black, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-bg-color: #deddda;
+    --accent-fg-color: #241f31;
+    --accent-color: #deddda;
+    --window-bg-color: #000000;
+    --window-fg-color: #ffffff;
+    --view-bg-color: #1c1c1e;
+    --view-fg-color: #ffffff;
+    --headerbar-bg-color: #000000;
+    --headerbar-fg-color: #ffffff;
+    --sidebar-bg-color: #000000;
+    --sidebar-fg-color: #ffffff;
+    --card-bg-color: #1c1c1e;
+    --card-fg-color: #ffffff;
+    --dialog-bg-color: #1c1c1e;
+    --dialog-fg-color: #ffffff;
+    --popover-bg-color: #1c1c1e;
+    --popover-fg-color: #ffffff;
+    --destructive-bg-color: #c01c28;
+    --destructive-color: #ff7b63;
+    --error-color: #ff7b63;
+    --success-color: #8ff0a4;
+    --warning-color: #f8e45c;
+
+    --taara-fill: #2e2e2e;
+    --taara-text-secondary: #a3a3a3;
+    --taara-separator: #333333;
+    --taara-tint: alpha(#deddda, 0.28);
+    --taara-hover: alpha(#deddda, 0.10);
+    --taara-field-edge: #77767f;
+    /* a shadow doesn't show on black, so raised surfaces also get a light edge */
+    --taara-shadow-1: 0 0 0 1px alpha(white, 0.12), 0 6px 18px -4px alpha(black, 0.63);
+    --taara-shadow-2: 0 0 0 1px alpha(white, 0.12), 0 12px 36px -8px alpha(black, 0.63);
+    --taara-shadow-3: 0 0 0 1px alpha(white, 0.12), 0 18px 54px -12px alpha(black, 0.63);
+  }
+}
+
+/* ---------- type ---------- */
+window, popover, tooltip, toast { font-family: "Lexend", sans-serif; }
+.title-1 { font-size: 32px; font-weight: 400; }
+.caption { font-size: 12px; }
+.numeric { font-feature-settings: "tnum"; }
+
+/* ---------- rule 1 + 2: pills for controls ---------- */
+button, menubutton > button, splitbutton > button, splitbutton > menubutton > button,
+dropdown > button, spinbutton, entry, searchbar entry, passwordentry, tooltip, toast,
+togglegroup, togglegroup > toggle {
+  border-radius: 9999px;
+}
+/* pill joined: only the outer ends are round */
+.linked > button { border-radius: 0; }
+.linked > button:first-child { border-radius: 9999px 0 0 9999px; }
+.linked > button:last-child { border-radius: 0 9999px 9999px 0; }
+button { min-height: 34px; padding: 0 16px; font-weight: 600; }
+button.image-button, button.circular { min-width: 34px; min-height: 34px; padding: 0; }
+button.pill.large, button.taara-large { min-height: 48px; padding: 0 28px; }  /* one main action per screen */
+entry, passwordentry { min-height: 40px; padding: 0 16px; }
+/* field_edge: 3:1 so an empty field is still visible (WCAG 1.4.11) */
+entry, passwordentry, spinbutton, searchbar entry { box-shadow: inset 0 0 0 1px var(--taara-field-edge); }
+entry:focus-within, passwordentry:focus-within, spinbutton:focus-within { box-shadow: none; }
+dropdown > button, spinbutton, searchbar entry, togglegroup { min-height: 36px; }
+
+/* ---------- corner scale ---------- */
+popover > contents, popover.menu > contents { border-radius: 24px; padding: 6px; box-shadow: var(--taara-shadow-2); }
+popover.menu modelbutton { border-radius: 9999px; min-height: 36px; padding: 0 12px; }
+popover.menu modelbutton:hover { background-color: var(--taara-hover); }
+dialog.floating sheet, dialog.alert sheet, bottom-sheet > sheet { border-radius: 24px; box-shadow: var(--taara-shadow-3); }
+.card { border-radius: 24px; box-shadow: var(--taara-shadow-1); }
+.boxed-list, .boxed-list-separate > row, banner, .taara-box { border-radius: 16px; }
+textview.taara-area, .taara-code { border-radius: 12px; }
+checkbutton check { border-radius: 8px; min-width: 20px; min-height: 20px; }   /* square = pick many */
+checkbutton radio { border-radius: 9999px; min-width: 20px; min-height: 20px; } /* round = pick one */
+
+/* ---------- rule 4: one selection style ---------- */
+row:selected, .navigation-sidebar > row:selected, list > row:selected,
+columnview > listview > row:selected, gridview > child:selected,
+button.toggle:checked, .taara-chip:checked {
+  background-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+}
+row:hover:not(:selected), gridview > child:hover:not(:selected) { background-color: var(--taara-hover); }
+
+/* ---------- switch: 52 x 28, I/O marks ---------- */
+switch { min-width: 52px; min-height: 28px; border-radius: 9999px; }
+switch > slider { border-radius: 9999px; }
+switch:not(:checked) { box-shadow: inset 0 0 0 1px var(--taara-field-edge); }
+/* I and O marks, so the state isn't shown by colour alone */
+switch > image { color: inherit; opacity: 1; -gtk-icon-size: 14px; }
+switch:checked > image { color: var(--accent-fg-color); }
+
+/* ---------- toasts, tooltips, chips, badges ---------- */
+toast, tooltip.background {
+  background-color: var(--taara-pill-dark);
+  color: #ffffff;
+  box-shadow: var(--taara-shadow-2);
+}
+toast { min-height: 40px; padding: 4px 8px 4px 16px; }
+tooltip.background { padding: 4px 12px; font-size: 12px; }
+.taara-chip { border-radius: 9999px; min-height: 32px; padding: 0 12px; background-color: var(--taara-fill); }
+.taara-badge {
+  border-radius: 9999px; min-width: 16px; min-height: 16px; padding: 0 4px;
+  background-color: var(--destructive-bg-color); color: #ffffff;
+  font-size: 12px; font-weight: 600;
+}
+.taara-badge.success { background-color: var(--taara-success-fill); }
+
+/* ---------- rule 8: focus ring, 2 px with a 2 px gap ---------- */
+*:focus-visible { outline: 2px solid var(--accent-bg-color); outline-offset: 2px; }
+
+/* ---------- rule 9: motion ---------- */
+button, row, switch, switch > slider, popover > contents, toast {
+  transition: all 350ms cubic-bezier(0.2, 0, 0.2, 1);
+}
