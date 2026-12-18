@@ -9,7 +9,7 @@ window.fieldCss = (o, t, focus) => { const k = o.k || 'fill', h = o.h || 34; let
   if (k === 'inset') st += `background:${t.view};box-shadow:inset 0 1px 3px rgba(0,0,0,.2),inset 0 0 0 1px ${t.sep};`;
   if (k === 'tint') st += `background:${t.tint};`;
   if (k === 'win') st += `background:${t.view};box-shadow:inset 0 0 0 1px ${t.sep},inset 0 -${focus ? 2 : 1}px 0 ${focus ? t.acc : t.ink2};`;
-  if (focus && ['fill', 'raised', 'inset', 'tint'].includes(k)) st += ringOutline(t).replace('box-shadow:', 'box-shadow:') ;
+  if (focus && ['fill', 'raised', 'inset', 'tint'].includes(k)) st += ringOutline(t);
   return st; };
 const F = (o, t, inner, focus, label) => { const top = label && o.lab === 'above' ? `<div style="font-size:14px;font-weight:600;margin-bottom:4px">${label}</div>` : '';
   const flt = label && (o.k === 'm3' || o.k === 'float') ? `<span style="position:absolute;left:${o.k === 'float' ? 10 : 12}px;${o.k === 'float' ? `top:-8px;padding:0 4px;background:${t.view};` : 'top:5px;'}font-size:12px;color:${focus ? t.accT : t.ink2}">${label}</span>` : '';

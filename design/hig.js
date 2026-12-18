@@ -16,7 +16,7 @@ const run = fn => kitRun(true, fn);
 const stageBg = (e, t) => (e && e.bg === 'view' ? t.view : e && e.bg === 'dark' ? '#1e1e22' : t.win);
 const box = (html, t, bg, pad) => `<div class="st" style="background:${bg || t.win};color:${t.ink};font-family:${t.font};${pad != null ? `padding:${pad}px;` : ''}">${html}</div>`;
 const T = () => tok(MODE);
-const render = (id, o, t) => { try { return EL[id].r(o || opt(id), t, {}); } catch (e) { console.error(id, e); return ''; } };
+const render = (id, o, t) => { try { return EL[id].r(o || opt(id), t, {}); } catch (e) { console.error('Could not draw %s', String(id), e); return ''; } };
 const DO = (html, text) => `<figure class="dd do">${html}<figcaption><b>${ic('check', 16, 'var(--do)', { sw: 1.8, cap: 'round' })} Do</b> ${text}</figcaption></figure>`;
 const DONT = (html, text) => `<figure class="dd dont">${html}<figcaption><b>${ic('close', 16, 'var(--dont)', { sw: 1.8, cap: 'round' })} Don\u2019t</b> ${text}</figcaption></figure>`;
 const pair = (a, b) => `<div class="pair">${a}${b}</div>`;
@@ -378,7 +378,7 @@ const compPage = id => { const x = INV.find(v => v.id === id); const e = EL[id];
   const rel = ITEMS.filter(v => v.g === x.g && v.id !== id);
   return head(link('components', 'Components') + ' \u203a ' + esc(GN[x.g]), esc(x.n), esc(o.d || '') ) +
     both(tt => `<div style="background:${stageBg(e, tt)};border-radius:12px;padding:16px;display:grid;place-items:center;width:100%">${render(id, o, tt)}</div>`) +
-    (PX[id] ? PX[id]() : '') +
+    (Object.hasOwn(PX, id) ? PX[id]() : '') +
     `<h2>Guidelines</h2><ul>${guide.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` + (dd ? `<h2>Do and don\u2019t</h2>${dd}` : '') +
     `<h2>Specs</h2><table class="spec"><tbody>${specs.map(([a, b]) => `<tr><th>${a}</th><td>${esc(String(b))}</td></tr>`).join('')}</tbody></table>` +
     (rel.length ? `<h2>Related</h2><p class="rel">${rel.map(v => link('components/' + v.id, esc(v.n))).join('')}</p>` : ''); };
