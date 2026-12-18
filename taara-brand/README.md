@@ -12,27 +12,28 @@ Taara (तारा) is Hindi for "star". Each app in the family is one star: sm
 
 **Yours, on your machine.** Data stays local by default. Any smart features run on-device, and the app says so plainly.
 
-**Warm, not loud.** Night and gold, generous space, round shapes. Never gradients, glows or sparkles.
+**Warm, not loud.** Night and gold, generous space, round shapes. No glass, glows or shiny highlights.
 
 ## Logo
 
-The mark is a gold star rising from the corner of an ink tile, with a small white star above it. It sits on the same Syahi tile as the app icons and is built from two circles, so it stays clear down to 16px.
+The mark is called **Born**. A gold star rises from the corner of a night tile, and a small white star is leaving its edge. Each app is born from Taara, and the mark has room for any number of them. It is drawn in the same Night style as the app icons: matte light from the top left, a flat shadow, no gradients or glow.
 
 | Asset | Use |
 | --- | --- |
 | `taara-lockup.svg` | Default. Website header, README banners, social cards. |
+| `taara-lockup-on-dark.svg` | The lockup on night or sky grounds. |
 | `taara-mark.svg` | Favicon, avatar for the GitHub organisation, square spaces. |
 | `taara-wordmark.svg` | Where the mark already appears nearby. Night ink on light grounds. |
 | `taara-wordmark-on-dark.svg` | White wordmark for night or sky grounds. |
-| `taara-mark-mono.svg` | One-colour printing, stickers, embossing. Single ink: night. |
+| `taara-mark-mono.svg` | One-colour printing, stickers, embossing. The two stars are cut out of a night tile. |
 
-Keep clear space around the lockup equal to the diameter of the small star in the mark (about a sixth of its height). Minimum sizes: mark 16px, lockup 96px wide.
+Keep clear space around the lockup equal to the diameter of the white star in the mark. Minimum sizes: mark 16px, lockup 96px wide.
 
-Don't recolour the star, rotate the mark, add a shadow or gradient, put the full-colour mark on a busy photo, or set the word "taara" in a font. The wordmark is drawn from strokes and circles that echo the mark; always use the file.
+Don't recolour the stars, rotate the mark, add a glow or gradient, put the full-colour mark on a busy photo, or set the word "taara" in a font. The wordmark is drawn from strokes and circles that echo the mark; always use the file.
 
 ## Colour
 
-The identity is three colours: **night** `#241f31`, **star** `#f6d32d` and **ember** (`#c64600` on light, `#ffa348` on dark).
+The identity is three colours: **night** `#241f31`, **star** `#f5c211` and **ember** (`#c64600` on light, `#ffa348` on dark).
 
 Star is a fill colour, not a text colour. It only goes on night or sky. Text on star is always night.
 
@@ -51,21 +52,21 @@ Don't hardcode these hex values in an app. Use libadwaita's named colours and CS
 
 ## Type
 
-The type family is **Adwaita Sans**, which is based on Inter. On the website, load Inter as the fallback so pages match the desktop. Code uses **Adwaita Mono** (based on Iosevka) with JetBrains Mono as the web fallback.
+The typeface is **Lexend**, with its wide letters. Because it is wide, controls are at least 34 px tall. Code uses **JetBrains Mono**. Both are bundled as web fonts under `assets/fonts/`.
 
-The Interface styles match the apps' style classes (`.title-1` to `.title-4`, `.heading`, `.body`, `.caption-heading`, `.caption`). In apps, apply the style class, not a size. `display` is for the website hero and banners only.
+The text styles match Taara UI (`.title-1` to `.title-4`, `.heading`, `.body`, `.caption`). In apps, apply the style, not a size. `display` is for the website hero and banners only.
 
 ## Spacing and shape
 
-Spacing runs on a 6px rhythm: `space-1` 6px through `space-8` 48px. `space-2` (12px) is the default widget margin.
-
-Radii: `radius-sm` 6px for buttons and entries, `radius-md` 12px for cards and boxed lists, `radius-lg` 18px for website panels. Circles (`radius-pill`) are the brand's signature shape; squares with sharp corners are not used.
+Spacing uses a 4px grid. Corners come in five steps: pill for controls, 24px for floating surfaces and cards, 16px for boxes and covers, 12px for windows and code, 8px for small items. An outer corner is always rounder than the corners inside it.
 
 ## App icons
 
-Every app icon follows the Taara icon rules in `icons/RULES.md`. All apps share one tile: a 112px Syahi (ink) squircle on a 128px canvas, from `#2b2638` at the top to `#1c1825` at the bottom. On it sits one abstract mark in warm white `#f6f5f4`. The mark says what the app's name means and quietly shows what the app does.
+Every app icon follows the Night rules in `icons/RULES.md`. Each icon shows one real object that comes from the app's name, drawn in light tints of one hue on a deep tile of the same hue, with a flat cast shadow. A small Taara star sits inlaid in every object. Start a new icon from `app-icon-template.svg` and the rules for building a new icon.
 
-The family trait is Taara gold: exactly one part of each mark is gold (`#f5c211`). Start from `app-icon-template.svg`. Symbolic icons are 16px, with 1.8px round lines in one colour, and the gold part becomes the filled shape.
+Symbolic icons are 16px, a 1.5px line with round ends, in one colour that GTK recolours.
+
+Peti's tool icons use the same tile, tones, edge and cast shadow, in the colour of each tool's group, with a simple sign in place of an object.
 
 ## Naming and IDs
 
@@ -83,9 +84,14 @@ App IDs use reverse DNS. Without a domain, use a GitHub organisation: `io.github
 
 | App | Summary | Icon | Status |
 | --- | --- | --- | --- |
-| Raag | Play your music | `raag-icon.svg` | First app, in development |
+| Raag | Play your music | A tanpura | Out now |
+| Din | Plan your days | A desk calendar | Out now |
+| Peti | Small tools, right in your browser | A tin trunk | Out now |
+| Yaad | Keep your photos close | A pinned instant photo | Planned |
+| Panna | Write, sketch and plan in one place | A page and a reed kalam | Planned |
+| Lekha | Keep track of your money | A cloth-bound ledger | Planned |
 
-**Raag** (राग) is the melodic framework of Indian classical music. Its icon is sound bars that fade from loud to quiet. Their outline makes a play button, and the loudest bar is gold.
+The icon files are `icons/raag-icon.svg` and `../assets/icons/<app>.svg`.
 
 ## Voice
 
