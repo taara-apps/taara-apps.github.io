@@ -1,99 +1,71 @@
 # Taara app icon rules
 
-Version 2, 17 December 2026. These rules sit on top of the Taara UI 1.0 kit.
-Each rule names the kit rule it comes from where there is one. An app icon is
-done only when it passes every rule below.
+Version 3, 18 December 2026. This replaces version 2 (one shared ink tile and an abstract mark). The icons are now the Night set.
 
-The Taara soul, in four lines:
-- **Calm.** One tile, one mark, one touch of gold.
-- **Round.** Pills, circles and soft corners, nested the kit's way.
-- **Meaningful.** The mark says what the app's name means, and quietly shows what the app does.
-- **Yours.** Small apps that stay on your device. The icon looks like a tool, not an ad.
+One icon for each Taara app, plus the Taara mark. The set is called **Night**. Each icon shows one object that comes from the app's name. The object is drawn in bright tints of one hue on a deep tile of the same hue, and a small Taara star in every icon marks it as a Taara app.
 
-## 1. Canvas and tile
+## The apps
 
-- The canvas is 128 × 128 px.
-- The tile is a squircle (superellipse, n = 5), 112 × 112 px, with an 8 px margin.
-- Every app uses the same tile: Syahi ink, a gradient from #2b2638 at the top to #1c1825 at the bottom.
-- The tile has a 1 px white edge at 10 %, so it holds on a black desktop (the kit's dark-mode edge).
-
-## 2. One mark
-
-- Each app has one abstract mark, not a drawing of an object.
-- The mark comes from the meaning of the app's name.
-- The mark also carries one quiet hint of what the app does. A user should be able to guess
-  the app from the icon alone, but the hint is never a literal picture.
-- Keep the mark inside the centre 84 × 84 px (22 to 106). No text, letters or numbers.
-
-## 3. Three colours only
-
-| Role | Colour | Use |
-| --- | --- | --- |
-| Mark | #f6f5f4 warm white | The main shapes |
-| Quiet | #f6f5f4 at 28 % | Guides and secondary parts |
-| Taara gold | #f5c211 | Exactly one part per icon |
-
-- Gold is the one colour every Taara icon shares. It marks the part that matters most:
-  the peak, the sun, the ribbon, the total, the thing kept inside (kit rules 4 and 7).
-- Never add a fourth colour.
-
-## 4. Shapes come from the kit
-
-- Lines are 7 to 8 px pills with round ends: the kit's 1.8 px icon line at 4× (kit rule 8).
-- Corners use the kit scale: pill, 12, 8, 4 (kit rule 2).
-- An outer corner is never tighter than the inner corner plus the gap (kit rule 3).
-- Where gold sits on top of white, a 4 to 5 px ring in the tile colour separates them.
-
-## 5. Flat and still
-
-- Flat shapes only. No gloss, glass, glow, shadows or 3D.
-- The only gradient is the tile's.
-
-## 6. Contrast
-
-- Mark on tile: 4.5:1 or more. Syahi gives 13.4:1.
-- Gold on tile: 3:1 or more. Syahi gives 8.8:1 (kit rule 8).
-
-## 7. The 16 px symbol
-
-- Each app has a 16 px symbolic icon in the kit's icon style: 1.8 px lines,
-  round caps and joins, one colour (#2e3436, recoloured by the desktop).
-- The gold part of the full icon becomes the symbol's filled shape.
-- File names: `io.github.taara_apps.<App>.svg` and `io.github.taara_apps.<App>-symbolic.svg`.
-
-## 8. Light, dark and small
-
-- Check every icon on #f1f3f5 and on #000.
-- Check every icon at 128, 64, 32 and 16 px. At 32 px the mark and its gold part must still read.
-
-## 9. Private and honest
-
-- No AI symbols: no sparkles, brains, wands or network dots (kit rule 12).
-- No cloud or upload symbols for apps that work on your device (kit rule 11).
-- No other company's logo, mascot or shape.
-
-## The marks
-
-| App | Does | Name means | Mark | Quiet hint | Gold |
+| App | Name means | Object | Where the star sits | Hue | Tile |
 | --- | --- | --- | --- | --- | --- |
-| Raag | Music player | Melody | Sound bars from loud to quiet | Their outline is a play button | The loudest bar |
-| Din | Calendar | Day | A sun rising over the horizon | Rows of dots, like days | The sun |
-| Panna | Notes | Page | A page with a turned corner | Lines of writing | The ribbon that keeps your place |
-| Yaad | Photos | Memory | A sun rising past a frame | A photo frame with a hill | The sun |
-| Abhi | Now Bar | Now | A line of time, filled up to a point | It sits in a bar, like the top bar | The point where you are |
-| Lekha | Money tracker | Account | Entries over a line | The total is a coin | The coin |
-| Peti | Tools | Box | A box with its lid lifted | The lid has a handle, like a toolbox | The thing kept inside |
+| Taara | star | **Born**: a small white star leaving the edge of the gold star rising from the corner. Each app is born from Taara. | It is the star | Gold `#f5c211` | `#17131f` |
+| Raag | melodic mode | A tanpura | Inlaid in the gourd | Vermilion `#e4472c` | `#5b1c12` |
+| Din | day | A desk calendar with binder rings and a grid of days | Marks today | Amber `#f0a51a` | `#60370a` |
+| Lekha | accounts | A cloth-bound ledger tied with a cord, ₹ on the cover | Corner of the cover label | Green `#1f8a57` | `#0c3723` |
+| Panna | page | A handwritten page and a reed kalam (the Indian writing pen) resting at the end of the last line, running off the tile | Heading mark on the page | Blue `#2a5fd0` | `#112653` |
+| Yaad | memory | An instant photo of the moon over the sea, pinned up | In the photo's sky | Rose `#dc5c7c` | `#582532` |
+| Peti | box | A tin trunk with two straps and a latch plate. Peti is small tools that run in the browser. | On the latch plate | Brown `#a8653a` | `#432817` |
 
-## Checklist
+## Family rules
 
-For each icon, check:
+A new app's icon follows the same rules.
 
-1. Tile is the 112 px Syahi squircle with an 8 px margin and a 10 % edge.
-2. One abstract mark, inside the centre 84 × 84 px, from the name's meaning.
-3. The mark has one quiet hint of what the app does.
-4. Only warm white, quiet white and one gold part.
-5. Mark ≥ 4.5:1 and gold ≥ 3:1 on the tile.
-6. Lines are pills, corners nest.
-7. No shadow, gloss or extra gradient.
-8. A 16 px symbol exists, with the gold part as its filled shape.
-9. Reads at 32 px on light and black.
+1. **Tile.** A squircle (superellipse, n = 5), 448 px on the 512 grid, with a small flat shadow under it.
+2. **One hue per app.** Every colour in the icon comes from that hue:
+
+   | Tone | Mix | Used for |
+   | --- | --- | --- |
+   | Tile | hue + 60 % black | The ground |
+   | Cast shadow | hue + 80 % black | Flat shadow under the object |
+   | Dark | hue + 40 % black | Dark parts of the object |
+   | Hue | the hue itself | Covers, headers, ink, the star |
+   | Light 1–3 | hue + 25, 50, 75 % white | Paper, faces, details |
+
+   Din's tile is mixed from a warmer amber (`#f08a1a`), so it doesn't turn olive. The Taara mark is the only icon with two hues: gold on ink.
+3. **Edge.** A 5 px line inside the tile in the hue's 50 % tint at 22 % opacity, so the deep tile still shows on black.
+4. **One object.** It comes from the app's name. Nothing floats around it except the Taara star.
+5. **Angle.** Flat and boxy objects (page, calendar, ledger, photo, trunk) tilt −8°. Long objects (tanpura, kalam) run at 40° or close to it.
+6. **Matte light.** Light comes from the top left. Each object has a base tone and a darker side on the right and bottom. No highlights, white edges, gradients, glass or glow.
+7. **Cast shadow.** A flat copy of the object, 22 px right and 24 px down, in the cast-shadow tone. No blur.
+8. **Crop.** A long object may run off the tile, such as the tanpura neck. Flat objects stay inside.
+9. **The Taara star.** One small four-point star in every icon, placed where it means something.
+10. **Distinct hues.** No two apps share a hue, so they stay apart in a dock at 32 px.
+
+## Building a new icon: the Raag rules
+
+Raag is the icon the whole set should aim for. These rules come from what makes it work. Follow them on top of the family rules when drawing a new app's icon.
+
+1. **A real object with roots.** Draw a thing a person in India would know by sight and that carries the name's meaning: an instrument, a craft tool, a household object. A tanpura says "raag" in a way a music note never can. Avoid generic office and screen objects.
+2. **Big and cropped.** The object fills the tile. Its main mass covers more than half of it, and at least one part runs off the edge, like the gourd at the bottom left and the neck at the top right. A cropped object feels close; a small one floating in the middle feels like clip art.
+3. **One round mass and one long line.** The shape is a circle (or soft round body) joined to a long, straight line, set on the 40° diagonal. Fill the tile from corner to corner. A shape like this reads at 32 px even as a silhouette.
+4. **Light on dark.** The large mass is in the pale tones (Light 1–3) and sits on the deep tile. The long line is in the dark tones. This contrast is what makes the icon glow without any glow.
+5. **One craft detail, built in.** Add one pattern that the real object has, drawn in the hue's own tone: the dotted inlay ring on the gourd, stitching on a cover, rivets on a trunk. Draw it on the object, never around it.
+6. **The star is an inlay.** The Taara star sits inside that craft detail, as if the maker set it there: the star in the tanpura's rosette. It is never stuck on top or floating beside the object.
+7. **One rhythm of fine lines.** One set of thin parallel lines gives the icon life up close: the tanpura's strings. Use one set at most, at 3 px on the 512 grid. They may fade at small sizes, and that is fine.
+8. **Few parts.** Count the shapes. Raag has a gourd, its shadow side, a ring, a star, a bridge, a neck, pegs and strings. If a new icon needs many more than that, take parts away.
+
+### Check before you finish
+
+- Squint at it, or look at it at 32 px. Do you still see one bold shape?
+- Is the object cropped by the tile on at least one side?
+- Is the star part of the object's own decoration?
+- Could you put it next to Raag without it looking smaller, flatter or busier?
+
+## Symbolic icons
+
+- 16 × 16, a 1.5 px line with round ends, in `#2e3436`. GTK recolours that value to match the theme.
+- They show the plain shape: note, calendar, ledger, page, photo, trunk and star.
+
+## Tool icons
+
+Peti's tools use the same tile, edge and cast shadow as the app icons. Each tool takes the hue of its group in Peti (`window.CATEGORIES` in `assets/js/registry.js`) and uses the same tones: the tile is the hue with 60 % black, the sign is in the 75 % tint, its details are in the 40 % shade, and its accent is in the 25 % tint. A tool shows a simple sign in place of an object, because a page of a hundred objects would be too busy.
