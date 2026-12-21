@@ -1,25 +1,24 @@
 # Taara website
 
-The website for Taara, a family of small open source apps for GNOME and the web. It is a plain static site: HTML, one stylesheet and one small script. There is no build step.
+The website for Taara, a family of small open source apps, made for Linux first and then for Windows, macOS, phones and the web. It is a plain static site with no build step: one page (`index.html`) holds the whole site, with its pages as routes such as `#/raag`, `#/apps` and `#/guidelines`.
 
-The site follows Taara UI 1.0: ink colours (near-black in light style, light grey in dark), the Lexend font at 16 px, pill controls, the kit's corner scale and "deep float" shadows, 1.8 px outline icons and 350 ms motion that stops. Fonts are served from `assets/fonts/`, so the site makes no calls to other servers.
+The site follows the Taara design system: ink colours (near-black in light style, light grey in dark), the Lexend font at 16 px, pill controls, one corner scale with G2 (superellipse) corners where the browser supports them, "deep float" shadows, 1.8 px outline icons and 350 ms motion that stops. Fonts are served from `assets/fonts/`, so the site makes no calls to other servers.
 
-Every colour comes from the Taara UI palette (`taara-brand/tokens.css`, from the kit's `tokens.json`): ink for the accent, and colour only for meaning (red for danger, green for success, gold for the star). Hover colours are mixed from the tokens. The only other colours are in the app icons and the logo, and the calendar colours in Din's quick-add demo, where they stand for the person's calendars.
+Every colour comes from the Taara palette, defined as CSS variables at the top of `index.html`: ink for the accent, and colour only for meaning (red for danger, green for success, gold for the star). The only other colours are in the app icons and the logo, and the calendar colours in Din's quick-add demo, where they stand for the person's calendars.
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Home page: hero, apps, principles, try Raag, contribute |
-| `raag/` | Raag's site: home and download pages, with the same styles as Din's site (its own copy) |
-| `din/` | Din's site, copied from `docs/` in Din's repository (it has its own styles) |
-| `apps/peti/` | Peti's overview page, using the shared Taara styles |
-| `design/` | The Taara UI 1.0 guide: overview and the 12 rules, foundations, components, patterns, platforms, accessibility and tokens (with the token files to download in `design/files/`). Its styles are in `assets/css/guide.css` |
-| `assets/css/site.css` | Page layout and website-only tokens |
-| `assets/js/theme.js` | Light and dark style toggle (follows the system until the visitor picks one) |
-| `assets/icons/` | App icons used on the home page |
-| `assets/fonts/` | Lexend and JetBrains Mono (SIL Open Font License), shared by every page |
-| `taara-brand/` | The brand kit. Colours, corners, shadows, motion and fonts come from `tokens.css` (Taara UI 1.0); `raag/taara.css` and `din/taara.css` are copies of it, logos and the Raag icon are used straight from here |
+| `index.html` | The whole site: home, apps, each app's page, the guidelines (foundations, patterns, platforms and 142 components), download, contribute and privacy. Styles and scripts are inside the file |
+| `guide/p/` | The live previews shown on each component page, one HTML file per component |
+| `app-icons/` | App icons used across the site |
+| `din/` | Din's own site, copied from `docs/` in Din's repository. The new site links to its guide and download pages |
+| `raag/`, `apps/peti/`, `design/*.html` | Old addresses. Each now redirects to its section of the new site, so existing links keep working |
+| `design/files/` | Token files to download (`tokens.json`, GTK CSS, Slint) |
+| `assets/fonts/` | Lexend and JetBrains Mono (SIL Open Font License). The site loads its fonts from here and makes no calls to other servers |
+| `taara-brand/` | The brand kit: logos, icon rules and tokens |
+| `404.html` | Sends unknown addresses to the site's own not-found page |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 All links are relative, so the site works at `https://taara-apps.github.io/` or under a project path such as `https://taara-apps.github.io/website/`.
@@ -39,4 +38,4 @@ Then open http://localhost:8000.
 
 ## Adding an app
 
-Copy an `<article class="app-card">` block in `index.html`, and for an app's site copy `raag/` to a new folder and change the text, icon and links.
+Add the app to the `APPS` list in `index.html` (name, tagline, description, platforms and version), and put its icon in `app-icons/`. Planned apps show Linux · Planned, because Taara is Linux first.
