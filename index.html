@@ -223,52 +223,14 @@ a.app-card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 .dl dt,.dl dd{padding:14px 0;border-top:1px solid var(--separator);margin:0}
 .dl dt{color:var(--text-2);font-size:16px}.dl dd{font-weight:500}
 .dl dd code{font:400 14px var(--mono)}
-.toc{position:sticky;top:76px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px;background:var(--view);border-radius:var(--r-pill);corner-shape:round;box-shadow:var(--sh1);margin-bottom:8px;scrollbar-width:none}
-.toc a{flex:none;height:34px;padding:0 14px;display:flex;align-items:center;border-radius:var(--r-pill);corner-shape:round;font-size:14px;font-weight:500;text-decoration:none;color:var(--text-2)}
-.toc a:hover{background:var(--hover);color:var(--text)}
-.toc a.on{background:var(--accent);color:var(--on-accent)}
 
 /* mock window */
-.shot{width:100%;height:auto;border-radius:var(--r24,24px);box-shadow:var(--sh2);margin:0 0 32px;display:block}.film{background:#0d0a14;margin-bottom:12px}.shot-note{font-size:14px;color:var(--text-2);text-align:center;margin:0 0 40px}
 .win{background:var(--view);border-radius:var(--r24,24px);box-shadow:var(--sh2);overflow:hidden;border:1px solid var(--separator)}
 .win-bar{display:flex;align-items:center;gap:8px;height:46px;padding:0 10px;border-bottom:1px solid var(--separator);font-size:14px;font-weight:600}
 .win-bar .t{flex:1;text-align:center}
 .win-bar .dots{display:flex;gap:6px}.win-bar .dots i{width:14px;height:14px;border-radius:50%;corner-shape:round;background:var(--fill)}
 .wb{width:30px;height:30px;border-radius:var(--r-pill);corner-shape:round;display:grid;place-items:center;color:var(--text)}
 
-/* Raag player mock */
-.player{display:grid;grid-template-columns:200px 1fr}
-.side{background:var(--sidebar);padding:12px 8px;display:flex;flex-direction:column;gap:2px;font-size:12px}
-.side .lbl{padding:8px 10px 4px;font-size:11px;font-weight:600;color:var(--text-2)}
-.side a{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:var(--r-sm);text-decoration:none;color:var(--text)}
-.side a.on{background:var(--accent);color:var(--on-accent)}
-.side a span{margin-left:auto;font-size:11px;opacity:.7}
-.pcontent{padding:18px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.banner{border-radius:var(--r-lg);padding:18px;display:flex;gap:18px;align-items:center;color:#fff;background:linear-gradient(120deg,#3d2a5c,#7a3b6e)}
-.cover{width:96px;height:96px;border-radius:var(--r12,12px);flex:none;position:relative;overflow:hidden}
-.banner small{opacity:.8;font-size:11px}.banner b{display:block;font-size:20px}
-.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.shelf .cover{width:100%;height:auto;aspect-ratio:1}
-.shelf .t{font-size:11px;margin-top:4px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pbar{display:flex;align-items:center;gap:14px;padding:10px 14px;border-top:1px solid var(--separator);background:var(--view)}
-.pbar .np{display:flex;gap:10px;align-items:center;min-width:0;width:220px}
-.pbar .np .cover{width:40px;height:40px;border-radius:var(--r8,8px)}
-.pbar .np b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pbar .np small{font-size:12px;color:var(--text-2)}
-.pc{display:flex;align-items:center;gap:4px}
-.pc .play{width:40px;height:40px;border-radius:50%;corner-shape:round;background:var(--accent);color:var(--on-accent);border:0;display:grid;place-items:center;cursor:pointer}
-.pc .ibtn{width:34px;height:34px}
-.seek{flex:1;display:flex;align-items:center;gap:10px;font:500 12px var(--font);color:var(--text-2);font-variant-numeric:tabular-nums;min-width:0}
-.seek svg{flex:1;height:16px;min-width:0;cursor:pointer}
-@media (max-width:760px){.player{grid-template-columns:1fr}.side{display:none}.shelf{grid-template-columns:repeat(3,1fr)}.shelf>:nth-child(n+4){display:none}.pbar{flex-wrap:wrap}.pbar .np{width:100%}}
-.styles{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.styles button{height:34px;padding:0 14px;border-radius:var(--r-pill);corner-shape:round;border:0;background:var(--fill);color:var(--text);font:500 12px var(--font);cursor:pointer}
-.styles button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-/* lyrics */
-.lyr{padding:28px;display:flex;flex-direction:column;gap:12px;font-size:20px;font-weight:500;color:var(--text-2);min-height:300px;justify-content:center}
-.lyr .l{transition:color var(--dur) var(--ease),transform var(--dur) var(--ease);transform-origin:left}
-.lyr .l.now{color:var(--text);transform:scale(1.04)}
-.lyr .l.done{opacity:.5}
-.script{display:flex;gap:6px;margin-bottom:4px}
 /* Din mock */
 .tabs{display:inline-flex;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:4px;background:var(--fill);border-radius:var(--r-pill);corner-shape:round;padding:4px;margin-bottom:20px}
 .tabs button{flex:none;height:34px;padding:0 16px;border-radius:var(--r-pill);corner-shape:round;border:0;background:transparent;color:var(--text);font:500 14px var(--font);cursor:pointer}
@@ -470,12 +432,142 @@ a.cat:hover{box-shadow:var(--sh2)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.motion .board [data-a]>*,.rv .labels>*{opacity:1!important;transform:none!important}}
 
+/* ---------- Raag page: grainy banners, real screenshots, small working parts ---------- */
+:root{--rg-coral:linear-gradient(90deg,#f5a08d,#f9cfb4 34%,#f7ebe4);--rg-gold:linear-gradient(90deg,#f7b27a,#fadcb0 36%,#f8f1e4);--rg-violet:linear-gradient(90deg,#b99fdc,#dccfee 38%,#f0ecf6);--rg-teal:linear-gradient(90deg,#86c5bd,#c3e2dc 38%,#eaf3f1);--rg-glass:rgba(255,255,255,.6);--rg-code:#1c1c1e}
+:root[data-theme=dark]{--rg-coral:linear-gradient(90deg,#7a4237,#4a3330 34%,#262223);--rg-gold:linear-gradient(90deg,#79512f,#48392c 36%,#252321);--rg-violet:linear-gradient(90deg,#57447a,#3a3349 38%,#232226);--rg-teal:linear-gradient(90deg,#2f615b,#2a403e 38%,#1f2525);--rg-glass:rgba(0,0,0,.32);--rg-code:#111113}
+.rg{display:flex;flex-direction:column;gap:clamp(44px,5vw,64px);padding-top:16px;line-height:1.5;overflow-x:clip}
+.rg section{padding:0}
+.rg h2{font-size:clamp(32px,4.4vw,48px);font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+.rg h3{font-size:20px;line-height:28px;text-wrap:balance}
+.rg .btn{font-weight:600}.rg .btn-lg{height:44px}
+.rg ul,.rg ol{list-style:none;margin:0;padding:0}
+.rg [hidden]{display:none!important}
+.rg-dim{color:var(--text-2)}
+.rg-note{font-size:14px;line-height:20px;color:var(--text-2)}
+.rg-b{display:block;font-size:14px;line-height:20px;font-weight:600}.rg-s{display:block;font-size:12px;line-height:16px}
+.rg-art{width:40px;height:40px;border-radius:var(--r8,8px);flex:none}
+.rg-g{position:relative;isolation:isolate;border-radius:var(--r24,24px);background:var(--g)}
+.rg-g::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url(raag/images/grain.png) 0 0/192px;pointer-events:none}
+.rg-g[data-tone=coral]{--g:var(--rg-coral)}.rg-g[data-tone=gold]{--g:var(--rg-gold)}.rg-g[data-tone=violet]{--g:var(--rg-violet)}.rg-g[data-tone=teal]{--g:var(--rg-teal)}.rg-g[data-tone=night]{--g:linear-gradient(90deg,#26356f,#1d2342 38%,#17181f)}
+.rg-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px 56px;align-items:end}
+.rg-head p{max-width:480px}
+.rg-stack{display:flex;flex-direction:column;gap:32px}
+.rg-shot{width:100%;height:auto;max-width:800px;margin:0 auto;border-radius:var(--r16,16px);box-shadow:0 24px 48px -16px rgba(24,36,49,.35)}
+.rg-phone{filter:drop-shadow(0 16px 32px rgba(0,0,0,.28));width:252px;height:auto;flex:none}
+.rg-only-phone{display:none}
+/* a round group of choices, and separate pills */
+.rg-seg{display:flex;padding:4px;border-radius:var(--r-pill);corner-shape:round;background:var(--rg-glass)}
+.rg-pills{display:flex;flex-wrap:wrap;gap:4px}
+.rg-seg button,.rg-pills button{height:36px;padding:0 16px;border:0;border-radius:var(--r-pill);corner-shape:round;background:transparent;color:var(--text);font:600 14px var(--font);white-space:nowrap;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.rg-pills button{padding:0 12px;background:var(--fill)}
+.rg .rg-seg button[aria-pressed=true],.rg .rg-pills button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+/* hero */
+.rg-hero{display:flex;flex-direction:column;gap:16px}
+.rg-hero .icon{position:absolute;left:32px;bottom:-77px;width:264px;height:264px}
+.rg-hero .clip{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.rg-hero .clip img{position:absolute;right:56px;top:48px;width:288px}
+.rg-hero .txt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:56px 0 56px 328px;max-width:772px}
+.rg-hero h1{font-size:clamp(64px,8vw,104px);line-height:1;font-weight:500;letter-spacing:-.03em}
+.rg-hero .tag{font-size:24px;line-height:32px;font-weight:500}
+.rg-hero .meta{display:flex;margin-top:8px;padding:4px 4px;border-radius:var(--r-pill);corner-shape:round;background:var(--rg-glass);font-size:12px;line-height:16px;font-weight:600}
+.rg-hero .meta li{padding:0 8px}.rg-hero .meta li+li{border-left:1px solid color-mix(in srgb,var(--text) 25%,transparent)}
+.rg-hero .ctas{display:flex;flex-wrap:wrap;gap:8px;padding-left:328px}
+.rg-film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r24,24px);background:#0d0b12;box-shadow:0 24px 48px -16px rgba(24,36,49,.3);margin-bottom:12px}
+.rg-home,.rg-narrow{overflow:hidden;padding:clamp(24px,5vw,56px) clamp(24px,5vw,56px) 0!important}
+.rg-home .rg-shot{max-width:840px;margin:clamp(24px,4vw,48px) auto -40px}
+/* lyrics and library */
+.rg-stage{padding:clamp(12px,3vw,32px);display:flex;flex-direction:column;gap:24px}
+.rg-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.rg-songs{display:flex;flex-wrap:wrap;gap:8px}
+.rg-songs button{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px 8px 8px;border:0;border-radius:var(--r16,16px);background:var(--rg-glass);color:var(--text);font-family:var(--font);text-align:left;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.rg-songs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+/* sleep timer: always dark, like Raag's player at night */
+.rg-sleep{color:#fff;overflow:hidden;padding:clamp(24px,5vw,56px) clamp(16px,5vw,56px) 0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px 56px}
+.rg-sleep :focus-visible{outline-color:#deddda}
+.rg-sleep .say{display:flex;flex-direction:column;gap:16px;padding-bottom:clamp(8px,5vw,56px)}
+.rg-sleep .say>p{max-width:440px;color:#d5d8e2}
+.rg-sleep .rg-s,.rg-sleep .cap{color:#a6a6ad}
+.rg-pop{max-width:400px;background:#1c1c1e;border-radius:var(--r24,24px);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 48px -12px rgba(0,0,0,.6);padding:16px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}
+.rg-pop.slim{flex-direction:row;align-items:center;padding:8px 16px;border-radius:var(--r16,16px);margin-top:16px;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.rg-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rg-line>:first-child{flex:1 0 auto}
+.rg-sleep button{border:0;border-radius:var(--r-pill);corner-shape:round;background:#2c2c2e;color:#fff;font:600 14px var(--font);height:36px;padding:0 16px;cursor:pointer}
+.rg-sleep button.go,.rg-sleep button[aria-pressed=true],.rg .rg-sleep .rg-seg button[aria-pressed=true]{background:#deddda;color:#241f31}
+.rg-sleep .rg-seg{background:#2c2c2e}.rg-sleep .rg-seg button{flex:1 1 0;padding:0;background:transparent}.rg-sleep .rg-seg button:last-child{flex-grow:2}
+.rg-step{display:flex;align-items:center;height:36px;border-radius:var(--r-pill);corner-shape:round;background:#2c2c2e}
+.rg-step button{width:36px;padding:0;background:transparent;font-size:20px}.rg-step output{min-width:32px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.rg-badge{flex:none;width:36px;height:36px;border-radius:50%;corner-shape:round;display:grid;place-items:center;transition:background var(--dur) var(--ease)}
+.rg-badge.on{background:#deddda;color:#241f31}
+.rg-foot{display:flex;align-items:center;gap:12px;margin:4px -16px -16px;padding:12px 16px;border-top:1px solid #38383a}.rg-foot>:nth-child(2){flex:1}
+.rg-ring{display:flex;align-items:center;gap:12px;padding-top:4px}.rg-ring p{flex:1}
+.rg-device{position:relative;justify-self:center;width:min(100%,368px);height:608px;overflow:hidden}
+.rg-device>img{position:absolute;left:0;top:0;width:100%}
+.rg-sheet{position:absolute;left:11px;right:11px;bottom:0;background:#1c1c1e;border-radius:var(--r24,24px) var(--r24,24px) 0 0;box-shadow:0 -16px 40px rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.12);padding:8px 16px 24px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.rg-sheet i{align-self:center;width:36px;height:4px;border-radius:999px;background:#636366}
+.rg-sheet .four{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rg-sheet .four button{height:44px;padding:0 8px}
+.rg-sheet p{font-size:14px;line-height:20px;color:#d5d8e2}
+/* small parts */
+.rg-cards{display:flex;flex-wrap:wrap;gap:24px}
+.rg-cards>.rg-g{flex:1 1 380px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:24px;justify-content:space-between}
+.rg-cards>.rg-g.wide{flex:999 1 560px}
+.rg-cards p{max-width:480px}
+.rg-in{background:var(--view);border-radius:var(--r16,16px);padding:16px;display:flex;flex-direction:column;gap:16px;box-shadow:0 8px 24px -8px rgba(24,36,49,.2)}
+.rg-play{display:flex;align-items:center;gap:12px}.rg-play>span{flex:1;min-width:0}
+.rg-play>:first-child{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;corner-shape:round;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer}
+.rg-play .btn,.rg-play>.btn{height:36px;padding:0 16px;font-size:14px}
+.rg-seek{display:block;width:100%;height:64px;overflow:visible;cursor:pointer;touch-action:pan-y;fill:none;stroke:var(--accent);stroke-linecap:round}
+.rg-seek .rest{stroke:var(--control-edge)}.rg-seek .tail{fill:var(--accent);stroke:none;opacity:.35}
+.rg-time{display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.rg-find{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:var(--r-pill);corner-shape:round;background:var(--fill)}
+.rg-find input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:400 16px var(--font)}
+.rg-find:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.rg-hits{min-height:100px}.rg-hits li,.rg-q li{display:flex;align-items:center;gap:12px}.rg-hits li{padding:4px 0}
+.rg-tries button{height:32px;font-size:12px}
+.rg-q{padding:4px 0!important;gap:0}.rg-q li{padding:8px 4px 8px 16px;background:var(--view);transition:background var(--dur) var(--ease)}.rg-q li.held{background:var(--fill)}
+.rg-q li>span{flex:1;min-width:0}.rg-q button{width:44px;height:44px;padding:0;border:0;border-radius:50%;corner-shape:round;background:transparent;color:var(--text-2);display:grid;place-items:center;cursor:grab;touch-action:none}.rg-q .held button{cursor:grabbing}
+.rg-outs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rg-outs button{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px;border:0;border-radius:var(--r16,16px);background:var(--fill);color:var(--text);font-family:var(--font);text-align:left;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.rg-outs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.rg-outs .o{flex:none;width:40px;height:40px;border-radius:50%;corner-shape:round;background:var(--view);color:var(--text);display:grid;place-items:center}
+.rg-lev{flex:1 1 200px;display:grid;grid-template-columns:12px 1fr;align-items:center;gap:4px 8px;font-size:12px;line-height:16px;font-weight:600;color:var(--text-2)}
+.rg-lev div{height:8px;border-radius:999px;background:var(--track)}.rg-lev i{display:block;height:8px;border-radius:999px;background:var(--accent);transition:width var(--dur) var(--ease)}
+.rg-rest{gap:16px}.rg-rest>.card{flex:1 1 232px;padding:24px}.rg-rest h3{margin-bottom:12px}.rg-rest ul{display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:20px}
+.rg-narrow{display:flex;flex-direction:column;align-items:center;gap:40px}.rg-narrow>div:first-child{max-width:600px;text-align:center}.rg-narrow p{margin-top:12px}
+.rg-four{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2vw,24px);width:100%;height:clamp(300px,40vw,344px)}.rg-four>:nth-child(odd){margin-top:32px}
+.rg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px 56px;align-items:start}.rg-two>*{min-width:0}
+.rg-two>:first-child>p{max-width:440px}
+.rg-big{font-size:clamp(40px,5.6vw,64px)!important;line-height:1.1!important;margin-bottom:16px!important}
+.rg-net{margin:0;padding:8px 24px}.rg-net div{padding:16px 0}.rg-net div+div{border-top:1px solid var(--separator)}.rg-net dt{font-weight:600}.rg-net dd{margin:0;color:var(--text-2)}
+.rg-get{padding:clamp(24px,5vw,56px)!important;align-items:center}.rg-get>:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:16px}.rg-get>:first-child>img{width:84px}
+.rg-get .rg-in{border-radius:var(--r24,24px)}
+.rg-code{display:flex;flex-direction:column;gap:12px;min-height:120px;padding:16px;border-radius:var(--r16,16px);background:var(--rg-code);color:#fff}
+.rg-code code{font:400 14px/24px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.rg-code .copy{align-self:flex-end;margin-top:auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 16px;border:0;border-radius:var(--r-pill);corner-shape:round;background:#2c2c2e;color:#fff;font:600 14px var(--font);cursor:pointer}.rg-code :focus-visible{outline-color:#deddda}
+.rg-get .rg-note{padding:0 4px}.rg-get .rg-note+.rg-note{padding:12px 4px 4px;border-top:1px solid var(--separator)}
+.rg-word{font-size:64px;line-height:88px;font-weight:600}
+.rg-dl{margin:0;display:grid;grid-template-columns:112px 1fr;font-size:14px;line-height:20px}.rg-dl>*{margin:0;padding:12px 0;overflow-wrap:anywhere}.rg-dl>:nth-child(n+3){border-top:1px solid var(--separator)}.rg-dl dt{color:var(--text-2)}
+@media (max-width:1020px){.rg-rest>.card{flex-basis:calc(50% - 8px)}.rg-hero .clip,.rg-four>:last-child{display:none}}
+@media (max-width:760px){
+ .rg-only-wide{display:none!important}.rg-only-phone{display:block}
+ .rg-hero .icon{position:static;width:136px;height:136px;margin:24px 0 0 8px}.rg-hero .txt{padding:0 24px 32px;max-width:none}.rg-hero .ctas{padding-left:0}.rg-hero .ctas .btn{flex:1 1 auto}
+ .rg-peek{height:312px;margin-top:24px;overflow:hidden}.rg-peek img{margin:0 auto}
+ .rg-stage .rg-shot{aspect-ratio:9/10;object-fit:cover;object-position:49% 0}.rg-stage .rg-shot.ly{object-position:78% 0}
+ .rg-songs button{flex-direction:column;gap:4px;padding:8px;text-align:center}
+ .rg-seg button,.rg-pills button,.rg-play>.btn,.rg-code .copy{height:44px}.rg-tabs button{padding:0 8px;font-size:12px}
+ .rg-device{height:520px}
+ .rg-cards{flex-wrap:nowrap;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}.rg-cards::-webkit-scrollbar{display:none}
+ .rg .rg-cards>*,.rg .rg-cards>.rg-g.wide{flex:0 0 88%;scroll-snap-align:start}
+ .rg-play{flex-wrap:wrap}.rg-play>.btn{flex:1 1 100%}
+ .rg-outs{grid-template-columns:1fr}
+ .rg-dl>*{padding:8px 0}
+ .rg-get .rg-in,.rg-code{padding:12px}
+}
+
 /* corners: G2 (superellipse) where supported, same look elsewhere */
 @supports (corner-shape: superellipse(1.5)){:root{--r4:5px;--r8:11px;--r12:16px;--r16:22px;--r24:32px}*,*::before,*::after{corner-shape:superellipse(1.5)}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.5-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></symbol><symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></symbol><symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 3 3.5 3.5L17 10M3.5 11V9.5a3 3 0 0 1 3-3h14M7 21l-3.5-3.5L7 14M20.5 13v1.5a3 3 0 0 1-3 3h-14"/></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol><symbol id="i-list-music" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h6M16 19.5V11l4-1"/><circle cx="14.2" cy="19.5" r="1.8"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5l11-2v12.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></symbol><symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M15.5 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14.3A6 6 0 0 1 21 20"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.2C20 15.3 12 20 12 20z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-11a6.5 6.5 0 0 1 13 0c0 5.5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M8 14h8"/><circle cx="6.5" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="10.2" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="13.8" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10" r="1.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 15-5-5L5 20"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol><symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 20v-9"/><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/><path d="M14.12 3.88 16 2"/><path d="M21 21a4 4 0 0 0-3.81-4"/><path d="M21 5a4 4 0 0 1-3.55 3.97"/><path d="M22 13h-4"/><path d="M3 21a4 4 0 0 1 3.81-4"/><path d="M3 5a4 4 0 0 0 3.55 3.97"/><path d="M6 13H2"/><path d="m8 2 1.88 1.88"/><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/></symbol><symbol id="i-git-pull-request" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M3 19.5h18"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7C10.5 5.5 8 5 3.5 5v13.5c4.5 0 7 .5 8.5 2 1.5-1.5 4-2 8.5-2V5C16 5 13.5 5.5 12 7zM12 7v13.5"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-grip-vertical" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 18a8.5 8.5 0 1 1 15 0"/><path d="m12 14 4-4.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 15v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.6 19a4.3 4.3 0 0 1-.4-8.6A5.8 5.8 0 0 1 18 11.6 3.7 3.7 0 0 1 17.5 19z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-house" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M6 10l6-6 6 6"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.5-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></symbol><symbol id="i-skip-back" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></symbol><symbol id="i-skip-forward" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 3 3.5 3.5L17 10M3.5 11V9.5a3 3 0 0 1 3-3h14M7 21l-3.5-3.5L7 14M20.5 13v1.5a3 3 0 0 1-3 3h-14"/></symbol><symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol><symbol id="i-list-music" viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h6M16 19.5V11l4-1"/><circle cx="14.2" cy="19.5" r="1.8"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5l11-2v12.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></symbol><symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M15.5 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14.3A6 6 0 0 1 21 20"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.2C20 15.3 12 20 12 20z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.5-6.5-11a6.5 6.5 0 0 1 13 0c0 5.5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><rect x="7" y="14" width="10" height="6" rx="1"/></symbol><symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M8 14h8"/><circle cx="6.5" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="10.2" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="13.8" cy="10" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10" r="1.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.8"/><path d="m21 15-5-5L5 20"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol><symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol><symbol id="i-qr-code" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 20v-9"/><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"/><path d="M14.12 3.88 16 2"/><path d="M21 21a4 4 0 0 0-3.81-4"/><path d="M21 5a4 4 0 0 1-3.55 3.97"/><path d="M22 13h-4"/><path d="M3 21a4 4 0 0 1 3.81-4"/><path d="M3 5a4 4 0 0 0 3.55 3.97"/><path d="M6 13H2"/><path d="m8 2 1.88 1.88"/><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"/></symbol><symbol id="i-git-pull-request" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M3 19.5h18"/></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-hand-heart" viewBox="0 0 24 24"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7C10.5 5.5 8 5 3.5 5v13.5c4.5 0 7 .5 8.5 2 1.5-1.5 4-2 8.5-2V5C16 5 13.5 5.5 12 7zM12 7v13.5"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol><symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol><symbol id="i-grip-vertical" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol><symbol id="i-sleep-timer" viewBox="0 0 24 24"><path d="M12 7.5V12l3 2M20.5 12A8.5 8.5 0 1 1 12 3.5"/><path d="M16 3.5h4l-4 4.5h4"/></symbol><symbol id="i-speaker" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="1"/><path d="M12 7.5h.01"/><circle cx="12" cy="14" r="3"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14.5h2.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2zM20 14.5h-2.5a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h.5a2 2 0 0 0 2-2z"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.5 18a8.5 8.5 0 1 1 15 0"/><path d="m12 14 4-4.5"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 15v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-list-checks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7.6 19a4.3 4.3 0 0 1-.4-8.6A5.8 5.8 0 0 1 18 11.6 3.7 3.7 0 0 1 17.5 19z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol><symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol><symbol id="i-shapes" viewBox="0 0 24 24"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2"/><path d="M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2"/><circle cx="12" cy="12" r="1"/><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"/></symbol></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hdr" id="hdr">
@@ -595,129 +687,142 @@ a.cat:hover{box-shadow:var(--sh2)}
 <div class="page" data-page="/raag">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><svg class="i"><use href="#i-chevron-right"/></svg><a href="#/apps">Apps</a><svg class="i"><use href="#i-chevron-right"/></svg><span aria-current="page">Raag</span></nav>
-    <div class="app-hero">
-      <img class="icon" src="app-icons/raag.png" alt="Raag app icon">
-      <span class="labels"><span class="plabel"><svg class="i"><use href="#i-monitor"/></svg>Linux</span><span class="ver">v0.4.0</span></span>
-      <h1>Raag</h1><p class="tag">Play your music</p>
-      <p class="lead">A music player for the songs you already own. It tidies your library, shows lyrics as they’re sung, and slowly learns what you like. It works fully offline, and nothing leaves your computer unless you switch it on.</p>
-      <div class="ctas"><a class="btn btn-primary btn-lg" href="https://github.com/taara-apps/raag/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download for Linux</a><a class="btn btn-fill btn-lg" href="#/raag#r-install">How to Install</a></div>
-      <ul class="facts"><li><svg class="i"><use href="#i-check"/></svg>Free and open source</li><li><svg class="i"><use href="#i-check"/></svg>No telemetry or accounts</li><li><svg class="i"><use href="#i-check"/></svg>Offline by default</li></ul>
-    </div>
+    <div class="rg">
 
-    <video class="shot film" controls preload="none" playsinline width="1920" height="1080" poster="assets/video/raag-film-poster.jpg" aria-label="Raag: the film. 51 seconds, with music and no speech"><source src="assets/video/raag-film.mp4" type="video/mp4"><a href="assets/video/raag-film.mp4">Watch the film</a></video>
-    <p class="shot-note">51 seconds, best with sound. The songs, artists and covers are made up.</p>
-
-    <img class="shot rv" src="raag/images/hero.webp" width="1800" height="1013" loading="lazy" alt="Raag’s Home in a window, and Now Playing in a phone-sized window">
-
-    <div class="win rv" aria-label="Raag, drawn as an example: Home page with a player bar">
-      <div class="win-bar"><span class="wb"><svg class="i"><use href="#i-layers"/></svg></span><span class="t">Home</span><span class="wb"><svg class="i"><use href="#i-search"/></svg></span><span class="dots"><i></i><i></i><i></i></span></div>
-      <div class="player">
-        <div class="side"><span class="lbl">Library</span>
-          <a class="on" href="#/raag"><svg class="i"><use href="#i-house"/></svg>Home</a><a href="#/raag"><svg class="i"><use href="#i-shuffle"/></svg>Mixes<span>6</span></a><a href="#/raag"><svg class="i"><use href="#i-music"/></svg>Songs<span>412</span></a><a href="#/raag"><svg class="i"><use href="#i-disc"/></svg>Albums<span>38</span></a><a href="#/raag"><svg class="i"><use href="#i-users"/></svg>Artists<span>24</span></a><a href="#/raag"><svg class="i"><use href="#i-heart"/></svg>Favourites<span>57</span></a>
-          <span class="lbl">Playlists</span><a href="#/raag"><svg class="i"><use href="#i-list-music"/></svg>Long Drive</a><a href="#/raag"><svg class="i"><use href="#i-list-music"/></svg>Sunday Slow</a>
-        </div>
-        <div class="pcontent">
-          <div class="banner"><div class="cover" style="background:conic-gradient(from 40deg,#f5c211,#e4462d,#7a3b6e,#f5c211)"></div><div><small>Right now · because you play it in the evening</small><b>Paper Lanterns</b><span style="opacity:.85;font-size:12px">The Quiet Hours · 9 songs</span><div style="display:flex;gap:6px;margin-top:10px"><span class="chip" style="background:#fff;color:#241f31"><svg class="i"><use href="#i-play"/></svg>Play</span><span class="chip" style="background:rgba(255,255,255,.18);color:#fff"><svg class="i"><use href="#i-shuffle"/></svg>Shuffle</span></div></div></div>
-          <div><b style="font-size:14px">Forgotten favourites</b><div class="shelf" style="margin-top:8px" id="shelf"></div></div>
+    <section class="rg-hero" aria-label="Raag">
+      <div class="rg-g" data-tone="coral">
+        <img class="icon" src="raag/icon.svg" width="264" height="264" alt="Raag app icon">
+        <div class="clip"><img class="rg-phone" src="raag/images/phone-playing.webp" width="368" height="730" alt="Now Playing in a phone-sized window"></div>
+        <div class="txt">
+          <span class="rg-b">New in 0.4.0: a new look, and an ear for music</span>
+          <h1>Raag</h1><p class="tag">Play your music.</p>
+          <p style="max-width:440px">A music player for the songs you already have. It shows their lyrics as they’re sung, learns what you like, and works offline.</p>
+          <ul class="meta"><li>Linux</li><li>Free, open source</li><li>No account</li></ul>
         </div>
       </div>
-      <div class="pbar">
-        <div class="np"><div class="cover" style="background:conic-gradient(from 40deg,#f5c211,#e4462d,#7a3b6e,#f5c211)"></div><div style="min-width:0"><b>Lanterns on the River</b><small>The Quiet Hours</small></div></div>
-        <div class="pc"><button class="ibtn" aria-label="Previous"><svg class="i i20"><use href="#i-skip-back"/></svg></button><button class="play" id="playBtn" aria-label="Play"><svg class="i i20"><use href="#i-play"/></svg></button><button class="ibtn" aria-label="Next"><svg class="i i20"><use href="#i-skip-forward"/></svg></button></div>
-        <div class="seek"><span id="tNow">1:24</span><svg id="seekSvg" viewBox="0 0 400 16" preserveAspectRatio="none" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="228" aria-valuenow="84" tabindex="0"></svg><span>3:48</span></div>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:20px;text-align:center">
-      <p style="font-size:14px;color:var(--text-2)">An illustration, not a screenshot. Press play, and try each seek bar style Raag offers.</p>
-      <div class="styles" role="group" aria-label="Seek bar style" id="seekStyles"></div>
-    </div>
+      <div class="ctas"><a class="btn btn-primary btn-lg" href="#/raag#r-install"><svg class="i i20"><use href="#i-download"/></svg>Download for Linux</a><button type="button" class="btn btn-fill btn-lg" id="rgWatch"><svg class="i"><use href="#i-play"/></svg>Watch the Film</button></div>
+    </section>
 
-    <nav class="toc" style="margin-top:56px" aria-label="On this page" id="raagToc">
-      <a href="#r-home">Home</a><a href="#r-lyrics">Lyrics</a><a href="#r-library">Library</a><a href="#r-listen">Listening</a><a href="#r-queue">Up Next</a><a href="#r-search">Search</a><a href="#r-extras">Extras</a><a href="#r-details">Details</a><a href="#r-install">Install</a>
-    </nav>
+    <section id="r-film" aria-label="The film">
+      <video class="rg-film" id="rgFilm" controls preload="none" playsinline width="1920" height="1080" poster="assets/video/raag-film-poster.jpg" aria-label="Raag: the film. 51 seconds, with music and no speech"><source src="assets/video/raag-film.mp4" type="video/mp4"><a href="assets/video/raag-film.mp4">Watch the film</a></video>
+      <p class="rg-note">51 seconds, best with sound. The songs, artists and covers on this page are made up.</p>
+    </section>
 
-    <div class="feat rv" id="r-home">
-      <div><p class="eyebrow">Home</p><h2>A home page that pays attention</h2><p>Each time you open Raag, Home is planned again from what you’ve been playing, and every pick says why it’s there.</p>
-        <ul class="ticks"><li><svg class="i"><use href="#i-check"/></svg><span><b>Right Now</b> suggests something for this moment, with its reason and a pause button.</span></li><li><svg class="i"><use href="#i-check"/></svg><span><b>A Line for Today</b> starts a favourite song from one memorable line.</span></li><li><svg class="i"><use href="#i-check"/></svg><span>Shelves reorder themselves around what you actually play from them.</span></li><li><svg class="i"><use href="#i-check"/></svg><span><b>Something Different</b> and <b>Forgotten Favourites</b> stop you getting stuck in a loop.</span></li><li><svg class="i"><use href="#i-check"/></svg><span>The plan holds for five minutes after you leave, so nothing jumps around.</span></li></ul></div>
-      <div class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px">
-        <div class="banner"><div class="cover" style="width:72px;height:72px;background:repeating-linear-gradient(45deg,#2f7a5b 0 10px,#3f9a73 10px 20px)"></div><div><small>Right now · new in your library, not played yet</small><b>Green Hour</b><span style="opacity:.85;font-size:12px">Field Notes</span></div></div>
-        <div style="background:var(--window);border-radius:var(--r-lg);padding:18px"><span class="eyebrow">A line for today</span><p style="font-size:20px;font-weight:500;margin-top:8px">“and the lamps came on one by one”</p><span style="font-size:12px;color:var(--text-2)">Lanterns on the River · play from this line</span></div>
-      </div>
-    </div>
+    <section class="rg-g rg-home rv" data-tone="coral" id="r-home">
+      <div class="rg-head"><h2>A home that learns what you love</h2><p>Home is planned again each time you open it, from what you finish, what you skip and the time of day. Every pick says why it’s there, and old habits fade in about two weeks.</p></div>
+      <img class="rg-shot rg-only-wide" src="raag/images/home.webp" width="1280" height="800" loading="lazy" alt="Raag’s Home: Purani Mehfil suggested for right now, a line from a loved song, and shelves of albums">
+      <div class="rg-peek rg-only-phone"><img class="rg-phone" src="raag/images/phone-home.webp" width="368" height="730" loading="lazy" alt="Raag’s Home in a phone-sized window"></div>
+    </section>
 
-    <div class="feat flip rv" id="r-lyrics">
-      <div><p class="eyebrow">Lyrics</p><h2>Words that follow the music</h2><p>Lines light up as they’re sung, and the current line rides along in the player bar even when the big player is closed.</p>
-        <ul class="ticks"><li><svg class="i"><use href="#i-check"/></svg>Timed lyrics from a .lrc file, from the song’s own tags, or (if you allow it) from the internet.</li><li><svg class="i"><use href="#i-check"/></svg>Plain, untimed lyrics get estimated timing.</li><li><svg class="i"><use href="#i-check"/></svg>Lyrics found online are saved beside the song, never over a file you already have.</li><li><svg class="i"><use href="#i-check"/></svg>Gurmukhi and Devanagari can be shown as written, in Latin letters, or both. Search works with your own spelling.</li></ul></div>
-      <div class="card" style="padding:8px">
-        <div style="padding:16px 20px 0" class="script" role="group" aria-label="Script"><button class="chip on" data-scr="w" aria-pressed="true">As Written</button><button class="chip" data-scr="l" aria-pressed="false">Latin Letters</button><button class="chip" data-scr="b" aria-pressed="false">Both</button></div>
-        <div class="lyr" id="lyr" aria-live="off"></div>
-        <p style="padding:0 20px 16px;font-size:12px;color:var(--text-2)">Sample text written for this page.</p>
-      </div>
-    </div>
-
-    <img class="shot rv" src="raag/images/lyrics.webp" width="1800" height="1013" loading="lazy" alt="Lyrics in the big player: the line being sung is bright">
-
-    <div class="feat rv" id="r-library">
-      <div><p class="eyebrow">Library</p><h2>Your music, tidied for you</h2><p>Point Raag at ~/Music or any folders you like. It notices new files on its own and only ever reads the folders you chose.</p>
-        <ul class="ticks"><li><svg class="i"><use href="#i-check"/></svg>Browse by album, artist or song, with Favourites and playlists in the sidebar.</li><li><svg class="i"><use href="#i-check"/></svg>Messy tags are cleaned: shared credits split, “feat.” pulled out, remixes and slowed versions grouped with the original, misspelt artists merged, duplicates hidden.</li><li><svg class="i"><use href="#i-check"/></svg><b>Organise Library</b> files songs into Artist / Album / Title, shows every move first, and keeps your plays and lyrics attached.</li><li><svg class="i"><use href="#i-check"/></svg>The tag editor changes only the fields you touch. The audio is never altered.</li><li><svg class="i"><use href="#i-check"/></svg>Heavy work runs in the background, so big libraries never freeze the window.</li></ul></div>
-      <div class="card" style="padding:20px">
-        <div style="display:flex;gap:16px;align-items:center;margin-bottom:12px"><div class="cover" style="width:88px;height:88px;background:radial-gradient(circle at 30% 30%,#f5c211,#9c6e03)"></div><div><span class="eyebrow">Album</span><b style="display:block;font-size:20px">Harvest Moon Sessions</b><span style="font-size:14px;color:var(--text-2)">The Quiet Hours · 2024 · 8 songs</span></div></div>
-        <div id="tracks"></div>
-      </div>
-    </div>
-
-    <img class="shot rv" src="raag/images/library.webp" width="1800" height="1013" loading="lazy" alt="An album page in the light style over the album grid in the dark style">
-
-    <div class="feat flip rv" id="r-listen">
-      <div><p class="eyebrow">Listening</p><h2>Mixes and radio that learn</h2><p>Raag notices what you finish, what you skip and when you listen. Old habits fade within a couple of weeks, and a song you just heard gets a short rest.</p>
-        <ul class="ticks"><li><svg class="i"><use href="#i-check"/></svg>Mixes built from what you play most.</li><li><svg class="i"><use href="#i-check"/></svg>Smart shuffle keeps one artist from playing twice in a row, or switch to plain random.</li><li><svg class="i"><use href="#i-check"/></svg><b>Keep the Music Going</b> picks more when the queue runs out, with room for songs you rarely hear.</li><li><svg class="i"><use href="#i-check"/></svg>Finds songs that sound alike by listening in the background; you set how close.</li></ul></div>
-      <div class="grid g2" id="mixes"></div>
-    </div>
-
-    <div class="feat rv" id="r-queue">
-      <div><p class="eyebrow">Playing</p><h2>Up Next, your way</h2><p>See what’s coming, drag songs into order and add related or random picks. Slips are undone from a small toast, not a warning box.</p>
-        <ul class="ticks"><li><svg class="i"><use href="#i-check"/></svg>Gapless playback, ReplayGain volume matching, media keys and the system’s media controls.</li><li><svg class="i"><use href="#i-check"/></svg>An Audio Output panel: pick the device (Bluetooth shows its battery), stereo or mono, balance and live meters.</li><li><svg class="i"><use href="#i-check"/></svg>Playlists are plain .m3u8 files in your folders, so other players can read them too.</li></ul></div>
-      <div class="card" style="padding:12px" id="queue" aria-label="Up Next, drag to reorder"></div>
-    </div>
-
-    <div class="feat flip rv" id="r-search">
-      <div><p class="eyebrow">Search</p><h2>Search that forgives typos</h2><p>Missing spaces, missing accents and loose spellings are fine. Results come back as songs, albums and artists, and lyrics are searched too.</p>
-        <ul class="ticks"><li><svg class="i"><use href="#i-check"/></svg>Your music appears in your desktop’s search where it offers one, even with Raag closed.</li><li><svg class="i"><use href="#i-check"/></svg>Press <span class="kbd">Ctrl</span> <span class="kbd">F</span> from anywhere.</li><li><svg class="i"><use href="#i-check"/></svg>Every action has a keyboard path, every icon button has a tooltip and a name, and Reduce Animation is respected.</li></ul></div>
-      <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
-        <div class="tool-search" style="margin:0;box-shadow:none;background:var(--window)"><svg class="i i20"><use href="#i-search"/></svg><input id="rq" value="lantrns rivr" aria-label="Try searching the sample library"></div>
-        <div id="rres"></div>
-      </div>
-    </div>
-
-    <img class="shot rv" src="raag/images/phones.webp" width="1800" height="1013" loading="lazy" alt="Home, Albums, Now Playing and Artists in narrow windows">
-
-    <section id="r-extras" style="padding:48px 0">
-      <div class="sec-h rv"><h2>At home on Linux, private by default</h2></div>
-      <div class="grid g3">
-        <div class="card mini rv"><svg class="i i24"><use href="#i-laptop"/></svg><h3>At home on Linux</h3><p>Written in Rust with GTK 4. Follows your system’s light or dark style, on any desktop, down to a phone-sized window.</p></div>
-        <div class="card mini rv"><svg class="i i24"><use href="#i-shield"/></svg><h3>No tracking at all</h3><p>No telemetry and no accounts. Offline until you turn something on, and only your chosen folders are read.</p></div>
-        <div class="card mini rv"><svg class="i i24"><use href="#i-palette"/></svg><h3>Album Colours</h3><p>An optional look that tints the app with the cover that’s playing. Off by default.</p></div>
-        <div class="card mini rv"><svg class="i i24"><use href="#i-languages"/></svg><h3>Your languages</h3><p>Punjabi and Hindi lyrics in their own script or Latin letters, and search in your own spelling.</p></div>
-        <div class="card mini rv"><svg class="i i24"><use href="#i-refresh-cw"/></svg><h3>Updates when you ask</h3><p>Raag says before it connects, shows what’s new and the size, and never installs on its own.</p></div>
-        <div class="card mini rv"><svg class="i i24"><use href="#i-folder"/></svg><h3>RPM, deb or Flatpak</h3><p>Packages for Fedora, Ubuntu and Debian, and a Flatpak for everything else that only sees your chosen folders.</p></div>
-      </div>
-      <div class="sec-h rv" style="margin-top:56px"><h2 style="font-size:32px">Optional extras</h2><p>These reach the internet, so each stays off until you switch it on in Preferences.</p></div>
-      <div class="grid g3">
-        <div class="card mini rv"><svg class="i i24"><use href="#i-mic"/></svg><h3>Online lyrics</h3><p>Timed lyrics from lrclib.net, saved beside the song.</p></div>
-        <div class="card mini rv"><svg class="i i24"><use href="#i-refresh-cw"/></svg><h3>Update checks</h3><p>Asks GitHub for the newest version when you press the button, or once a day if you like.</p></div>
-        <div class="card mini rv"><svg class="i i24"><use href="#i-layers"/></svg><h3>Add-ons</h3><p>Separate programs, by whoever makes them, that bring music from elsewhere. Raag comes with none. <a class="link" href="https://github.com/taara-apps/raag/blob/main/docs/addons.md">How they work</a></p></div>
+    <section class="rg-stack rv" id="r-lyrics">
+      <div class="rg-head"><h2>Every word, right on time. In its own script, or in yours.</h2><p>Lyrics move with the voice. Punjabi and Hindi can be shown as written, in Latin letters, or both. No timed lyrics? Raag listens for the singing and places each line by ear, roughly.</p></div>
+      <div class="rg-g rg-stage" data-tone="gold" id="rgLyrics">
+        <div class="rg-row">
+          <div class="rg-songs" role="group" aria-label="Song" id="rgSongs"></div>
+          <div class="rg-seg" role="group" aria-label="Script" id="rgScripts"></div>
+        </div>
+        <img class="rg-shot ly" id="rgLyricShot" src="raag/images/lyrics-punjabi.webp" width="1280" height="800" loading="lazy" alt="Raag’s lyrics for Sarson Da Khet, as written">
       </div>
     </section>
 
-    <section id="r-details" style="padding:48px 0"><div class="split" style="align-items:start">
-      <div class="rv"><h2 style="font-size:32px;margin-bottom:12px">About the name</h2><p style="font-size:44px;font-weight:600;margin-bottom:8px" lang="hi">राग</p><p style="color:var(--text-2)">In Indian classical music, a raag is a set of notes plus the rules for moving between them: the frame a melody grows inside.</p></div>
-      <div class="rv"><h2 style="font-size:32px;margin-bottom:12px">Details</h2><dl class="dl"><dt>Download</dt><dd><a class="link" href="https://github.com/taara-apps/raag/releases/latest">Latest release</a></dd><dt>App ID</dt><dd><code>io.github.taara_apps.Raag</code></dd><dt>Licence</dt><dd>GNU GPL 3.0 or later</dd><dt>Runs on</dt><dd>Linux</dd><dt>Built with</dt><dd>Rust, GTK 4, libadwaita, GStreamer</dd><dt>Source</dt><dd><a class="link" href="https://github.com/taara-apps/raag">github.com/taara-apps/raag</a></dd></dl></div>
-    </div></section>
+    <section class="rg-g rg-sleep rv" data-tone="night" id="r-sleep">
+      <div class="say">
+        <h2>Fall asleep to it</h2>
+        <p>Set the sleep timer from the player bar, from Now Playing, or in a phone-sized window. It’s one timer wherever you open it. In the last 30 seconds the music fades out, then pauses.</p>
+        <div class="rg-pop slim rg-only-wide"><span class="rg-s" style="flex:1">In Now Playing</span><span class="rg-b" id="rgHead"></span><span class="rg-badge" aria-hidden="true"><svg class="i i20"><use href="#i-sleep-timer"/></svg></span></div>
+        <div class="rg-pop rg-only-wide">
+          <span class="cap">Stop playback after</span>
+          <div class="rg-seg" role="group" aria-label="Stop playback after"><button type="button" data-sleep="15">15m</button><button type="button" data-sleep="30">30m</button><button type="button" data-sleep="45">45m</button><button type="button" data-sleep="60">1h</button><button type="button" data-sleep="song">This song</button></div>
+          <div class="rg-line"><span>Your own time</span><span class="rg-step"><button type="button" id="rgLess" aria-label="Fewer minutes">−</button><output id="rgOwn">20</output><button type="button" id="rgMore" aria-label="More minutes">+</button></span><span class="cap">min</span><button type="button" class="go" id="rgStart">Start</button></div>
+          <div class="rg-ring" id="rgRing"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle id="rgArc" cx="28" cy="28" r="25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" transform="rotate(-90 28 28)"/><text id="rgShort" x="28" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#fff"></text></svg><p data-sleep-line></p><button type="button" id="rgOff">Turn Off</button></div>
+          <div class="rg-foot"><img class="rg-art" src="raag/images/cover-moons.webp" width="320" height="320" loading="lazy" alt=""><span><span class="rg-b">Paper Moons</span><span class="rg-s">In the player bar</span></span><span class="rg-badge" aria-hidden="true"><svg class="i i20"><use href="#i-sleep-timer"/></svg></span></div>
+        </div>
+      </div>
+      <div class="rg-device">
+        <img src="raag/images/phone-playing.webp" width="368" height="730" loading="lazy" alt="Now Playing in a phone-sized window">
+        <div class="rg-sheet"><i></i><b>Sleep timer</b>
+          <div class="four" role="group" aria-label="Stop playback after, on a phone"><button type="button" data-sleep="15">15 min</button><button type="button" data-sleep="30">30 min</button><button type="button" data-sleep="45">45 min</button><button type="button" data-sleep="song">After this song</button></div>
+          <p data-sleep-line></p></div>
+      </div>
+    </section>
 
-    <section id="r-install" style="padding:32px 0 0"><div class="band split rv">
-      <div style="display:flex;flex-direction:column;gap:14px"><h2 style="font-size:32px">Install Raag</h2><p style="color:var(--text-2)">Download the file for your system from the <a class="link" href="https://github.com/taara-apps/raag/releases/latest">releases page</a>, then run its line in your Downloads folder. Everything Raag needs comes along.</p><p style="color:var(--text-2)">The RPM is for Fedora 43 or later, the deb for Ubuntu 26.04 or later and Debian testing. Anything else, or older: the Flatpak. All are for x86_64 computers.</p><p style="color:var(--text-2)">Had Raag in your home folder before? Remove it first with its <code style="font-family:var(--mono);font-size:14px">uninstall.sh</code>; your library stays. The <a class="link" href="https://github.com/taara-apps/raag#install-and-run">install guide</a> has the rest, building from source too.</p></div>
-      <div style="display:flex;flex-direction:column;gap:12px"><div class="code"><span class="cap">Fedora</span><button class="copy" data-copy="sudo dnf install ./raag-*.rpm"><svg class="i"><use href="#i-copy"/></svg>Copy</button><span class="p">$ </span>sudo dnf install ./raag-*.rpm</div><div class="code"><span class="cap">Ubuntu and Debian</span><button class="copy" data-copy="sudo apt install ./raag-*.deb"><svg class="i"><use href="#i-copy"/></svg>Copy</button><span class="p">$ </span>sudo apt install ./raag-*.deb</div><div class="code"><span class="cap">Any other Linux</span><button class="copy" data-copy="flatpak install ./raag-*.flatpak"><svg class="i"><use href="#i-copy"/></svg>Copy</button><span class="p">$ </span>flatpak install ./raag-*.flatpak</div><div class="code"><span class="cap">In your home folder, without sudo</span><button class="copy" data-copy="tar xf raag-*-x86_64-linux.tar.gz&#10;cd raag-*-x86_64-linux&#10;./install.sh"><svg class="i"><use href="#i-copy"/></svg>Copy</button><span class="p">$ </span>tar xf raag-*-x86_64-linux.tar.gz<br><span class="p">$ </span>cd raag-*-x86_64-linux<br><span class="p">$ </span>./install.sh</div></div>
-    </div></section>
+    <section class="rg-stack">
+      <h2>Small things, done with care</h2>
+      <div class="rg-cards">
+        <article class="rg-g wide" data-tone="violet" id="r-seek">
+          <div><h3>It knows where the chorus is</h3><p>Five seek bars to choose from. Song Shape shows the quiet and loud parts, with a dot at each chorus.</p></div>
+          <div class="rg-in">
+            <div class="rg-play"><button type="button" id="rgPlay" aria-label="Play"></button><span><span class="rg-b">Paper Moons</span><span class="rg-s rg-dim">The Lantern Hours</span></span><button type="button" class="btn btn-fill" id="rgJump">Jump to Chorus</button></div>
+            <div><svg class="rg-seek" id="rgSeek" viewBox="0 0 640 64" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="197"></svg><div class="rg-time"><span id="rgNow"></span><span>3:17</span></div></div>
+            <div class="rg-pills" role="group" aria-label="Seek bar style" id="rgSeeks"></div>
+          </div>
+        </article>
+        <article class="rg-g" data-tone="teal" id="r-search">
+          <div><h3>Search that forgives</h3><p>Typos, missing spaces, your own spelling. It looks inside lyrics too.</p></div>
+          <div class="rg-in" style="gap:12px">
+            <label class="rg-find"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rgFind" value="sarson da ket" aria-label="Try Raag’s search on ten sample songs"></label>
+            <ul class="rg-hits" id="rgHits" aria-live="polite"></ul>
+            <div class="rg-pills rg-tries" role="group" aria-label="Try one"><button type="button">papermoons</button><button type="button">chay at midnite</button><button type="button">lost its pateince</button></div>
+          </div>
+        </article>
+        <article class="rg-g" data-tone="gold" id="r-queue">
+          <div><h3>Up Next, your way</h3><p>Drag songs into order. When they run out, Raag keeps going with songs that fit.</p></div>
+          <ol class="rg-in rg-q" id="rgQueue" aria-label="Up Next"></ol><span class="sr" aria-live="polite" id="rgMoved"></span>
+        </article>
+        <article class="rg-g wide" data-tone="coral" id="r-output">
+          <div><h3>Send it to the right speaker</h3><p>Pick the output, go stereo or mono, and watch the levels. Bluetooth headphones show their battery.</p></div>
+          <div class="rg-in">
+            <div class="rg-outs" role="group" aria-label="Play on" id="rgOuts"></div>
+            <div class="rg-row"><div class="rg-seg" style="background:var(--fill)" role="group" aria-label="Channels" id="rgChans"></div><div class="rg-lev" aria-hidden="true"><span>L</span><div><i id="rgL"></i></div><span>R</span><div><i id="rgR"></i></div></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="rg-stack rv" id="r-library">
+      <div class="rg-head"><h2>Your folders, finally in order</h2><p>Point Raag at ~/Music. It splits “A, B &amp; C” credits, merges misspelt artists, groups remixes with the original and hides duplicates. Organize Library shows every move before it makes one.</p></div>
+      <div class="rg-g rg-stage" data-tone="violet" style="align-items:center">
+        <div class="rg-seg rg-tabs" role="group" aria-label="Part of the library" id="rgTabs"></div>
+        <img class="rg-shot" id="rgTabShot" src="raag/images/album.webp" width="1280" height="800" loading="lazy" alt="An album page: Paper Moons by The Lantern Hours">
+      </div>
+    </section>
+
+    <section class="rg-stack" style="gap:24px" id="r-listen">
+      <h2>And the rest</h2>
+      <div class="rg-cards rg-rest">
+        <div class="card"><h3>While you listen</h3><ul><li>Mixes built from what you play</li><li>Radio that finds songs that sound alike</li><li>Smart shuffle, or plain random</li><li>Gapless, ReplayGain and playback speed</li></ul></div>
+        <div class="card"><h3>In your library</h3><ul><li>Favourites, and playlists saved as .m3u8</li><li>A tag editor that changes only what you touch</li><li>A check-up for doubles and missing covers</li><li>New songs show up on their own</li></ul></div>
+        <div class="card"><h3>Your way</h3><ul><li>Album Colours tints the app with the cover</li><li>Compact mode fits more songs</li><li>A calendar of the days you listened</li><li>Artist photos you can choose</li></ul></div>
+        <div class="card"><h3>On your desktop</h3><ul><li>Media keys and system media controls</li><li>Your songs in GNOME search, Raag closed or not</li><li>A keyboard shortcut for the things you do most</li><li>Play, skip and shuffle from the dock</li></ul></div>
+      </div>
+    </section>
+
+    <section class="rg-g rg-narrow rv" data-tone="teal">
+      <div><h2>Shrink it down.<br>Nothing goes missing.</h2><p>In a narrow window, Raag moves its controls to where your thumb would be. Light or dark, it follows your system.</p></div>
+      <div class="rg-four"><img class="rg-phone rg-only-wide" src="raag/images/phone-home.webp" width="368" height="730" loading="lazy" alt="Home, light"><img class="rg-phone" src="raag/images/phone-albums.webp" width="368" height="730" loading="lazy" alt="Albums, light"><img class="rg-phone rg-only-wide" src="raag/images/phone-playing.webp" width="368" height="730" loading="lazy" alt="Now Playing, dark"><img class="rg-phone" src="raag/images/phone-artists.webp" width="368" height="730" loading="lazy" alt="Artists, dark"></div>
+    </section>
+
+    <section class="rg-two rv" id="r-extras">
+      <div><h2 class="rg-big">No accounts.<br>No tracking.<br>Just your music.</h2><p>Raag is offline until you say otherwise, and only reads the folders you choose. Three things can use the internet. Each stays off until you turn it on.</p></div>
+      <dl class="card rg-net"><div><dt>Online lyrics</dt><dd>Timed lyrics from lrclib.net, saved beside the song.</dd></div><div><dt>Update checks</dt><dd>Asks GitHub for the newest version, when you press the button, or once a day if you like. Never installs on its own.</dd></div><div><dt>Add-ons</dt><dd>Separate programs, by whoever makes them, that bring music from elsewhere. Raag comes with none. <a class="link" href="https://github.com/taara-apps/raag/blob/main/docs/addons.md">How they work</a></dd></div></dl>
+    </section>
+
+    <section class="rg-g rg-get rg-two rv" data-tone="coral" id="r-install">
+      <div><img src="raag/icon.svg" width="84" height="84" alt=""><h2>Get Raag</h2><p>Download the file for your system, then run its line in your Downloads folder. For x86_64 computers. The <a class="link" href="https://github.com/taara-apps/raag#install-and-run">install guide</a> has the rest, building from source too.</p><a class="btn btn-primary btn-lg" href="https://github.com/taara-apps/raag/releases/latest"><svg class="i i20"><use href="#i-download"/></svg>Download 0.4.0</a></div>
+      <div class="rg-in">
+        <div class="rg-pills" role="group" aria-label="Your system" id="rgSys"></div>
+        <div class="rg-code"><code id="rgCmd"></code><button type="button" class="copy" id="rgCopy"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div>
+        <p class="rg-note" id="rgSysNote"></p>
+        <p class="rg-note">Had Raag in your home folder before? Remove it first with its uninstall.sh. Your library stays.</p>
+      </div>
+    </section>
+
+    <section class="rg-two rv" id="r-details">
+      <div><p class="rg-word" lang="hi">राग</p><p>In Sanskrit, raag means colour. In music it’s a set of notes and the rules for moving between them: the feeling inside a melody.</p></div>
+      <dl class="rg-dl"><dt>Runs on</dt><dd>Linux, x86_64</dd><dt>Built with</dt><dd>Rust, GTK 4, libadwaita, GStreamer</dd><dt>Licence</dt><dd>GNU GPL 3.0 or later</dd><dt>App ID</dt><dd>io.github.taara_apps.Raag</dd><dt>Source</dt><dd><a class="link" href="https://github.com/taara-apps/raag">github.com/taara-apps/raag</a></dd></dl>
+    </section>
+
+    </div>
   </div>
 </div>
 
@@ -1005,7 +1110,7 @@ const IDX=[
  {t:'All apps',s:'Every Taara app',h:'#/apps',i:'layers'},{t:'Guidelines',s:'Taara UI: colour, type, icons',h:'#/guidelines',i:'palette'},{t:'Download',s:'Get Raag, Din and Peti',h:'#/download',i:'download'},
  {t:'Contribute',s:'Code, translate, report',h:'#/contribute',i:'hand-heart'},{t:'Privacy',s:'What each app connects to',h:'#/privacy',i:'shield'},
  {t:'Install Raag',s:'Raag · RPM, deb and Flatpak',h:'#/raag#r-install',i:'terminal'},{t:'Synced lyrics',s:'Raag · lyrics in time, scripts',h:'#/raag#r-lyrics',i:'mic'},{t:'Organise Library',s:'Raag · tidy your files',h:'#/raag#r-library',i:'folder'},
- {t:'Mixes and radio',s:'Raag · listening that learns',h:'#/raag#r-listen',i:'shuffle'},{t:'Up Next queue',s:'Raag · reorder and playback',h:'#/raag#r-queue',i:'list-music'},
+ {t:'Mixes and radio',s:'Raag · listening that learns',h:'#/raag#r-listen',i:'shuffle'},{t:'Up Next queue',s:'Raag · reorder and playback',h:'#/raag#r-queue',i:'list-music'},{t:'Sleep timer',s:'Raag · fades out, then pauses',h:'#/raag#r-sleep',i:'sleep-timer'},
  {t:'Quick add',s:'Din · type events in plain words',h:'#/din',i:'calendar'},{t:'Keyboard shortcuts',s:'Din · every action from the keys',h:'#/din',i:'keyboard'},{t:'Compress a PDF',s:'Peti · tool',h:'#/peti#p-tools',i:'file-text'},
  {t:'Make a QR code',s:'Peti · tool',h:'#/peti#p-tools',i:'qr-code'},{t:'Format JSON',s:'Peti · tool',h:'#/peti#p-tools',i:'braces'},{t:'Convert an image',s:'Peti · tool',h:'#/peti#p-tools',i:'image'}];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1032,51 +1137,92 @@ function playBoards(){$$('.board [data-a]').forEach(d=>bio?bio.observe(d):d.clas
 document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.board [data-t]');if(!c||c.contains(e.relatedTarget)||reduce.matches)return;c.querySelectorAll('[data-a].play').forEach(d=>{d.classList.remove('play');void d.offsetWidth;d.classList.add('play')})});
 addEventListener('load',()=>{const b=$('.brand');if(b&&!reduce.matches){b.classList.add('tw');setTimeout(()=>b.classList.remove('tw'),700)}});
 
-/* ---------- Raag: shelf, tracks, mixes, queue, search ---------- */
-const COV=['conic-gradient(from 90deg,#3584e4,#62a0ea,#1c71d8,#3584e4)','repeating-linear-gradient(45deg,#e66100 0 8px,#ffa348 8px 16px)','radial-gradient(circle at 50% 60%,#f6d32d 0 22%,#c64600 23% 100%)','linear-gradient(160deg,#613583,#c061cb)','repeating-radial-gradient(circle,#26a269 0 6px,#8ff0a4 6px 12px)'];
-const SHELF=['Morning Tram','Copper Kettle','Saffron Hour','Night Bazaar','Rain on Tin'];
-$('#shelf').innerHTML=SHELF.map((t,i)=>`<div><div class="cover" style="background:${COV[i]}"></div><div class="t">${t}</div></div>`).join('');
-$('#tracks').innerHTML=['Lanterns on the River|3:48','Copper Fields|4:12','Slow Train North|3:05','The Long Light|5:01','Harvest Moon|3:37'].map((x,i)=>{const[t,d]=x.split('|');return `<div style="display:flex;gap:12px;align-items:center;padding:10px 6px;border-top:1px solid var(--separator);font-size:14px"><span style="width:18px;color:var(--text-2);font-variant-numeric:tabular-nums">${i+1}</span><span style="flex:1">${t}</span>${i===1?I('heart'):''}<span style="color:var(--text-2);font-variant-numeric:tabular-nums">${d}</span></div>`}).join('');
-$('#mixes').innerHTML=[['Evening Mix','Your slow evenings',3],['Daily Mix 1','The Quiet Hours and more',0],['Discovery','Songs you rarely play',4],['Focus','No vocals, steady tempo',1]].map(([t,s,c])=>`<div class="card rv" style="padding:12px"><div class="cover" style="width:100%;height:auto;aspect-ratio:1;background:${COV[c]}"></div><b style="display:block;margin-top:10px;font-size:16px">${t}</b><span style="font-size:12px;color:var(--text-2)">${s}</span></div>`).join('');
-let Q=['Copper Fields','Slow Train North','The Long Light','Harvest Moon','Rain on Tin'];
-function renderQ(){$('#queue').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px 10px"><b>Up Next</b><span style="font-size:12px;color:var(--text-2)">${Q.length} songs · drag or use the arrows</span></div>`+Q.map((t,i)=>`<div class="qrow" draggable="true" data-i="${i}" style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--r-md);background:var(--view)"><span style="color:var(--text-2);cursor:grab">${I('grip-vertical')}</span><div class="cover" style="width:36px;height:36px;border-radius:var(--r8,8px);background:${COV[i%5]}"></div><span style="flex:1;font-size:14px">${t}</span><button class="ibtn" style="width:32px;height:32px" aria-label="Move ${t} up" data-up="${i}" ${i?'':'disabled'}>${I('chevron-down','i').replace('class="i"','class="i" style="transform:rotate(180deg)"')}</button></div>`).join('');
- $$('.qrow').forEach(r=>{r.ondragstart=e=>{e.dataTransfer.setData('text',r.dataset.i);r.style.opacity=.4};r.ondragend=()=>r.style.opacity=1;r.ondragover=e=>{e.preventDefault();r.style.background='var(--hover)'};r.ondragleave=()=>r.style.background='var(--view)';r.ondrop=e=>{e.preventDefault();const a=+e.dataTransfer.getData('text'),b=+r.dataset.i;const [m]=Q.splice(a,1);Q.splice(b,0,m);renderQ();toast('Moved “'+m+'”','Undo')}});
- $$('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[Q[i-1],Q[i]]=[Q[i],Q[i-1]];renderQ();const nb=$(`[data-up="${i-1}"]`)||$(`[data-up="${i}"]`);nb&&nb.focus()})}
-renderQ();
-const LIB=[['Lanterns on the River','Song · The Quiet Hours','music'],['Harvest Moon Sessions','Album · The Quiet Hours','disc'],['The Quiet Hours','Artist','users'],['River Song','Song · Field Notes','music'],['Copper Fields','Song · Field Notes','music']];
-function rsearch(){const q=$('#rq').value;const r=LIB.filter(x=>fuzzy(q,x[0]));$('#rres').innerHTML=(r.length?r:[]).map(x=>`<div style="display:flex;gap:12px;align-items:center;padding:10px;border-top:1px solid var(--separator)">${I(x[2],'i i20')}<div><div style="font-size:16px">${x[0]}</div><div style="font-size:12px;color:var(--text-2)">${x[1]}</div></div></div>`).join('')||'<p style="color:var(--text-2);padding:10px">Nothing yet. Try “harvst”.</p>'}
-$('#rq').oninput=rsearch;rsearch();
+/* ---------- Raag: the page's small working parts ---------- */
+const RI='raag/images/',cov=n=>`${RI}cover-${n}.webp`,art=n=>`<img class="rg-art" src="${cov(n)}" width="320" height="320" loading="lazy" draggable="false" alt="">`;
+/* a group of buttons where one is chosen: opts is [value, html] */
+function choose(box,opts,val,pick){box.innerHTML=opts.map(([v,h])=>`<button type="button" data-v="${v}" aria-pressed="${v===val}">${h}</button>`).join('');
+ $$('button',box).forEach(b=>b.onclick=()=>{$$('button',box).forEach(x=>x.setAttribute('aria-pressed',x===b));pick(b.dataset.v)})}
+/* swap a screenshot once the next one has loaded, so nothing flashes */
+function swapShot(img,file,alt){const src=RI+file+'.webp',n=new Image();img.dataset.want=src;n.onload=()=>{if(img.dataset.want===src){img.src=src;img.alt=alt}};n.src=src}
+$('#rgWatch').onclick=()=>{const v=$('#rgFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
 
-/* ---------- Raag: player + seek styles ---------- */
-const STY=['Line','Squiggle','Live Bars','Comet','Song Shape'];let sty=1,playing=false,pos=84,DUR=228,raf,last;
-$('#seekStyles').innerHTML=STY.map((s,i)=>`<button aria-pressed="${i===sty}" data-s="${i}">${s}</button>`).join('');
-$$('#seekStyles button').forEach(b=>b.onclick=()=>{sty=+b.dataset.s;$$('#seekStyles button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawSeek()});
-const rnd=(()=>{let s=7;return()=>(s=(s*9301+49297)%233280)/233280})();const LV=Array.from({length:66},()=>rnd());
-function drawSeek(ph=0){const W=400,P=pos/DUR*W,acc='var(--accent)',trk='var(--fill)',un='var(--control-edge)';let g='';
- if(sty===0)g=`<rect x="0" y="6.5" width="${W}" height="3" rx="1.5" fill="${trk}"/><rect x="0" y="6.5" width="${P}" height="3" rx="1.5" fill="${acc}"/><circle cx="${P}" cy="8" r="6" fill="${acc}"/>`;
- else if(sty===1){let d='M0 8';for(let x=0;x<=P;x+=2)d+=` L${x} ${8+4*Math.sin(x/5-ph)}`;g=`<rect x="${P}" y="6.5" width="${W-P}" height="3" rx="1.5" fill="${trk}"/><path d="${d}" fill="none" stroke="${acc}" stroke-width="2.4" stroke-linecap="round"/><rect x="${P-1.5}" y="1" width="3" height="14" rx="1.5" fill="${acc}"/>`}
- else if(sty===2)g=LV.map((l,i)=>{const x=i*6.1,h=3+11*(playing&&x<P?Math.abs(Math.sin(ph*1.7+i)):l)*l*1.4;return `<rect x="${x}" y="${8-Math.min(h,15)/2}" width="3" height="${Math.min(h,15)}" rx="1.5" fill="${x<P?acc:trk}"/>`}).join('');
- else if(sty===3)g=`<defs><linearGradient id="cmt" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs><rect x="0" y="6.5" width="${W}" height="3" rx="1.5" fill="${trk}"/><path d="M${Math.max(0,P-140)} 8 L${P} 3.5 L${P} 12.5 Z" fill="url(#cmt)" style="color:var(--accent)"/><circle cx="${P}" cy="8" r="6" fill="${acc}"/>`;
- else g=Array.from({length:133},(_,i)=>{const x=i*3,f=i/133;const e=(f<.08||f>.94)?0:Math.min(1,(f-.08)/.05)*Math.min(1,(.94-f)/.05);const h=Math.max(2,(4+10*LV[i%66]*(.6+.4*Math.sin(f*9)**2))*e);return `<rect x="${x}" y="${8-h/2}" width="2" height="${h}" rx="1" fill="${x<P?acc:un}"/>`}).join('');
- $('#seekSvg').innerHTML=g;$('#seekSvg').setAttribute('aria-valuenow',Math.round(pos));$('#seekSvg').setAttribute('aria-valuetext',fmt(pos)+' of '+fmt(DUR));$('#tNow').textContent=fmt(pos)}
-const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
-function tick(t){if(!playing)return;if(last){pos=Math.min(DUR,pos+(t-last)/1000);if(pos>=DUR){pos=0}}last=t;drawSeek(reduce.matches?0:t/180);raf=requestAnimationFrame(tick)}
-function setPlay(p){playing=p;$('#playBtn').innerHTML=I(p?'pause':'play','i i20');$('#playBtn').setAttribute('aria-label',p?'Pause':'Play');last=0;cancelAnimationFrame(raf);if(p)raf=requestAnimationFrame(tick);else drawSeek()}
-$('#playBtn').onclick=()=>setPlay(!playing);
-$('#seekSvg').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();pos=(e.clientX-r.left)/r.width*DUR;drawSeek()};
-$('#seekSvg').onkeydown=e=>{if(e.key==='ArrowRight'){pos=Math.min(DUR,pos+5);drawSeek();e.preventDefault()}if(e.key==='ArrowLeft'){pos=Math.max(0,pos-5);drawSeek();e.preventDefault()}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlay(false)});
-drawSeek();
+/* lyrics */
+const RLY={sarson:['Sarson Da Khet','Punjabi','gold',{w:'lyrics-punjabi',l:'lyrics-punjabi-latin'}],chai:['Chai at Midnight','Hindi','teal',{w:'lyrics-hindi',l:'lyrics-hindi-latin',b:'lyrics-hindi-both'}],golden:['Write Me in Gold','English','coral',{w:'lyrics-english'}]},SCR={w:'As Written',l:'Latin Letters',b:'Both'};
+let rSong='sarson',rScr='w';
+function drawLyrics(first){const[t,,tone,files]=RLY[rSong],k=files[rScr]?rScr:'w';$('#rgLyrics').dataset.tone=tone;const sc=$('#rgScripts');sc.hidden=Object.keys(files).length<2;
+ choose(sc,Object.keys(files).map(x=>[x,SCR[x]]),k,v=>{rScr=v;showLyrics()});if(!first)showLyrics()}
+function showLyrics(){const[t,,,f]=RLY[rSong],k=f[rScr]?rScr:'w';swapShot($('#rgLyricShot'),f[k],`Raag’s lyrics for ${t}, ${SCR[k].toLowerCase()}`)}
+choose($('#rgSongs'),Object.entries(RLY).map(([k,[t,l]])=>[k,`${art(k)}<span><span class="rg-b rg-only-wide">${t}</span><span class="rg-s">${l}</span></span>`]),rSong,v=>{rSong=v;drawLyrics()});drawLyrics(true);
 
-/* ---------- Raag: lyrics ---------- */
-const LY=[['ਰਾਤ ਦੀ ਰੌਸ਼ਨੀ','raat di raushni'],['ਹੌਲੀ ਹੌਲੀ ਆਈ','hauli hauli aayi'],['ਦਰਿਆ ਦੇ ਕੰਢੇ','dariya de kandhe'],['ਦੀਵੇ ਜਗਾਏ','deeve jagaaye']];let scr='w',ln=1;
-function drawLy(){$('#lyr').innerHTML=LY.map((l,i)=>`<div class="l ${i===ln?'now':i<ln?'done':''}">${scr==='w'?`<span lang="pa">${l[0]}</span>`:scr==='l'?l[1]:`<span lang="pa">${l[0]}</span><br><span style="font-size:16px;opacity:.75">${l[1]}</span>`}</div>`).join('')}
-$$('[data-scr]').forEach(b=>b.onclick=()=>{scr=b.dataset.scr;$$('[data-scr]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});drawLy()});
-drawLy();setInterval(()=>{if(document.hidden||cur!=='/raag'||!playing)return;ln=(ln+1)%LY.length;drawLy()},2600);
+/* library */
+const RTAB={album:['Albums','An album page: Paper Moons by The Lantern Hours'],songs:['Songs','All songs in a table'],artists:['Artists','Artists with their photos'],mixes:['Mixes','Seven mixes made from what you play'],queue:['Up Next','Seven songs up next beside the player']};
+choose($('#rgTabs'),Object.entries(RTAB).map(([k,[n]])=>[k,n]),'album',v=>swapShot($('#rgTabShot'),v,RTAB[v][1]));
 
-/* ---------- section toc highlight ---------- */
-const tocLinks=$$('#raagToc a');const tio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-40% 0px -55% 0px'}):null;
-tocLinks.forEach(a=>{const el=document.getElementById(a.getAttribute('href').slice(1));el&&tio&&tio.observe(el);a.onclick=e=>{e.preventDefault();el.scrollIntoView({behavior:reduce.matches?'auto':'smooth'})}});
+/* player and seek bar styles */
+const RLEN=197,CHO=[.27,.56,.84],SK={line:'Line',squiggle:'Squiggle',bars:'Live Bars',comet:'Comet',shape:'Song Shape'};
+const WAVE=Array.from({length:107},(_,i)=>{const x=i/106,loud=CHO.some(c=>x>=c&&x<c+.13)?1:.5,ends=Math.min(1,x*9,(1-x)*9);return Math.max(2,26*loud*ends*(.55+.45*Math.abs(Math.sin(i*1.7)*Math.cos(i*.61))))});
+let rPos=.31,rPlay=false,rSk='shape',rBeat=0,rRaf,rLast;
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function drawSeek(){const x=640*rPos,b=rBeat,p=(c,d,w,fix=1)=>`<path class="${c}" d="${d||'M0 0'}" stroke-width="${w}"${fix?' vector-effect="non-scaling-stroke"':''}/>`;let g='';
+ if(rSk==='shape'||rSk==='bars'){const bar=(_,i)=>{const h=rSk==='shape'?WAVE[i]:4+24*Math.abs(Math.sin(i*.9+b*.7)*Math.cos(i*.37-b*.4)),bx=(3+i*5.98).toFixed(1);return[+bx<=x,`M${bx} ${(28-h).toFixed(1)}V${(28+h).toFixed(1)}`]},all=WAVE.map(bar),of=d=>all.filter(a=>a[0]===d).map(a=>a[1]).join('');
+  g=p('rest',of(false),3,0)+p('',of(true),3,0)+p('',`M${x} 0V56`,2)+(rSk==='shape'?p('',CHO.map(c=>`M${640*c} 62h.01`).join(''),6):'')}
+ else{g=p('rest',`M${x} 28H640`,4);
+  if(rSk==='squiggle'){let d='';for(let i=0;i<=x;i+=2)d+=`${i?'L':'M'}${i} ${(28+7*Math.sin(i/8-b*.5)).toFixed(1)}`;g+=p('',d,4)+p('',`M${x} 18V38`,4)}
+  else g+=(rSk==='comet'?p('tail',`M${Math.max(0,x-260)} 28L${x} 20V36Z`,0):p('',`M0 28H${x}`,4))+p('',`M${x} 28h.01`,18)}
+ const s=$('#rgSeek'),t=RLEN*rPos;s.innerHTML=g;s.setAttribute('aria-valuenow',Math.round(t));s.setAttribute('aria-valuetext',`${mmss(t)} of ${mmss(RLEN)}`);$('#rgNow').textContent=mmss(t)}
+function rTick(t){if(!rPlay)return;if(rLast){const d=(t-rLast)/1000;rPos+=d/RLEN;if(rPos>=1)rPos=0;if(!reduce.matches)rBeat+=d*10}rLast=t;drawSeek();rRaf=requestAnimationFrame(rTick)}
+function setPlay(on){rPlay=on;$('#rgPlay').innerHTML=I(on?'pause':'play','i i20');$('#rgPlay').setAttribute('aria-label',on?'Pause':'Play');rLast=0;cancelAnimationFrame(rRaf);if(on)rRaf=requestAnimationFrame(rTick)}
+function seekTo(v){rPos=Math.max(0,Math.min(.999,v));drawSeek()}
+const drawStyles=()=>choose($('#rgSeeks'),Object.entries(SK),rSk,v=>{rSk=v;drawSeek()});
+$('#rgPlay').onclick=()=>setPlay(!rPlay);
+$('#rgJump').onclick=()=>{rSk='shape';drawStyles();seekTo(CHO.find(c=>c>rPos+.005)??CHO[0])};
+{const s=$('#rgSeek'),at=e=>{const r=s.getBoundingClientRect();seekTo((e.clientX-r.left)/r.width)};
+ s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);at(e)};s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))at(e)};
+ s.onkeydown=e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();seekTo(rPos+d/RLEN)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();seekTo(e.key==='Home'?0:1)}}}
+drawStyles();setPlay(false);drawSeek();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rPlay)setPlay(false)});
+
+/* sleep timer: one timer, shown in three places */
+let slMode='30',slAll=1800,slLeft=1320,slOwn=20;
+function drawSleep(){const on=slMode!==null,m=Math.ceil(slLeft/60),song=slMode==='song',h=Math.floor(m/60);
+ const line=!on?'The timer is off':song?'Music stops after this song':slLeft<60?'Music stops in under a minute':'Music stops in '+(m<60?m+' min':h+' h'+(m%60?` ${m%60} min`:''));
+ $$('[data-sleep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sleep===slMode));$$('[data-sleep-line]').forEach(p=>{if(p.textContent!==line)p.textContent=line});
+ $$('.rg-badge').forEach(b=>b.classList.toggle('on',on));$('#rgRing').hidden=!on;$('#rgHead').textContent=!on?'Off':song?'After this song':slLeft<60?'Under a minute':m+' min left';
+ $('#rgShort').textContent=slLeft<60?slLeft+'″':m+'′';$('#rgArc').setAttribute('stroke-dasharray',`${(157.08*slLeft/slAll).toFixed(1)} 158`);$('#rgOwn').textContent=slOwn}
+function setSleep(mode,secs){slMode=mode;slAll=slLeft=secs;drawSleep()}
+$$('[data-sleep]').forEach(b=>b.onclick=()=>{const v=b.dataset.sleep;v==='song'?(setSleep(v,RLEN),slLeft=Math.max(1,Math.round(RLEN*(1-rPos))),drawSleep()):setSleep(v,v*60)});
+$('#rgLess').onclick=()=>{slOwn=Math.max(5,slOwn-5);drawSleep()};$('#rgMore').onclick=()=>{slOwn=Math.min(720,slOwn+5);drawSleep()};
+$('#rgStart').onclick=()=>setSleep(String(slOwn),slOwn*60);$('#rgOff').onclick=()=>{setSleep(null,1);$('.rg-pop [data-sleep]').focus({preventScroll:true})};
+setInterval(()=>{if(slMode===null||document.hidden||cur!=='/raag')return;if(--slLeft<=0){slMode=null;slLeft=1;setPlay(false)}drawSleep()},1000);drawSleep();
+
+/* search: the fewest edits needed to find the words somewhere inside a title, artist or lyric */
+const RSONGS=[['Paper Moons','The Lantern Hours','moons','Now the glue has lost its patience'],['Lighthouse Keeper','The Lantern Hours','moons'],['Write Me in Gold','Mira Sol','golden','When the evening light gets old'],['Honey and Static','Mira Sol','golden'],['Paper Planes','Mira Sol','golden'],['Sarson Da Khet','Pind Da Chann','sarson','Sarhon de khet vich sooraj dubbda'],['Charkha','Pind Da Chann','sarson'],['Chai at Midnight','Kavi Rao','chai','Khirki pe baitha chaand savaali'],['Raat Ka Safar','Sham-e-Ghazal Ensemble','mehfil'],['Tum Jo Mile','Sham-e-Ghazal Ensemble','mehfil']];
+const plain=t=>norm(t).replace(/[^a-z0-9]/g,'');
+function edits(q,t){let row=new Array(t.length+1).fill(0);for(let i=1;i<=q.length;i++){const n=[i];for(let j=1;j<=t.length;j++)n[j]=Math.min(row[j]+1,n[j-1]+1,row[j-1]+(q[i-1]!==t[j-1]));row=n}return Math.min(...row)}
+const songRow=([t,a,c],sub=a)=>`${art(c)}<span><span class="rg-b">${t}</span><span class="rg-s rg-dim">${sub}</span></span>`;
+function find(){const q=plain($('#rgFind').value).slice(0,60),hits=[];if(q)RSONGS.forEach(s=>{const a=Math.min(edits(q,plain(s[0])),edits(q,plain(s[1]+s[0]))),w=s[3]?edits(q,plain(s[3])):99;if(Math.min(a,w)<=Math.floor(q.length/4))hits.push([Math.min(a,w+.5),songRow(s,w<a?`“${s[3]}”`:s[1])])});
+ hits.sort((a,b)=>a[0]-b[0]);$('#rgHits').innerHTML=hits.slice(0,2).map(h=>`<li>${h[1]}</li>`).join('')||(q?'<li class="rg-note">Nothing like that among the ten sample songs.</li>':'')}
+$('#rgFind').oninput=find;$$('.rg-tries button').forEach(b=>b.onclick=()=>{$('#rgFind').value=b.textContent;find()});find();
+
+/* Up Next: drag a handle with mouse or finger, or use the arrow keys */
+{const ol=$('#rgQueue');ol.innerHTML=[2,3,0,8].map(i=>`<li>${songRow(RSONGS[i])}<button type="button" aria-label="Move ${RSONGS[i][0]}, use the up and down arrow keys">${I('grip-vertical')}</button></li>`).join('');
+ const told=li=>$('#rgMoved').textContent=`${$('.rg-b',li).textContent}, number ${[...ol.children].indexOf(li)+1} of ${ol.children.length}`;
+ $$('button',ol).forEach(b=>{const li=b.parentElement;
+  b.onpointerdown=e=>{e.preventDefault();b.focus({preventScroll:true});li.classList.add('held');
+   const move=ev=>{const other=[...ol.children].find(x=>{const r=x.getBoundingClientRect();return x!==li&&ev.clientY>r.top&&ev.clientY<r.bottom});if(!other)return;const r=other.getBoundingClientRect(),down=other.compareDocumentPosition(li)&Node.DOCUMENT_POSITION_PRECEDING;
+     if(down?ev.clientY>r.top+r.height/2:ev.clientY<r.top+r.height/2)down?other.after(li):other.before(li)};
+   const end=()=>{li.classList.remove('held');removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);b.focus({preventScroll:true});told(li)};
+   addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)};
+  b.onkeydown=e=>{const up=e.key==='ArrowUp';if(!up&&e.key!=='ArrowDown')return;e.preventDefault();const o=up?li.previousElementSibling:li.nextElementSibling;if(o){up?o.before(li):o.after(li);b.focus();told(li)}}})}
+
+/* audio output */
+choose($('#rgOuts'),[['Desk speakers','USB · Stereo','speaker'],['Living room','HDMI · Stereo','speaker'],['Over-ear headphones','Bluetooth · 82%','headphones'],['Earbuds','Bluetooth · 46%','headphones']].map(([n,s,i])=>[n,`<span class="o">${I(i,'i i20')}</span><span><span class="rg-b">${n}</span><span class="rg-s">${s}</span></span>`]),'Living room',()=>{});
+const levels=m=>{$('#rgL').style.width=m==='Mono'?'58%':'64%';$('#rgR').style.width=m==='Mono'?'58%':'52%'};choose($('#rgChans'),[['Stereo','Stereo'],['Mono','Mono']],'Stereo',levels);levels('Stereo');
+
+/* install */
+const RSYS={Fedora:['sudo dnf install ./raag-*.rpm','Get the .rpm. For Fedora 43 or later. Everything Raag needs comes along.'],'Ubuntu, Debian':['sudo apt install ./raag-*.deb','Get the .deb. For Ubuntu 26.04 or later, and Debian testing. Everything Raag needs comes along.'],'Any Linux':['flatpak install ./raag-*.flatpak','Get the .flatpak. For everything else, and for older versions. It only sees the folders you choose.'],'Without sudo':['tar xf raag-*-x86_64-linux.tar.gz\ncd raag-*-x86_64-linux\n./install.sh','Get the .tar.gz. Installs in your home folder only, and needs GNOME 49 or later.']};
+function showSys(k){$('#rgCmd').textContent=$('#rgCopy').dataset.copy=RSYS[k][0];$('#rgSysNote').textContent=RSYS[k][1]}
+choose($('#rgSys'),Object.keys(RSYS).map(k=>[k,k]),'Fedora',showSys);showSys('Fedora');
 
 /* ---------- Din: views ---------- */
 const VIEWS=['Day','Week','Month','Year','Agenda'];let dv=1;
