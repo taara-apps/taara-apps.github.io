@@ -1171,7 +1171,7 @@ $$('[data-theme-set]').forEach(b=>b.onclick=()=>{pref=b.dataset.themeSet;try{loc
 dark.addEventListener('change',applyTheme);applyTheme();
 
 /* ---------- toast ---------- */
-let tt;function toast(msg,act){const t=$('#toast');t.innerHTML=I('check')+msg+(act?` <button class="btn btn-flat" style="height:28px;padding:0 10px;color:inherit;margin-left:6px">${act}</button>`:'');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+let tt;function toast(msg,act){const t=$('#toast');t.innerHTML=I('check')+(act?` <button class="btn btn-flat" style="height:28px;padding:0 10px;color:inherit;margin-left:6px">${act}</button>`:'');$('svg',t).after(msg);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 document.addEventListener('click',e=>{const c=e.target.closest('.copy');if(!c)return;const txt=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied to the clipboard'),()=>toast('Select the text to copy it'))});
 $('#demoToast').onclick=()=>toast('Item removed','Undo');
 $('#demoSw').onclick=e=>e.currentTarget.setAttribute('aria-checked',e.currentTarget.getAttribute('aria-checked')!=='true');
