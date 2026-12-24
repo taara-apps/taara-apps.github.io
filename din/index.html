@@ -13,7 +13,7 @@
   <meta property="og:description" content="A calendar for GNOME that works with the calendars you already have. Part of Taara.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="taara.css">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="../assets/css/chrome.css?v=4">
   <script>document.documentElement.classList.add("js");</script>
   <script src="../assets/js/theme.js"></script>
@@ -27,7 +27,7 @@
       "description": "A calendar app for GNOME that works with the calendars you already have.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Linux",
-      "softwareVersion": "1.0.0",
+      "softwareVersion": "2.0.0",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "author": {"@type": "Person", "name": "Nave Kuhar"},
       "publisher": {"@type": "Organization", "name": "Taara"},
@@ -126,7 +126,7 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap narrow">
-        <a class="badge" href="download.html#release-notes"><b>1.0</b> Your calendars, safe on your computer <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="badge" href="download.html#release-notes"><b>2.0</b> A new look, and your online accounts <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         <img class="app-icon" src="icon.svg" alt="" width="128" height="128">
         <h1>Din</h1>
         <p class="tagline">Plan your days.</p>
@@ -137,8 +137,8 @@
         </div>
         <ul class="facts">
           <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Free and open source</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> No account, ads or tracking</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Any Linux with Flatpak</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> No account, no ads, no tracking</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Fedora, Ubuntu, Debian and any Linux with Flatpak</li>
         </ul>
       </div>
       <div class="wrap">
@@ -264,7 +264,7 @@
         <article class="feature reveal">
           <div class="text">
             <h2>All your calendars, in sync</h2>
-            <p>The accounts you add in GNOME Settings show up in Din, and changes sync both ways. The calendars on your computer show in GNOME Calendar and the top bar too.</p>
+            <p>Add iCloud, Nextcloud or any CalDAV server in Din; accounts from GNOME Settings, such as Google, show up too. Changes sync both ways. The calendars on your computer show in GNOME Calendar and the top bar too.</p>
             <ul class="points">
               <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Google, Microsoft 365, Exchange, Nextcloud, iCloud and any CalDAV server</li>
               <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Subscribe to calendar links and add your country's holidays</li>
@@ -298,17 +298,18 @@
         <article class="feature reveal">
           <div class="text">
             <h2>Move it, stretch it, copy it</h2>
-            <p>Drag an event to another time or day, or drag its edge to change how long it lasts. Hold <kbd>Ctrl</kbd> to leave a copy behind: a faded copy follows the pointer and an outline shows where it will land.</p>
+            <p>Drag an event to another time or day, or drag its edge to change how long it lasts. Hold <kbd>Alt</kbd> to make a copy instead: the original stays, and lines show when the copy would begin and end.</p>
             <ul class="points">
-              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Select several events to copy, cut or delete them together</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Hold <kbd>Ctrl</kbd> and drag a box around several events to move, copy or line them up together</li>
               <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Pinch, or scroll with <kbd>Ctrl</kbd> held, to zoom the hours</li>
               <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Undo your last fifty changes, even after restarting</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg> Get deleted events and tasks back for 30 days</li>
             </ul>
           </div>
           <picture class="shot">
             <source srcset="images/copydrag-dark.webp" media="(prefers-color-scheme: dark)">
             <img src="images/copydrag-light.webp" width="800" height="360" loading="lazy"
-                 alt="Copying the design review to Tuesday with Ctrl held: the original stays on Monday, a faded copy follows the pointer and a dashed outline shows where it will land at 11:15 AM.">
+                 alt="Copying the design review to Tuesday with Alt held: the original stays on Monday, faded, and lines across the week show when the copy would begin and end.">
           </picture>
         </article>
 
@@ -367,18 +368,18 @@
           <p>Smaller features that you use every day.</p>
         </header>
         <ul class="cards">
-          <li><h3>Repeating events</h3><p>Every weekday, the second Tuesday, the last Friday, said in a plain sentence. Change one, or all.</p></li>
-          <li><h3>Reminders</h3><p>Several per event, with a snooze button, even while Din is closed.</p></li>
-          <li><h3>Tasks</h3><p>Your to-do lists next to your events, from the same lists your other apps use.</p></li>
-          <li><h3>Travel time</h3><p>Blocks out the trip before an event and tells you when it's time to leave.</p></li>
-          <li><h3>Weather</h3><p>The forecast under each day, with the high and the low, in °C or °F.</p></li>
-          <li><h3>World clocks</h3><p>The time in other cities, and a second time zone next to the hours.</p></li>
-          <li><h3>Time zones</h3><p>Give an event its own time zone and see it in yours, daylight saving included.</p></li>
-          <li><h3>Search</h3><p>Start typing anywhere to find events by title, place or notes.</p></li>
-          <li><h3>Activities search</h3><p>Find your events from the GNOME overview, without opening the app.</p></li>
-          <li><h3>Copy and paste</h3><p>Copy a few events, click another day and paste: they keep their spacing.</p></li>
-          <li><h3>Keyboard and screen readers</h3><p>Everything works from the keyboard, and the calendar describes itself to screen readers.</p></li>
-          <li><h3>Runs in the background</h3><p>Close the window and reminders still arrive. Start at login if you like.</p></li>
+          <li style="--dot: var(--blue)"><h3>Repeating events</h3><p>Every weekday, the second Tuesday, the last Friday, said in a plain sentence. Change one, or all.</p></li>
+          <li style="--dot: var(--orange)"><h3>Reminders</h3><p>Several per event, with a snooze button, even while Din is closed.</p></li>
+          <li style="--dot: var(--green)"><h3>Tasks</h3><p>Your to-do lists next to your events, from the same lists your other apps use.</p></li>
+          <li style="--dot: var(--purple)"><h3>Travel time</h3><p>Blocks out the trip before an event and tells you when it's time to leave.</p></li>
+          <li style="--dot: var(--red)"><h3>Weather</h3><p>The forecast under each day, with the high and the low, in °C or °F.</p></li>
+          <li style="--dot: var(--teal)"><h3>World clocks</h3><p>The time in other cities, and a second time zone next to the hours.</p></li>
+          <li style="--dot: var(--yellow)"><h3>Time zones</h3><p>Give an event its own time zone and see it in yours, daylight saving included.</p></li>
+          <li style="--dot: var(--blue)"><h3>Search</h3><p>Start typing anywhere to find events by title, place or notes.</p></li>
+          <li style="--dot: var(--orange)"><h3>Activities search</h3><p>Find your events from the GNOME overview, without opening the app.</p></li>
+          <li style="--dot: var(--green)"><h3>Copy and paste</h3><p>Copy a few events, click another day and paste: they keep their spacing.</p></li>
+          <li style="--dot: var(--purple)"><h3>Keyboard and screen readers</h3><p>Everything works from the keyboard, and the calendar describes itself to screen readers.</p></li>
+          <li style="--dot: var(--red)"><h3>Easy on the battery</h3><p>Close the window and Din quits. Reminders still arrive: from GNOME, or from a tiny helper that sleeps in between.</p></li>
         </ul>
       </div>
     </section>
@@ -439,7 +440,7 @@
         <div class="faq">
           <details>
             <summary>Which calendars does it work with? <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>Any account with calendars in GNOME's <b>Settings → Online Accounts</b>: Google, Microsoft 365, Exchange, Nextcloud, and iCloud or any other CalDAV server. It also has calendars that stay on your computer, and can subscribe to calendar links (webcal or .ics).</p></div>
+            <div><p>iCloud, Nextcloud and any other CalDAV server, added in Din itself, and Google, Microsoft 365 and Exchange through GNOME's <b>Settings → Online Accounts</b>. It also has calendars that stay on your computer, and can subscribe to calendar links (webcal or .ics).</p></div>
           </details>
           <details>
             <summary>Can I use it alongside GNOME Calendar? <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
@@ -447,11 +448,11 @@
           </details>
           <details>
             <summary>Does it work outside GNOME? <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>It works best on GNOME. Elsewhere, the calendars on your computer work as they are; online accounts need GNOME's calendar service (evolution-data-server) and are added with GNOME Settings.</p></div>
+            <div><p>It works best on GNOME. Elsewhere, the calendars on your computer, iCloud, Nextcloud and other CalDAV accounts work as they are; Google, Microsoft 365 and Exchange need GNOME's calendar service (evolution-data-server) and are added with GNOME Settings.</p></div>
           </details>
           <details>
             <summary>Is it on Flathub? <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>Not yet. For now, download the Flatpak file from the <a href="download.html">Download page</a>. The GNOME runtime it needs still comes from Flathub, by itself.</p></div>
+            <div><p>Not yet. For now, get the file for your system from the <a href="download.html">Download page</a>. With the Flatpak, the GNOME runtime it needs still comes from Flathub, by itself.</p></div>
           </details>
           <details>
             <summary>Does it need the internet? <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
@@ -463,7 +464,7 @@
           </details>
           <details>
             <summary>Will reminders come when the window is closed? <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>Yes: GNOME sends Din's reminders even while it's closed (with <b>Show in GNOME Calendar</b> on, the default). Closing the window also keeps Din running in the background, and <b>Start at Login</b> in Preferences starts it hidden when you log in.</p></div>
+            <div><p>Yes. On GNOME, the desktop shows Din's reminders itself (with <b>Show in GNOME Calendar</b> on, the default), so nothing of Din has to run. On other desktops, a small helper sleeps until the next one is due; <b>Start at Login</b> in Preferences starts it with your computer.</p></div>
           </details>
           <details>
             <summary>How do I back up my events? <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
