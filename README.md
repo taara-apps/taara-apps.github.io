@@ -13,10 +13,11 @@ Every colour comes from the Taara palette, defined as CSS variables at the top o
 | `index.html` | The whole site: home, apps, each app's page, the guidelines (foundations, patterns, platforms and 142 components), download, contribute and privacy. Styles and scripts are inside the file |
 | `guide/p/` | The live previews shown on each component page, one HTML file per component |
 | `app-icons/` | App icons used across the site |
-| `din/` | Din's own site, copied from `docs/` in Din's repository. The new site links to its guide and download pages |
+| `din/` | Din's own site, copied from `docs/` in Din's repository. The new site links to its guide and download pages. It describes the version people can download, so update it with a release |
 | `raag/`, `apps/peti/`, `design/*.html` | Old addresses. Each now redirects to its section of the new site, so existing links keep working |
+| `assets/din/` | Pictures on the Din page: screenshots of the app and phone-sized windows, with made-up events |
 | `raag/images/` | Pictures on the Raag page: screenshots of the app, phone-sized windows, album covers (public-domain paintings) and the banner grain |
-| `assets/video/`, `assets/audio/` | The Raag film (1080p, and 4K for large or sharp screens) and the 1909 record that you can play on the Raag page. The recording and the art are in the public domain; the page lists every source |
+| `assets/video/`, `assets/audio/` | The Din film, the Raag film (1080p, and 4K for large or sharp screens) and the 1909 record that you can play on the Raag page. The recording and the art are in the public domain; the page lists every source |
 | `design/files/` | Token files to download (`tokens.json`, GTK CSS, Slint) |
 | `assets/fonts/` | Lexend and JetBrains Mono (SIL Open Font License). The site loads its fonts from here and makes no calls to other servers |
 | `taara-brand/` | The brand kit: logos, icon rules and tokens |
