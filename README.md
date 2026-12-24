@@ -4,7 +4,7 @@ The website for Taara, a family of small open source apps, made for Linux first 
 
 The site follows the Taara design system: ink colours (near-black in light style, light grey in dark), the Lexend font at 16 px, pill controls, one corner scale with G2 (superellipse) corners where the browser supports them, "deep float" shadows, 1.8 px outline icons and 350 ms motion that stops. Fonts are served from `assets/fonts/`, so the site makes no calls to other servers.
 
-Every colour comes from the Taara palette, defined as CSS variables at the top of `index.html`: ink for the accent, and colour only for meaning (red for danger, green for success, gold for the star). The only other colours are in the app icons and the logo, the calendar colours in Din's quick-add demo, where they stand for the person's calendars, and the grainy banners on the Raag page, which take theirs from the sample covers.
+Every colour comes from the Taara palette, defined as CSS variables at the top of `index.html`: ink for the accent, and colour only for meaning (red for danger, green for success, gold for the star). The only other colours are in the app icons and the logo, the calendar colours in Din's quick-add demo, where they stand for the person's calendars, and the grainy banners on the Raag page, which take theirs from the album covers.
 
 ## Layout
 
@@ -15,7 +15,8 @@ Every colour comes from the Taara palette, defined as CSS variables at the top o
 | `app-icons/` | App icons used across the site |
 | `din/` | Din's own site, copied from `docs/` in Din's repository. The new site links to its guide and download pages |
 | `raag/`, `apps/peti/`, `design/*.html` | Old addresses. Each now redirects to its section of the new site, so existing links keep working |
-| `raag/images/` | Pictures on the Raag page: screenshots of the app, phone-sized windows, sample covers and the banner grain |
+| `raag/images/` | Pictures on the Raag page: screenshots of the app, phone-sized windows, album covers (public-domain paintings) and the banner grain |
+| `assets/video/`, `assets/audio/` | The Raag film (1080p, and 4K for large or sharp screens) and the 1909 record that you can play on the Raag page. The recording and the art are in the public domain; the page lists every source |
 | `design/files/` | Token files to download (`tokens.json`, GTK CSS, Slint) |
 | `assets/fonts/` | Lexend and JetBrains Mono (SIL Open Font License). The site loads its fonts from here and makes no calls to other servers |
 | `taara-brand/` | The brand kit: logos, icon rules and tokens |
