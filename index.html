@@ -554,6 +554,35 @@ a.cat:hover{box-shadow:var(--sh2)}
 .rg-get .rg-note{padding:0 4px}.rg-get .rg-note+.rg-note{padding:12px 4px 4px;border-top:1px solid var(--separator)}
 .rg-word{font-size:64px;line-height:88px;font-weight:600}
 .rg-dl{margin:0;display:grid;grid-template-columns:112px 1fr;font-size:14px;line-height:20px}.rg-dl>*{margin:0;padding:12px 0;overflow-wrap:anywhere}.rg-dl>:nth-child(n+3){border-top:1px solid var(--separator)}.rg-dl dt{color:var(--text-2)}
+.rg-g[data-tone=dawn]{--g:var(--dn-dawn)}
+:root{--dn-dawn:linear-gradient(90deg,#f3a55f,#fbd3a0 34%,#f8efe2)}:root[data-theme=dark]{--dn-dawn:linear-gradient(90deg,#7d4a22,#4c3626 34%,#262322)}
+.dn-type{padding:clamp(24px,5vw,56px)!important;display:flex;flex-direction:column;gap:32px}.dn-qa{padding:24px;border-radius:var(--r24,24px)}
+.dn-move{padding:clamp(12px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.dn-cal{position:relative;display:grid;grid-template-columns:56px repeat(3,1fr);background:var(--view);border-radius:var(--r16,16px);overflow:hidden;box-shadow:0 24px 48px -16px rgba(24,36,49,.35);user-select:none;-webkit-user-select:none}
+.dn-cal .h{padding:12px 4px;text-align:center;font-size:12px;line-height:16px;color:var(--text-2);border-bottom:1px solid var(--separator)}.dn-cal .h b{display:block;font-size:20px;line-height:28px;font-weight:500;color:var(--text)}
+.dn-hours{position:relative}.dn-hours span{position:absolute;right:8px;transform:translateY(-50%);font-size:11px;line-height:14px;color:var(--text-2);white-space:nowrap}
+.dn-day{position:relative;border-left:1px solid var(--separator);background:repeating-linear-gradient(var(--separator) 0 1px,transparent 1px 48px)}
+.dn-ev{position:absolute;left:3px;right:5px;border:0;padding:5px 8px 5px 14px;border-radius:var(--r8,8px);background:var(--fill-solid,#e3e7ea);color:var(--text);font:400 12px/16px var(--font);text-align:left;overflow:hidden;cursor:grab;touch-action:none;transition:top .16s var(--ease),box-shadow var(--dur) var(--ease)}
+:root[data-theme=dark] .dn-ev{background:#333336}.dn-ev b{display:block;font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.dn-ev::before{content:"";position:absolute;left:5px;top:5px;bottom:5px;width:4px;border-radius:2px;background:var(--c)}
+.dn-ev.held,.rg .dn-ev:focus-visible{background:var(--accent);color:var(--on-accent)}.dn-ev.held{cursor:grabbing;z-index:5;box-shadow:0 12px 28px rgba(20,16,40,.35)}
+.dn-badge{position:absolute;z-index:6;height:24px;padding:0 10px;border-radius:var(--r-pill);background:var(--accent);color:var(--on-accent);font:600 12px/24px var(--font);white-space:nowrap;pointer-events:none;transform:translate(0,-30px)}
+.dn-guide{position:absolute;z-index:4;left:56px;right:0;border-top:1px dashed var(--accent);pointer-events:none}
+.dn-said{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;font-size:14px;line-height:20px;padding:0 8px}
+#d-count{color:#fff}#d-count p{color:#d5d8e2}
+.dn-count{display:flex;flex-direction:column;gap:16px;align-items:center;padding:8px 0}
+.dn-dots{display:grid;grid-template-columns:repeat(7,1fr);width:100%;max-width:420px}
+.dn-dots button{height:44px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:#ffc65c;border-radius:50%;corner-shape:round}
+.dn-dots button::before{content:"";width:12px;height:12px;border-radius:50%;corner-shape:round;background:rgba(255,255,255,.34);transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.dn-dots .on::before{background:#ffdca0}.dn-dots .now::before{background:#fff;transform:scale(1.4)}
+.dn-dots [aria-pressed=true]::before{width:32px;height:32px;border-radius:0;corner-shape:square;background:#ffc65c;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.dn-dots button:hover::before{background:#ffdca0}.dn-dots :focus-visible{outline-color:#ffdca0}
+.rg #dnLeft{font-size:20px;font-weight:600;color:#ffd9a0;font-variant-numeric:tabular-nums}
+.dn-week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;line-height:16px;color:var(--text-2)}.dn-week b{display:block;margin:4px 0;font-size:16px;line-height:24px;font-weight:600;color:var(--text)}.dn-week i{display:block;min-height:32px;font-style:normal}
+.dn-backs li{display:flex;align-items:center;gap:12px;min-height:52px}.dn-backs li+li{border-top:1px solid var(--separator)}.dn-backs li>span{flex:1}.dn-backs .btn,.dn-note .btn{height:36px;padding:0 16px;font-size:14px}
+.dn-note{flex-direction:row!important;flex-wrap:wrap;align-items:center}.dn-note>span{flex:1 1 150px;min-width:0}.dn-note img{width:44px;height:44px}
+@media (max-width:760px){.dn-cal{grid-template-columns:44px repeat(3,1fr)}.dn-guide{left:44px}.dn-ev{padding-right:4px}.dn .rg-stage .rg-shot{object-position:60% 0}.dn-backs .btn,.dn-note .btn{height:44px}}
+@media (prefers-reduced-motion:reduce){.dn-ev,.dn-dots button::before{transition:none}}
 @media (max-width:1020px){.rg-rest>.card{flex-basis:calc(50% - 8px)}.rg-hero .clip,.rg-four>:last-child{display:none}}
 @media (max-width:760px){
  .rg-only-wide{display:none!important}.rg-only-phone{display:block}
@@ -847,42 +876,104 @@ a.cat:hover{box-shadow:var(--sh2)}
 <div class="page" data-page="/din">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><svg class="i"><use href="#i-chevron-right"/></svg><a href="#/apps">Apps</a><svg class="i"><use href="#i-chevron-right"/></svg><span aria-current="page">Din</span></nav>
-    <div class="app-hero">
-      <img class="icon" src="app-icons/din.png" alt="Din app icon">
-      <span class="labels"><span class="plabel"><svg class="i"><use href="#i-monitor"/></svg>Linux</span><span class="ver">v1.0</span></span>
-      <h1>Din</h1><p class="tag">Plan your days</p>
-      <p class="lead">A calendar for Linux that joins the calendars you already use, on this computer or in Google, Microsoft 365, Nextcloud or iCloud, and keeps events, tasks, weather and plans side by side.</p>
-      <div class="ctas"><a class="btn btn-primary btn-lg" href="din/download.html"><svg class="i"><use href="#i-download"/></svg>Download for Linux</a><a class="btn btn-fill btn-lg" href="din/guide.html"><svg class="i"><use href="#i-book-open"/></svg>Read the Guide</a></div>
-      <ul class="facts"><li><svg class="i"><use href="#i-check"/></svg>Free and open source</li><li><svg class="i"><use href="#i-check"/></svg>No account, ads or tracking</li><li><svg class="i"><use href="#i-check"/></svg>Your calendars stay yours</li></ul>
-    </div>
+    <div class="rg dn">
 
-    <section style="padding-top:24px"><div class="sec-h rv"><p class="eyebrow">Five views</p><h2>See time the way you think about it</h2><p>From one busy day to the whole year, each a shortcut apart: <span class="kbd">Ctrl</span> <span class="kbd">1</span> to <span class="kbd">5</span>.</p></div>
-      <div class="tabs" role="tablist" aria-label="Views" id="dinTabs"></div>
-      <div class="win rv"><div class="win-bar"><span class="wb"><svg class="i"><use href="#i-layers"/></svg></span><span class="t" id="dinTitle"></span><span class="wb"><svg class="i"><use href="#i-search"/></svg></span><span class="dots"><i></i><i></i><i></i></span></div><div id="dinView" role="tabpanel"></div></div>
-      <p style="font-size:14px;color:var(--text-2);margin-top:12px;text-align:center">An illustration, not a screenshot.</p>
+    <section class="rg-hero" aria-label="Din">
+      <div class="rg-g" data-tone="dawn">
+        <img class="icon" src="assets/din/icon.svg" width="264" height="264" alt="Din app icon">
+        <div class="clip"><img class="rg-phone" src="assets/din/phone-week-l.webp" width="368" height="750" alt="Three days in a phone-sized window"></div>
+        <div class="txt">
+          <span class="rg-b">Coming in the next version: a new look, and a lot more to do with it</span>
+          <h1>Din</h1><p class="tag">Plan your days.</p>
+          <p style="max-width:440px">A calendar that understands what you type, moves when your plans do, and keeps everything in plain files on your computer.</p>
+          <ul class="meta"><li>Linux</li><li>Free, open source</li><li>No account</li></ul>
+        </div>
+      </div>
+      <div class="ctas"><a class="btn btn-primary btn-lg" href="#/din#d-install"><svg class="i i20"><use href="#i-download"/></svg>Download for Linux</a><button type="button" class="btn btn-fill btn-lg" id="dnWatch"><svg class="i"><use href="#i-play"/></svg>Watch the Film</button></div>
     </section>
 
-    <section><div class="split">
-      <div class="rv"><p class="eyebrow">Quick add</p><h2 style="font-size:32px;margin:8px 0 12px">Just type it</h2><p style="color:var(--text-2);font-size:16px">Press <span class="kbd">Ctrl</span> <span class="kbd">N</span> and write the event the way you’d say it. Din works out the day, time, length, place and repeats, and shows what it understood before you add it. Try it here.</p>
-        <dl class="dl" style="margin-top:20px;grid-template-columns:110px 1fr"><dt>Dates</dt><dd style="font-weight:400">today, tomorrow, friday, next friday, sep 30, in 3 days</dd><dt>Times</dt><dd style="font-weight:400">1pm, 13:00, noon, 1-2pm, morning</dd><dt>Lengths</dt><dd style="font-weight:400">for 2 hours, for 45 min, all day</dd><dt>Repeats</dt><dd style="font-weight:400">every day, every monday and thursday</dd><dt>Places</dt><dd style="font-weight:400">@ Room 4, or “at” and a name</dd></dl></div>
-      <div class="card qa rv"><div class="field qa-box"><label for="qaIn">New event</label><span class="input-bg"></span><div class="qa-mirror" id="qaMirror" aria-hidden="true"></div><input class="input" id="qaIn" value="Lunch with Sam tomorrow 1pm at Café Luna" autocomplete="off"></div><div class="parsed" id="qaOut" aria-live="polite"></div><button class="btn btn-primary" id="qaAdd" style="align-self:flex-end">Add</button><div class="try" id="qaTry"><span>Try:</span></div></div>
-    </div></section>
+    <section id="d-film" aria-label="The film">
+      <video class="rg-film" id="dnFilm" controls preload="none" playsinline width="1920" height="1080" poster="assets/video/din-film-poster.jpg" aria-label="Din: the film. 51 seconds, with music and no speech"><source src="assets/video/din-film.mp4" type="video/mp4"><a href="assets/video/din-film.mp4">Watch the film</a></video>
+      <p class="rg-note">51 seconds, best with sound. The film and this page show the next version of Din. The one you can download today, 1.0.0, has an older look and doesn’t have everything here yet. The people and plans are made up.</p>
+    </section>
 
-    <div id="dinFeats"></div>
+    <section class="rg-stack rv" id="d-views">
+      <div class="rg-head"><h2>See your time the way you think about it</h2><p>One busy day, the week, the whole month, or a plain list of what’s next. Each is a key away, and there’s a year view if you want one.</p></div>
+      <div class="rg-g rg-stage" data-tone="dawn">
+        <div class="rg-row"><div class="rg-seg rg-tabs" role="group" aria-label="View" id="dnViews"></div><div class="rg-seg" role="group" aria-label="Style" id="dnStyle"></div></div>
+        <img class="rg-shot" id="dnShot" src="assets/din/month-light.webp" width="1440" height="960" loading="lazy" alt="">
+      </div>
+    </section>
 
-    <section><div class="sec-h rv"><h2>And plenty more</h2><p>The small things you’ll use every day.</p></div><div class="grid g4" id="dinMore"></div></section>
+    <section class="rg-g dn-type rv" data-tone="gold" id="d-type">
+      <div class="rg-head"><h2>Just type it</h2><p>Write the event the way you’d say it. Din underlines what it understood, and shows the day, time, place and repeats before you add anything. Try it.</p></div>
+      <div class="rg-in qa dn-qa"><div class="field qa-box"><label for="qaIn">New event</label><span class="input-bg"></span><div class="qa-mirror" id="qaMirror" aria-hidden="true"></div><input class="input" id="qaIn" value="Lunch with Maya thursday noon at Café Luna" autocomplete="off"></div><div class="parsed" id="qaOut" aria-live="polite"></div><button class="btn btn-primary" id="qaAdd" style="align-self:flex-end">Add</button><div class="try" id="qaTry"><span>Try:</span></div></div>
+    </section>
 
-    <section style="padding-top:0"><div class="sec-h rv"><p class="eyebrow">Fast with big calendars</p><h2>Ten years of events, no waiting</h2><p>Din is tested against a ten-year calendar of one-off events, 150 repeating ones with edits and skips, and 300 birthdays.</p></div>
-      <div class="stats"><div class="card stat rv"><b data-count="8500">8,500</b><span>events in the test calendar</span></div><div class="card stat rv"><b>~10 ms</b><span>to show another month</span></div><div class="card stat rv"><b>~3 s</b><span>to import all of it</span></div><div class="card stat rv"><b data-count="50">50</b><span>undo steps, kept across restarts</span></div></div></section>
+    <section class="rg-stack rv" id="d-move">
+      <div class="rg-head"><h2>Plans change. Just move them.</h2><p>Drag an event and see its new time as you go. Pull an edge to stretch it, hold Alt to leave a copy, or move a whole selection together. Here, take one.</p></div>
+      <div class="rg-g dn-move" data-tone="violet">
+        <div class="dn-cal" id="dnCal"></div>
+        <div class="dn-said"><span id="dnSaid" aria-live="polite">Drag an event, or pick one with Tab and use the arrow keys.</span><button type="button" class="btn btn-fill" id="dnUndo" hidden>Undo</button></div>
+      </div>
+    </section>
 
-    <section style="padding-top:0"><div class="band rv"><div class="sec-h"><p class="eyebrow">Keyboard</p><h2>Keep your hands on the keys</h2><p>Every action has a shortcut, and the arrow keys move between days, hours and events.</p></div><div class="kb-list" id="kb"></div></div></section>
+    <section class="rg-stack">
+      <h2>Small things, done with care</h2>
+      <div class="rg-cards">
+        <article class="rg-g wide" data-tone="night" id="d-count">
+          <div><h3>Some days are worth counting down to</h3><p>Turn on Count Down in any event, and the days left show in the sidebar. Pick your day.</p></div>
+          <div class="dn-count"><div class="dn-dots" id="dnDots" role="group" aria-label="The next four weeks"></div><p id="dnLeft" aria-live="polite"></p></div>
+        </article>
+        <article class="rg-g" data-tone="gold" id="d-other">
+          <div><h3>More than one calendar</h3><p>Hijri, Hebrew or Chinese dates beside the usual ones, worked out on your computer.</p></div>
+          <div class="rg-in"><div class="rg-pills" role="group" aria-label="Second calendar" id="dnKinds"></div><div class="dn-week" id="dnWeek"></div></div>
+        </article>
+        <article class="rg-g" data-tone="teal" id="d-back">
+          <div><h3>A way back, every day</h3><p>Din backs up your calendars daily. Pick a day, and it’s all as it was.</p></div>
+          <div class="rg-in"><ul class="dn-backs" id="dnBacks"></ul></div>
+        </article>
+        <article class="rg-g wide" data-tone="coral" id="d-remind">
+          <div><h3>Reminders that don’t drain your battery</h3><p>On GNOME, your desktop delivers them itself, so Din can stay closed. Elsewhere a tiny helper sleeps until the next one.</p></div>
+          <div class="rg-in dn-note"><img src="assets/din/icon.svg" width="44" height="44" alt=""><span><span class="rg-b">Lunch with Maya</span><span class="rg-s rg-dim">In 10 minutes · Café Luna</span></span><button type="button" class="btn btn-fill" id="dnSnooze">Snooze</button></div>
+        </article>
+      </div>
+    </section>
 
-    <section style="padding-top:0"><div class="split" style="align-items:start">
-      <div class="rv"><div class="pr" style="padding:0;gap:14px"><div class="ico"><svg class="i i24"><use href="#i-lock"/></svg></div><h2 style="font-size:32px">Your calendar stays yours</h2><p style="color:var(--text-2)">Events live on your computer as plain calendar files any app can open, each with a backup of its previous version, or with the accounts you chose. Nobody else’s servers, no account to make, no ads and no tracking.</p><p style="color:var(--text-2)">Address suggestions and opening hours from OpenStreetMap, and forecasts from Open-Meteo, only start once you switch them on.</p></div></div>
-      <div class="rv"><h2 style="font-size:32px;margin-bottom:8px">Questions</h2><div id="dinFaq"></div></div>
-    </div></section>
+    <section class="rg-stack" style="gap:24px" id="d-more">
+      <h2>And the rest</h2>
+      <div class="rg-cards rg-rest">
+        <div class="card"><h3>Your events</h3><ul><li>Repeats in plain words, like “the last Friday”</li><li>Change one, this and the next, or all of them</li><li>Templates for events you add often</li><li>Travel time, and when to leave</li></ul></div>
+        <div class="card"><h3>Your tasks</h3><ul><li>On the day they’re due, beside your events</li><li>Steps, priorities, repeats and reminders</li><li>Drag one onto the hours to set time aside</li><li>A summary of the day each morning</li></ul></div>
+        <div class="card"><h3>Your way</h3><ul><li>A bottom bar you arrange like a dock</li><li>Working hours for each day of the week</li><li>World clocks, and a second time zone</li><li>Print a day, a week or a month</li></ul></div>
+        <div class="card"><h3>A safety net</h3><ul><li>Undo for the last 50 changes, even after a restart</li><li>Recently Deleted keeps things for 30 days</li><li>Plain .ics files that any calendar app can open</li><li>Every action has a key, and works with screen readers</li></ul></div>
+      </div>
+    </section>
 
-    <section style="padding-top:0"><div class="hero rv" style="padding:56px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px"><div class="hero-sun" aria-hidden="true" style="right:auto;left:-260px;bottom:-420px"></div><img src="app-icons/din.png" alt="" style="width:80px;position:relative"><h2 style="font-size:32px;position:relative">Ready to plan your week?</h2><p class="lead" style="position:relative;color:#cfcdd6">Din is free, installs in a minute and works with the calendars you have.</p><div class="ctas" style="position:relative;justify-content:center;margin-top:8px"><a class="btn btn-primary btn-lg" href="din/download.html"><svg class="i"><use href="#i-download"/></svg>Download Din</a><a class="btn btn-ghost btn-lg" href="din/guide.html">Read the Guide</a></div></div></section>
+    <section class="rg-g rg-narrow rv" data-tone="dawn">
+      <div><h2>Small window.<br>Same Din.</h2><p>In a narrow window, the views move down to where your thumb is. Tap an event to pick it up, drag it, and hold another to bring it along.</p></div>
+      <div class="rg-four"><img class="rg-phone rg-only-wide" src="assets/din/phone-week-l.webp" width="368" height="750" loading="lazy" alt="Three days, light"><img class="rg-phone" src="assets/din/phone-month-d.webp" width="368" height="750" loading="lazy" alt="The month, dark"><img class="rg-phone rg-only-wide" src="assets/din/phone-agenda-l.webp" width="368" height="750" loading="lazy" alt="Agenda, light"><img class="rg-phone" src="assets/din/phone-day-d.webp" width="368" height="750" loading="lazy" alt="One day, dark"></div>
+    </section>
+
+    <section class="rg-two rv" id="d-private">
+      <div><h2 class="rg-big">No account.<br>No tracking.<br>Just your days.</h2><p>Your calendars are plain files on your computer. Din only goes online for what you add or turn on.</p></div>
+      <dl class="card rg-net"><div><dt>Online calendars</dt><dd>Google, Microsoft 365, Nextcloud, iCloud and other accounts you’ve added to your system, and calendar links you subscribe to.</dd></div><div><dt>Places and weather</dt><dd>Addresses and opening hours from OpenStreetMap, forecasts from Open-Meteo. Off until you turn it on.</dd></div><div><dt>Update checks</dt><dd>Asks GitHub for the newest version, when you press the button, or once a day if you like. Never installs on its own.</dd></div></dl>
+    </section>
+
+    <section class="rg-g rg-get rg-two rv" data-tone="dawn" id="d-install">
+      <div><img src="assets/din/icon.svg" width="84" height="84" alt=""><h2>Get Din</h2><p>Download the Flatpak, then run this line in your Downloads folder. This is version 1.0.0; the new version on this page isn’t out yet. The <a class="link" href="din/guide.html">guide</a> tells you the rest.</p><a class="btn btn-primary btn-lg" href="https://github.com/taara-apps/din/releases/latest"><svg class="i i20"><use href="#i-download"/></svg>Download 1.0.0</a></div>
+      <div class="rg-in">
+        <div class="rg-code"><code>flatpak install --user din-1.0.0.flatpak</code><button type="button" class="copy" id="dnCopy" data-copy="flatpak install --user din-1.0.0.flatpak"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div>
+        <p class="rg-note">Works on any Linux with Flatpak. The parts it shares with other GNOME apps come from Flathub by themselves. More ways, and help if something goes wrong: <a class="link" href="din/download.html">installing Din</a>.</p>
+      </div>
+    </section>
+
+    <section class="rg-two rv" id="d-details">
+      <div><p class="rg-word" lang="hi">दिन</p><p>In Hindi, din means day. The app opens on today, and the icon is a month with one day shining.</p></div>
+      <dl class="rg-dl"><dt>Runs on</dt><dd>Linux, made for GNOME</dd><dt>Built with</dt><dd>Python, GTK 4, libadwaita</dd><dt>Licence</dt><dd>GNU GPL 3.0 or later</dd><dt>App ID</dt><dd>io.github.taara_apps.Din</dd><dt>Source</dt><dd><a class="link" href="https://github.com/taara-apps/din">github.com/taara-apps/din</a></dd></dl>
+    </section>
+
+    </div>
   </div>
 </div>
 
@@ -1128,7 +1219,7 @@ const IDX=[
  {t:'Contribute',s:'Code, translate, report',h:'#/contribute',i:'hand-heart'},{t:'Privacy',s:'What each app connects to',h:'#/privacy',i:'shield'},
  {t:'Install Raag',s:'Raag · RPM, deb and Flatpak',h:'#/raag#r-install',i:'terminal'},{t:'Synced lyrics',s:'Raag · lyrics in time, scripts',h:'#/raag#r-lyrics',i:'mic'},{t:'Organise Library',s:'Raag · tidy your files',h:'#/raag#r-library',i:'folder'},
  {t:'Mixes and radio',s:'Raag · listening that learns',h:'#/raag#r-listen',i:'shuffle'},{t:'Up Next queue',s:'Raag · reorder and playback',h:'#/raag#r-queue',i:'list-music'},{t:'Sleep timer',s:'Raag · fades out, then pauses',h:'#/raag#r-sleep',i:'sleep-timer'},
- {t:'Quick add',s:'Din · type events in plain words',h:'#/din',i:'calendar'},{t:'Keyboard shortcuts',s:'Din · every action from the keys',h:'#/din',i:'keyboard'},{t:'Compress a PDF',s:'Peti · tool',h:'#/peti#p-tools',i:'file-text'},
+ {t:'Quick add',s:'Din · type events in plain words',h:'#/din#d-type',i:'calendar'},{t:'The film',s:'Din · 51 seconds',h:'#/din#d-film',i:'play'},{t:'Move an event',s:'Din · drag one and see its new time',h:'#/din#d-move',i:'grip-vertical'},{t:'Countdowns, backups, reminders',s:'Din · small things, done with care',h:'#/din#d-count',i:'star'},{t:'Install Din',s:'Din · Flatpak',h:'#/din#d-install',i:'terminal'},{t:'Keyboard shortcuts',s:'Din · every action from the keys',h:'din/guide.html#shortcuts',i:'keyboard'},{t:'Compress a PDF',s:'Peti · tool',h:'#/peti#p-tools',i:'file-text'},
  {t:'Make a QR code',s:'Peti · tool',h:'#/peti#p-tools',i:'qr-code'},{t:'Format JSON',s:'Peti · tool',h:'#/peti#p-tools',i:'braces'},{t:'Convert an image',s:'Peti · tool',h:'#/peti#p-tools',i:'image'}];
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function fuzzy(q,t){q=norm(q).replace(/\s+/g,'');t=norm(t);let j=0;for(const c of t){if(c===q[j])j++;if(j===q.length)return true}return !q}
@@ -1263,25 +1354,39 @@ const RSYS={Fedora:['sudo dnf install ./raag-*.rpm','Get the .rpm. For Fedora 43
 function showSys(k){$('#rgCmd').textContent=$('#rgCopy').dataset.copy=RSYS[k][0];$('#rgSysNote').textContent=RSYS[k][1]}
 choose($('#rgSys'),Object.keys(RSYS).map(k=>[k,k]),'Fedora',showSys);showSys('Fedora');
 
-/* ---------- Din: views ---------- */
-const VIEWS=['Day','Week','Month','Year','Agenda'];let dv=1;
-const C={w:'#3584e4',p:'#e66100',h:'#26a269',f:'#9141ac'};
-const EV=[[0,1,1,'Standup','9:00',C.w],[0,2.5,2,'Design review','10:30',C.w],[1,4,1,'Lunch, Café Luna','13:00',C.p,1],[2,0.5,1.5,'Gym','8:30',C.h],[2,5,1,'1:1 with Asha','14:00',C.w],[3,1,1,'Standup','9:00',C.w],[3,3,2,'Workshop','11:00',C.f],[4,6,1.5,'Dentist','15:00',C.h],[1,1,1,'Standup','9:00',C.w],[4,1,1,'Standup','9:00',C.w]];
-const DAYS=[['Mon',21,'☀ 12° / 4°'],['Tue',22,'☁ 10° / 5°'],['Wed',23,'☂ 8° / 3°'],['Thu',24,'☁ 9° / 2°'],['Fri',25,'☀ 11° / 3°']];
-function week(n){const cols=DAYS.slice(0,n);let h=`<div class="cal" style="grid-template-columns:56px repeat(${n},1fr)"><div class="hd"></div>`+cols.map((d,i)=>`<div class="hd c${i+1} ${d[1]===22?'today':''}">${d[0]}<b>${d[1]}</b><span class="wx">${d[2]}</span></div>`).join('');
- h+=`<div>`+[8,9,10,11,12,13,14,15].map(t=>`<div class="hr">${t>12?t-12:t} ${t>=12?'PM':'AM'}</div>`).join('')+`</div>`;
- cols.forEach((d,i)=>{h+=`<div class="col c${i+1}">`+[...Array(8)].map(()=>'<div style="height:44px;border-top:1px solid var(--separator)"></div>').join('');
-  EV.filter(e=>e[0]===(n===1?1:i)).forEach(e=>{if(e[6])h+=`<div class="ev travel" style="top:${(e[1]-0.25)*44+1}px;height:10px"></div>`;h+=`<div class="ev" style="--c:${e[5]};top:${e[1]*44+2}px;height:${e[2]*44-4}px"><b>${e[3]}</b>${e[4]}</div>`});h+='</div>'});return h+'</div>'}
-function month(){let h='<div class="month">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div style="padding:8px 6px;font-size:12px;color:var(--text-2)">${d}</div>`).join('');
- const ev={3:[['Gym',C.h]],8:[['Team lunch',C.p]],15:[['Workshop',C.f],['Standup',C.w]],21:[['Standup',C.w],['Design review',C.w],['+2 more','var(--track)']],22:[['Lunch, Café Luna',C.p]],25:[['Dentist',C.h]],28:[['Holiday',C.f]]};
- for(let i=0;i<35;i++){const d=i-0;const o=d<1||d>31;const n=o?(d<1?30+d:d-31):d;h+=`<div class="d ${o?'o':''} ${d===22?'t':''}"><span class="n">${n}</span>${(!o&&ev[d]||[]).map(([t,c])=>`<span class="pill" style="--c:${c}">${t}</span>`).join('')}</div>`}return h+'</div>'}
-function year(){const ms=['January','February','March','April','May','June','July','August','September','October','November','December'];return '<div class="year">'+ms.map((m,mi)=>`<div class="m"><b>${m}</b><div class="gr">${[...Array(35)].map((_,i)=>`<i class="${mi===11&&i===22?'t':(i*7+mi)%5===0?'e':''}"></i>`).join('')}</div></div>`).join('')+'</div>'}
-function agenda(){return '<div class="agenda">'+[['Today · Tuesday 22',[[ '1:00 – 2:00 PM','Lunch, Café Luna',C.p],['9:00 – 10:00 AM','Standup',C.w]]],['Wednesday 23',[['8:30 – 10:00 AM','Gym',C.h],['2:00 – 3:00 PM','1:1 with Asha',C.w]]],['Friday 25',[['3:00 – 4:30 PM','Dentist',C.h]]]].map(([d,its])=>`<div class="day">${d}</div>`+its.map(([t,n,c])=>`<div class="it" style="--c:${c}"><i></i><time>${t}</time><span>${n}</span></div>`).join('')).join('')+'</div>'}
-function drawDin(){$('#dinTabs').innerHTML=VIEWS.map((v,i)=>`<button role="tab" id="dt${i}" aria-selected="${i===dv}" tabindex="${i===dv?0:-1}" aria-controls="dinView">${v}</button>`).join('');
- $('#dinView').setAttribute('aria-labelledby','dt'+dv);$('#dinTitle').textContent=['Tuesday, 22 December','21 – 25 December','December','This year','Agenda'][dv];
- $('#dinView').innerHTML=[week(1),week(5),month(),year(),agenda()][dv];
- $$('#dinTabs button').forEach((b,i)=>{b.onclick=()=>{dv=i;drawDin();$('#dt'+i).focus()};b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){dv=(dv+(e.key==='ArrowRight'?1:4))%5;drawDin();$('#dt'+dv).focus()}}})}
-drawDin();
+/* ---------- Din ---------- */
+$('#dnWatch').onclick=()=>{const v=$('#dnFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
+{let v='month',m='light';const alt={day:'One day, hour by hour',week:'A week, with all-day events on top',month:'A month of sample events',agenda:'A list of what’s next'},draw=()=>{const i=$('#dnShot');i.src=`assets/din/${v}-${m}.webp`;i.alt=`${alt[v]}, ${m} style`};
+ choose($('#dnViews'),[['day','Day'],['week','Week'],['month','Month'],['agenda','Agenda']],v,x=>{v=x;draw()});choose($('#dnStyle'),[['light','Light'],['dark','Dark']],m,x=>{m=x;draw()});draw()}
+/* a small calendar to move things in: mouse, finger or arrow keys, in steps of 15 minutes */
+{const cal=$('#dnCal'),H=48,FROM=9,HOURS=7,days=[['Wed',23],['Thu',24],['Fri',25]],full=['Wednesday','Thursday','Friday'];
+ const evs=[['1:1 with Alex',0,11,1,'#9141ac'],['Lunch with Maya',1,12,1,'#3584e4'],['Client call',1,13.5,1,'#9141ac'],['Team lunch',2,12,1.25,'#9141ac'],['Pick up the kids',0,14.5,.75,'#2ec27e']];
+ const tm=h=>{const q=Math.round(h*60),a=Math.floor(q/60),b=q%60;return `${(a%12)||12}:${String(b).padStart(2,'0')}`},range=(h,l)=>`${tm(h)} – ${tm(h+l)} ${h+l>=12?'PM':'AM'}`;
+ cal.innerHTML='<div class="h"></div>'+days.map(([d,n])=>`<div class="h">${d}<b>${n}</b></div>`).join('')+`<div class="dn-hours" style="height:${H*HOURS}px">`+[...Array(HOURS-1)].map((_,i)=>`<span style="top:${(i+1)*H}px">${(FROM+i)%12+1} ${FROM+i+1>=12?'PM':'AM'}</span>`).join('')+'</div>'+days.map(()=>'<div class="dn-day"></div>').join('');
+ const cols=$$('.dn-day',cal);let last=null;
+ const put=(b,e)=>{b.style.top=(e[2]-FROM)*H+1+'px';b.style.height=e[3]*H-3+'px';b.innerHTML=`<b>${e[0]}</b>${tm(e[2])}`;b.setAttribute('aria-label',`${e[0]}, ${full[e[1]]}, ${range(e[2],e[3])}`);if(b.parentElement!==cols[e[1]]){const f=document.activeElement===b;cols[e[1]].append(b);if(f)b.focus({preventScroll:true})}};
+ const said=(b,e,old)=>{if(old[1]===e[1]&&old[2]===e[2])return;last=[b,e,old];$('#dnSaid').textContent=`“${e[0]}” moved to ${full[e[1]]}, ${range(e[2],e[3])}`;$('#dnUndo').hidden=false};
+ const fit=(e,d,h)=>{e[1]=Math.max(0,Math.min(2,d));e[2]=Math.max(FROM,Math.min(FROM+HOURS-e[3],Math.round(h*4)/4))};
+ evs.forEach(e=>{const b=document.createElement('button');b.type='button';b.className='dn-ev';b.style.setProperty('--c',e[4]);cols[e[1]].append(b);put(b,e);
+  b.onpointerdown=ev=>{if(ev.button)return;ev.preventDefault();b.focus({preventScroll:true});const old=[...e],y0=ev.clientY,top=cols[0].getBoundingClientRect().top-cal.getBoundingClientRect().top;let tag=null,g=[];
+   const move=m=>{if(!tag){if(Math.abs(m.clientX-ev.clientX)+Math.abs(m.clientY-y0)<5)return;b.classList.add('held');tag=document.createElement('span');tag.className='dn-badge';cal.append(tag);g=[0,1].map(()=>{const x=document.createElement('i');x.className='dn-guide';cal.append(x);return x})}
+     const r=cols.map(c=>c.getBoundingClientRect()),d=r.findIndex(c=>m.clientX<c.right);fit(e,d<0?2:d,old[2]+(m.clientY-y0)/H);put(b,e);
+     const y=top+(e[2]-FROM)*H,box=cal.getBoundingClientRect();tag.textContent=`${days[e[1]][0]} · ${range(e[2],e[3])}`;tag.style.top=y+'px';tag.style.left=Math.min(r[e[1]].left-box.left+3,box.width-tag.offsetWidth-6)+'px';g[0].style.top=y+'px';g[1].style.top=y+e[3]*H+'px'};
+   const end=()=>{b.classList.remove('held');tag&&tag.remove();g.forEach(x=>x.remove());removeEventListener('pointermove',move);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);said(b,e,old)};
+   addEventListener('pointermove',move);addEventListener('pointerup',end);addEventListener('pointercancel',end)};
+  b.onkeydown=k=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-.25],ArrowDown:[0,.25]}[k.key];if(!d)return;k.preventDefault();const old=[...e];fit(e,e[1]+d[0],e[2]+d[1]);put(b,e);said(b,e,old)}});
+ $('#dnUndo').onclick=()=>{const[b,e,old]=last;e[1]=old[1];e[2]=old[2];put(b,e);$('#dnSaid').textContent=`“${e[0]}” is back on ${full[e[1]]}`;$('#dnUndo').hidden=true;b.focus({preventScroll:true})}}
+/* the countdown: a dot a day, from today */
+{const box=$('#dnDots'),t=new Date();t.setHours(12,0,0,0);let pick=9;const day=i=>{const d=new Date(t);d.setDate(d.getDate()+i);return d.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})};
+ box.innerHTML=[...Array(28)].map((_,i)=>`<button type="button" aria-label="${i?day(i):'Today, '+day(0)}"></button>`).join('');const bs=$$('button',box);
+ const draw=()=>{bs.forEach((b,i)=>{b.setAttribute('aria-pressed',i===pick);b.classList.toggle('on',i<pick);b.classList.toggle('now',i===0&&pick!==0)});$('#dnLeft').textContent=pick?`${pick} day${pick>1?'s':''} until ${day(pick)}`:'It’s today'};
+ bs.forEach((b,i)=>b.onclick=()=>{pick=i;draw()});draw()}
+/* second calendars: December 20 to 26, 2026, as Din works them out */
+{const D={None:[],Hijri:['11 Raj','12','13','14','15','16','17'],Hebrew:['10 Teves','11','12','13','14','15','16'],Chinese:['12 Month 11','13','14','15','16','17','18']},draw=k=>$('#dnWeek').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((d,i)=>`<span>${d}<b>${20+i}</b><i>${D[k][i]||''}</i></span>`).join('');
+ choose($('#dnKinds'),Object.keys(D).map(k=>[k,k]),'Hijri',draw);draw('Hijri')}
+{const ul=$('#dnBacks');ul.innerHTML=['Today','Yesterday','2 days ago'].map((d,i)=>`<li><span><span class="rg-b">${d}</span><span class="rg-s rg-dim">4 calendars, ${[212,209,206][i]} events</span></span><button type="button" class="btn btn-fill">Restore</button></li>`).join('');
+ $$('button',ul).forEach((b,i)=>b.onclick=()=>toast(`Your calendars are back to ${['this morning','yesterday','2 days ago'][i]}`,'Undo'))}
+$('#dnSnooze').onclick=()=>toast('Din will remind you again in 10 minutes');
 
 /* ---------- Din: quick add ---------- */
 const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
@@ -1310,19 +1415,6 @@ function showQA(){const o=parse($('#qaIn').value);markQA(o);$('#qaOut').innerHTM
 $('#qaIn').oninput=showQA;$('#qaIn').addEventListener('scroll',()=>{$('#qaMirror').scrollLeft=$('#qaIn').scrollLeft});showQA();
 ['Yoga every monday and thursday 6pm','Dentist sep 30 8:30am for 45 min','Standup every weekday 9am for 15 min','Team lunch friday noon at Saffron'].forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{clearInterval(window._qaT);const inp=$('#qaIn');if(reduce.matches){inp.value=x;showQA();return}let n=0;inp.value='';showQA();window._qaT=setInterval(()=>{n=Math.min(x.length,n+2);inp.value=x.slice(0,n);showQA();if(n>=x.length)clearInterval(window._qaT)},30)};$('#qaTry').append(b)});
 $('#qaAdd').onclick=()=>toast('Added “'+parse($('#qaIn').value).title+'”','Undo');
-
-/* ---------- Din: features, more, keys, faq ---------- */
-const DF=[['All your calendars, in sync','Online accounts you add in your system settings appear in Din, and changes go both ways. Local calendars stay plain files other calendar apps can open.',['Google, Microsoft 365, Exchange, Nextcloud, iCloud and any CalDAV server','Subscribe to calendar links and add public holidays','Import and export .ics files, thousands of events in seconds'],'cloud'],
- ['It knows where you\u2019re going','Pick a place from the suggestions and Din shows the forecast for when you\u2019ll be there, and for shops, cafés and museums, whether they\u2019ll be open.',['Address suggestions from OpenStreetMap','The forecast at that place, at that time','A warning if a place is closed or closes early'],'map-pin'],
- ['Drag, stretch, copy','Drag an event to a new time, pull its edge to change the length, or hold Ctrl to leave a copy behind.',['Copy, cut or delete several events at once','Zoom the hours with a pinch or Ctrl and scroll','Undo the last fifty changes, even after a restart'],'grip-vertical'],
- ['Print it your way','A day, a week or a month, as a calendar, a checklist, or both side by side, with a true preview first.',['Calendar left, right, above or below the list','Portrait or landscape, colour or not','Save as a PDF or as an image'],'printer'],
- ['A bottom bar you arrange','The bar under the calendar works like a dock: choose what it holds and in which order.',['A button per calendar to show or hide it','Next event, tasks due, weather now, world clocks','Shortcuts to New Event, Today, Search and Print'],'layers'],
- ['At home on any screen','From a big monitor to a phone-sized window, the layout adapts: the sidebar tucks away and the views move to the bottom. It follows your light or dark style and accent.',['Easy to use by touch or keyboard','Follows your system style and accent colour','Works on any Linux with Flatpak'],'smartphone']];
-$('#dinFeats').innerHTML=DF.map(([t,p,l,ic],i)=>`<div class="feat ${i%2?'flip':''} rv"><div><h2>${t}</h2><p>${p}</p><ul class="ticks">${l.map(x=>`<li>${I('check')}${x}</li>`).join('')}</ul></div><div class="card" style="aspect-ratio:16/10;display:grid;place-items:center;background:linear-gradient(140deg,var(--view),var(--sidebar))">${I(ic,'i i48')}</div></div>`).join('');
-$('#dinMore').innerHTML=[['repeat','Repeating events','Every weekday, the second Tuesday, the last Friday, in plain words.'],['bell','Reminders','Several per event, with snooze, even with Din closed.'],['list-checks','Tasks','Your to-do lists beside your events.'],['map-pin','Travel time','Blocks out the trip and tells you when to leave.'],['cloud','Weather','The high and low under each day, °C or °F.'],['globe','World clocks','Other cities, and a second time zone by the hours.'],['clock','Time zones','Give an event its own zone, see it in yours.'],['search','Search','Start typing anywhere to find an event.'],['layers','Desktop search','Find events from your desktop’s search, where it offers one.'],['copy','Copy and paste','Paste several events; they keep their spacing.'],['keyboard','Keyboard and screen readers','Everything from the keys, and fully described.'],['bell','Runs in the background','Close the window; reminders still arrive.']].map(([i,t,d])=>`<div class="card mini rv">${I(i,'i i20')}<h3>${t}</h3><p>${d}</p></div>`).join('');
-const K=(...k)=>k.map(x=>x==='–'?'–':`<span class="kbd">${x}</span>`).join('');
-$('#kb').innerHTML=[['New event',K('Ctrl','N')],['Search',K('Ctrl','F')],['Go to today',K('Ctrl','T')],['Go to a date',K('Ctrl','G')],['Switch views',K('Ctrl','1','–','5')],['Previous or next',K('Alt','←','→')],['Undo',K('Ctrl','Z')],['All shortcuts',K('Ctrl','?')]].map(([a,k])=>`<div><span>${a}</span><span class="ks">${k}</span></div>`).join('');
-$('#dinFaq').innerHTML=[['Which calendars does it work with?','Calendars on this computer, plus Google, Microsoft 365, Exchange, Nextcloud, iCloud and any CalDAV server added as an online account. You can also subscribe to calendar links and import .ics files.'],['Does it need the internet?','No. Place suggestions, opening hours and forecasts only start once you turn them on in Preferences. Online accounts sync, of course, when you add them.'],['Will reminders come when the window is closed?','Yes. Din keeps running in the background, and can start when you log in.'],['How do I back up my events?','Events on your computer are plain calendar files any app can open, and Din keeps a backup of each one\u2019s previous version. You can also export everything as an .ics file.'],['How can I help?','Report problems, translate, or pick a first issue. See the Contribute page.']].map(([q,a])=>`<details class="faq"><summary>${q}${I('chevron-down','i i20')}</summary><p>${a}</p></details>`).join('');
 
 /* ---------- Peti tools ---------- */
 const TOOLS=[['Compress a PDF','Make a document smaller to send or store.','file-text','PDF','https://taara-apps.github.io/peti/tools/compress-pdf/'],['Convert an image','Change an image to another format, in your browser.','image','Images','https://taara-apps.github.io/peti/tools/image-converter/'],['Format JSON','Make structured data easy to read and check.','braces','Text','https://taara-apps.github.io/peti/tools/json-formatter/'],['Make a QR code','Create a code you can save and share.','qr-code','Text','https://taara-apps.github.io/peti/tools/qr-code-generator/']];
