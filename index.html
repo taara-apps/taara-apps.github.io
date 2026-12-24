@@ -475,6 +475,15 @@ a.cat:hover{box-shadow:var(--sh2)}
 .rg-film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r24,24px);background:#0d0b12;box-shadow:0 24px 48px -16px rgba(24,36,49,.3);margin-bottom:12px}
 .rg-home,.rg-narrow{overflow:hidden;padding:clamp(24px,5vw,56px) clamp(24px,5vw,56px) 0!important}
 .rg-home .rg-shot{max-width:840px;margin:clamp(24px,4vw,48px) auto -40px}
+/* the shelf of old records */
+.rg-shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 24px!important;margin:0 -4px!important;scrollbar-width:thin}
+.rg-shelf li{flex:0 0 232px;scroll-snap-align:start;scroll-margin-left:4px;display:flex;flex-direction:column;gap:4px}
+.rg-shelf img{width:232px;height:232px;border-radius:var(--r16,16px);box-shadow:0 16px 32px -12px rgba(24,36,49,.35);margin-bottom:12px}
+.rg-shelf .rg-b{font-size:16px;line-height:24px}.rg-shelf .rg-s{font-size:14px;line-height:20px}.rg-shelf p{font-size:14px;line-height:20px;margin-top:4px}
+.rg-shelf .btn{align-self:flex-start;height:36px;padding:0 16px;font-size:14px;margin-top:8px}
+.rg-shelf:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:var(--r16,16px)}
+.rg-cards .rg-line1{max-width:none;min-height:24px;font-size:16px;line-height:24px;font-weight:600;text-align:center;text-wrap:balance}
+.rg-cred{padding:0 24px}.rg-cred summary{padding:16px 0;font-weight:600;cursor:pointer}.rg-cred ul{padding-bottom:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:20px;color:var(--text-2)}
 /* lyrics and library */
 .rg-stage{padding:clamp(12px,3vw,32px);display:flex;flex-direction:column;gap:24px}
 .rg-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
@@ -692,7 +701,7 @@ a.cat:hover{box-shadow:var(--sh2)}
     <section class="rg-hero" aria-label="Raag">
       <div class="rg-g" data-tone="coral">
         <img class="icon" src="raag/icon.svg" width="264" height="264" alt="Raag app icon">
-        <div class="clip"><img class="rg-phone" src="raag/images/phone-playing.webp" width="368" height="730" alt="Now Playing in a phone-sized window"></div>
+        <div class="clip"><img class="rg-phone" src="raag/images/phone-playing.webp" width="368" height="730" alt="A record from 1909 playing in a phone-sized window"></div>
         <div class="txt">
           <span class="rg-b">New in 0.4.0: a new look, and an ear for music</span>
           <h1>Raag</h1><p class="tag">Play your music.</p>
@@ -704,24 +713,31 @@ a.cat:hover{box-shadow:var(--sh2)}
     </section>
 
     <section id="r-film" aria-label="The film">
-      <video class="rg-film" id="rgFilm" controls preload="none" playsinline width="1920" height="1080" poster="assets/video/raag-film-poster.jpg" aria-label="Raag: the film. 51 seconds, with music and no speech"><source src="assets/video/raag-film.mp4" type="video/mp4"><a href="assets/video/raag-film.mp4">Watch the film</a></video>
-      <p class="rg-note">51 seconds, best with sound. The songs, artists and covers on this page are made up.</p>
+      <video class="rg-film" id="rgFilm" controls preload="none" playsinline width="3840" height="2160" poster="assets/video/raag-film-poster.jpg" aria-label="Raag: the film. 64 seconds, with a song from 1909"><source src="assets/video/raag-film-4k.mp4" type="video/mp4" media="(min-width:1200px) and (min-resolution:1.5dppx), (min-width:2200px)"><source src="assets/video/raag-film.mp4" type="video/mp4"><a href="assets/video/raag-film.mp4">Watch the film</a></video>
+      <p class="rg-note">64 seconds, best with sound. The voices are Billy Murray and the Haydn Quartet, recorded on 22 December 1909. <a class="link" href="assets/video/raag-film-4k.mp4">Watch in 4K</a> (95 MB).</p>
+    </section>
+
+    <section class="rg-stack" id="r-songs">
+      <div class="rg-head"><h2>Old songs, still playing</h2><p>The music on this page is real. These are records your great-grandparents could have owned, with art from museum walls for covers. All of it is in the public domain, so it belongs to you too.</p></div>
+      <ul class="rg-shelf" id="rgShelf" tabindex="0" aria-label="The records on this page"></ul>
+      <details class="card rg-cred"><summary>Where the songs and pictures come from</summary><ul id="rgCred"></ul></details>
     </section>
 
     <section class="rg-g rg-home rv" data-tone="coral" id="r-home">
       <div class="rg-head"><h2>A home that learns what you love</h2><p>Home is planned again each time you open it, from what you finish, what you skip and the time of day. Every pick says why it’s there, and old habits fade in about two weeks.</p></div>
-      <img class="rg-shot rg-only-wide" src="raag/images/home.webp" width="1280" height="800" loading="lazy" alt="Raag’s Home: Purani Mehfil suggested for right now, a line from a loved song, and shelves of albums">
+      <img class="rg-shot rg-only-wide" src="raag/images/home.webp" width="1280" height="800" loading="lazy" alt="Raag’s Home: Kafian by Bulleh Shah suggested for right now, above a shelf of albums with paintings for covers">
       <div class="rg-peek rg-only-phone"><img class="rg-phone" src="raag/images/phone-home.webp" width="368" height="730" loading="lazy" alt="Raag’s Home in a phone-sized window"></div>
     </section>
 
     <section class="rg-stack rv" id="r-lyrics">
       <div class="rg-head"><h2>Every word, right on time. In its own script, or in yours.</h2><p>Lyrics move with the voice. Punjabi and Hindi can be shown as written, in Latin letters, or both. No timed lyrics? Raag listens for the singing and places each line by ear, roughly.</p></div>
-      <div class="rg-g rg-stage" data-tone="gold" id="rgLyrics">
+      <div class="rg-g rg-stage" data-tone="coral" id="rgLyrics">
         <div class="rg-row">
           <div class="rg-songs" role="group" aria-label="Song" id="rgSongs"></div>
           <div class="rg-seg" role="group" aria-label="Script" id="rgScripts"></div>
         </div>
-        <img class="rg-shot ly" id="rgLyricShot" src="raag/images/lyrics-punjabi.webp" width="1280" height="800" loading="lazy" alt="Raag’s lyrics for Sarson Da Khet, as written">
+        <img class="rg-shot ly" id="rgLyricShot" src="raag/images/lyrics-english.webp" width="1280" height="800" loading="lazy" alt="Raag’s lyrics for By the Light of the Silvery Moon, as written">
+        <p class="rg-note" id="rgLyricNote"></p>
       </div>
     </section>
 
@@ -735,11 +751,11 @@ a.cat:hover{box-shadow:var(--sh2)}
           <div class="rg-seg" role="group" aria-label="Stop playback after"><button type="button" data-sleep="15">15m</button><button type="button" data-sleep="30">30m</button><button type="button" data-sleep="45">45m</button><button type="button" data-sleep="60">1h</button><button type="button" data-sleep="song">This song</button></div>
           <div class="rg-line"><span>Your own time</span><span class="rg-step"><button type="button" id="rgLess" aria-label="Fewer minutes">−</button><output id="rgOwn">20</output><button type="button" id="rgMore" aria-label="More minutes">+</button></span><span class="cap">min</span><button type="button" class="go" id="rgStart">Start</button></div>
           <div class="rg-ring" id="rgRing"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/><circle id="rgArc" cx="28" cy="28" r="25" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" transform="rotate(-90 28 28)"/><text id="rgShort" x="28" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#fff"></text></svg><p data-sleep-line></p><button type="button" id="rgOff">Turn Off</button></div>
-          <div class="rg-foot"><img class="rg-art" src="raag/images/cover-moons.webp" width="320" height="320" loading="lazy" alt=""><span><span class="rg-b">Paper Moons</span><span class="rg-s">In the player bar</span></span><span class="rg-badge" aria-hidden="true"><svg class="i i20"><use href="#i-sleep-timer"/></svg></span></div>
+          <div class="rg-foot"><img class="rg-art" src="raag/images/cover-haydn.webp" width="320" height="320" loading="lazy" alt=""><span><span class="rg-b">Home, Sweet Home</span><span class="rg-s">In the player bar</span></span><span class="rg-badge" aria-hidden="true"><svg class="i i20"><use href="#i-sleep-timer"/></svg></span></div>
         </div>
       </div>
       <div class="rg-device">
-        <img src="raag/images/phone-playing.webp" width="368" height="730" loading="lazy" alt="Now Playing in a phone-sized window">
+        <img src="raag/images/phone-playing.webp" width="368" height="730" loading="lazy" alt="By the Light of the Silvery Moon playing in a phone-sized window">
         <div class="rg-sheet"><i></i><b>Sleep timer</b>
           <div class="four" role="group" aria-label="Stop playback after, on a phone"><button type="button" data-sleep="15">15 min</button><button type="button" data-sleep="30">30 min</button><button type="button" data-sleep="45">45 min</button><button type="button" data-sleep="song">After this song</button></div>
           <p data-sleep-line></p></div>
@@ -750,19 +766,20 @@ a.cat:hover{box-shadow:var(--sh2)}
       <h2>Small things, done with care</h2>
       <div class="rg-cards">
         <article class="rg-g wide" data-tone="violet" id="r-seek">
-          <div><h3>It knows where the chorus is</h3><p>Five seek bars to choose from. Song Shape shows the quiet and loud parts, with a dot at each chorus.</p></div>
+          <div><h3>It knows where the chorus is</h3><p>Five seek bars to choose from. Song Shape shows the quiet and loud parts, with a dot at each chorus. Press play: this is the real record, from 1909.</p></div>
           <div class="rg-in">
-            <div class="rg-play"><button type="button" id="rgPlay" aria-label="Play"></button><span><span class="rg-b">Paper Moons</span><span class="rg-s rg-dim">The Lantern Hours</span></span><button type="button" class="btn btn-fill" id="rgJump">Jump to Chorus</button></div>
-            <div><svg class="rg-seek" id="rgSeek" viewBox="0 0 640 64" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="197"></svg><div class="rg-time"><span id="rgNow"></span><span>3:17</span></div></div>
+            <div class="rg-play"><button type="button" id="rgPlay" aria-label="Play"></button><span><span class="rg-b">By the Light of the Silvery Moon</span><span class="rg-s rg-dim">Haydn Quartet · 1909</span></span><button type="button" class="btn btn-fill" id="rgJump">Jump to Chorus</button></div>
+            <div><svg class="rg-seek" id="rgSeek" viewBox="0 0 640 64" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="170"></svg><div class="rg-time"><span id="rgNow"></span><span>2:49</span></div></div>
+            <p class="rg-line1" id="rgLine"></p>
             <div class="rg-pills" role="group" aria-label="Seek bar style" id="rgSeeks"></div>
           </div>
         </article>
         <article class="rg-g" data-tone="teal" id="r-search">
           <div><h3>Search that forgives</h3><p>Typos, missing spaces, your own spelling. It looks inside lyrics too.</p></div>
           <div class="rg-in" style="gap:12px">
-            <label class="rg-find"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rgFind" value="sarson da ket" aria-label="Try Raag’s search on ten sample songs"></label>
+            <label class="rg-find"><svg class="i"><use href="#i-search"/></svg><input type="search" id="rgFind" value="silvry moon" aria-label="Try Raag’s search on eleven old songs"></label>
             <ul class="rg-hits" id="rgHits" aria-live="polite"></ul>
-            <div class="rg-pills rg-tries" role="group" aria-label="Try one"><button type="button">papermoons</button><button type="button">chay at midnite</button><button type="button">lost its pateince</button></div>
+            <div class="rg-pills rg-tries" role="group" aria-label="Try one"><button type="button">osolemio</button><button type="button">bersey badarwa</button><button type="button">cudling soon</button></div>
           </div>
         </article>
         <article class="rg-g" data-tone="gold" id="r-queue">
@@ -783,7 +800,7 @@ a.cat:hover{box-shadow:var(--sh2)}
       <div class="rg-head"><h2>Your folders, finally in order</h2><p>Point Raag at ~/Music. It splits “A, B &amp; C” credits, merges misspelt artists, groups remixes with the original and hides duplicates. Organize Library shows every move before it makes one.</p></div>
       <div class="rg-g rg-stage" data-tone="violet" style="align-items:center">
         <div class="rg-seg rg-tabs" role="group" aria-label="Part of the library" id="rgTabs"></div>
-        <img class="rg-shot" id="rgTabShot" src="raag/images/album.webp" width="1280" height="800" loading="lazy" alt="An album page: Paper Moons by The Lantern Hours">
+        <img class="rg-shot" id="rgTabShot" src="raag/images/album.webp" width="1280" height="800" loading="lazy" alt="An album page: By the Light of the Silvery Moon by the Haydn Quartet">
       </div>
     </section>
 
@@ -1146,22 +1163,44 @@ function choose(box,opts,val,pick){box.innerHTML=opts.map(([v,h])=>`<button type
 function swapShot(img,file,alt){const src=RI+file+'.webp',n=new Image();img.dataset.want=src;n.onload=()=>{if(img.dataset.want===src){img.src=src;img.alt=alt}};n.src=src}
 $('#rgWatch').onclick=()=>{const v=$('#rgFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
 
+/* the shelf: cover, title, who and when, its story, the recording, the picture */
+const IA='https://archive.org/details/',SHELF=[
+['haydn','By the Light of the Silvery Moon','Haydn Quartet with Billy Murray, 1909','A courting song, sung into a horn three days before Christmas.','loc-jukebox-190353-by-the-light-of-the-silv-ry-moon','Two Men Contemplating the Moon, Caspar David Friedrich','mma_two_men_contemplating_the_moon_438417'],
+['kreisler','Songs My Mother Taught Me','Fritz Kreisler, 1916','Dvořák’s melody about a tune handed down from mother to child.','78_songs-my-mother-taught-me_fritz-kreisler-dvorak-kreisler-carl-lamson_gbia0016601a','First Steps, after Millet, Vincent van Gogh','mma_first_steps_after_millet_436526'],
+['gauhar','Bersay Badarva','Gauhar Jaan, 1912','A song of the rains, from one of the first voices ever recorded in India.','46048malharcorr','Bhairavi Ragini, from a ragamala: a painting of a raga','mma_bhairavi_ragini_folio_from_a_ragamala_series_37857'],
+['caruso','’O Sole Mio','Enrico Caruso, 1916','Naples, sunshine, and the voice that made people buy record players.','loc-jukebox-16387-o-sole-mio','The Bay of Naples, Auguste Renoir','mma_the_bay_of_naples_437427'],
+['mccormack','Little Grey Home in the West','John McCormack, 1914','A homesick song from the last spring before the war.','loc-jukebox-134899-little-grey-home-in-the-west','Autumn Oaks, George Inness','mma_autumn_oaks_11227'],
+['smith','Down Hearted Blues','Bessie Smith, 1923','Her first record.','loc-jukebox-670189-down-hearted-blues','Moonlight, Wood Island Light, Winslow Homer','mma_moonlight_wood_island_light_11127'],
+['casals','Träumerei','Pablo Casals, 1915','Schumann’s daydream of being a child, on the cello.','Traunerei','A Woman Reading, Camille Corot','mma_a_woman_reading_435991'],
+['harris','After You’ve Gone','Marion Harris, 1918','A goodbye that people have sung ever since.','loc-jukebox-313413-after-you-ve-gone','The Singer in Green, Edgar Degas','mma_the_singer_in_green_436159'],
+['rachmaninoff','Prelude in C-sharp Minor','Sergei Rachmaninoff, 1921','Written when he was 19, and played here by his own hands.','78_prelude-in-c-sharp-minor_sergei-rachmaninoff_gbia0284165a','Island of the Dead, Arnold Böcklin','mma_island_of_the_dead_435683'],
+['oliver','Mabel’s Dream','King Oliver’s Creole Jazz Band, 1923','With a young Louis Armstrong on second cornet.','1923-USA-Archives-1923-00-00-King-Oliver-Orchestra-Mabels-Dream','Divan Japonais, Henri de Toulouse-Lautrec','mma_divan_japonais_334197'],
+['dixieland','Livery Stable Blues','Original Dixieland Jazz Band, 1917','Often called the first jazz record.','loc-jukebox-186254-livery-stable-blues','Circus Sideshow, Georges Seurat','mma_circus_sideshow_437654'],
+['ghalib','Dil-e-Nadan','Mirza Ghalib, 1797–1869','“Foolish heart, what has happened to you?” A poem, with no recording.','','The Taj Mahal from the Gateway, photograph by John Murray','mma_the_taj_mahal_from_the_gateway_286084'],
+['bulleh','Bulla Ki Jaana Main Kaun','Bulleh Shah, 1680–1757','“Bulla, I know not who I am.” A poem, with no recording.','','Vasant Ragini, from a ragamala: a painting of the raga of spring','mma_vasant_ragini_page_from_a_dispersed_ragamala_series_garland_of_musical_mod_37882']];
+$('#rgShelf').innerHTML=SHELF.map(([c,t,w,d,,pic],i)=>`<li><img src="${cov(c)}" width="560" height="560" loading="lazy" alt="${pic}"><span class="rg-b">${t}</span><span class="rg-s rg-dim">${w}</span><p>${d}</p>${i?'':'<button type="button" class="btn btn-fill" id="rgHear">'+I('play')+'Hear It</button>'}</li>`).join('');
+$('#rgCred').innerHTML='<li>The songs were published before 1926, so they are in the public domain in the United States. Copyright lasts for a different time in some countries. The record you can play here was only made a little louder and cleaner.</li>'+SHELF.map(([,t,w,,rec,pic,src])=>`<li><b>${t}</b>, ${w}. ${rec?`<a class="link" href="${IA+rec}">Recording</a>. `:''}Cover: <a class="link" href="${IA+src}">${pic}</a>, The Metropolitan Museum of Art.</li>`).join('')+'<li>The app’s pictures also show old photographs of <a class="link" href="https://commons.wikimedia.org/wiki/File:Gauhar_Jaan.jpg">Gauhar Jaan</a> and <a class="link" href="https://commons.wikimedia.org/wiki/File:Mirza_Ghalib_photograph_3.jpg">Mirza Ghalib</a>, by unknown photographers.</li>';
+$('#rgHear').onclick=()=>{rSk='shape';drawStyles();seekTo(0);setPlay(true);$('#r-seek').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'})};
+
 /* lyrics */
-const RLY={sarson:['Sarson Da Khet','Punjabi','gold',{w:'lyrics-punjabi',l:'lyrics-punjabi-latin'}],chai:['Chai at Midnight','Hindi','teal',{w:'lyrics-hindi',l:'lyrics-hindi-latin',b:'lyrics-hindi-both'}],golden:['Write Me in Gold','English','coral',{w:'lyrics-english'}]},SCR={w:'As Written',l:'Latin Letters',b:'Both'};
-let rSong='sarson',rScr='w';
-function drawLyrics(first){const[t,,tone,files]=RLY[rSong],k=files[rScr]?rScr:'w';$('#rgLyrics').dataset.tone=tone;const sc=$('#rgScripts');sc.hidden=Object.keys(files).length<2;
+const RLY={haydn:['By the Light of the Silvery Moon','English','coral',{w:'lyrics-english'},'Words by Edward Madden, 1909. Timed to the record.'],bulleh:['Bulla Ki Jaana Main Kaun','Punjabi','gold',{w:'lyrics-punjabi',l:'lyrics-punjabi-latin'},'A poem by Bulleh Shah, who died in 1757. He lived long before records, so only his words are here.'],ghalib:['Dil-e-Nadan','Hindi','teal',{w:'lyrics-hindi',l:'lyrics-hindi-latin',b:'lyrics-hindi-both'},'A ghazal by Mirza Ghalib, who died in 1869. He lived before records, so only his words are here.']},SCR={w:'As Written',l:'Latin Letters',b:'Both'};
+let rSong='haydn',rScr='w';
+function drawLyrics(first){const[t,,tone,files,note]=RLY[rSong],k=files[rScr]?rScr:'w';$('#rgLyrics').dataset.tone=tone;$('#rgLyricNote').textContent=note;const sc=$('#rgScripts');sc.hidden=Object.keys(files).length<2;
  choose(sc,Object.keys(files).map(x=>[x,SCR[x]]),k,v=>{rScr=v;showLyrics()});if(!first)showLyrics()}
 function showLyrics(){const[t,,,f]=RLY[rSong],k=f[rScr]?rScr:'w';swapShot($('#rgLyricShot'),f[k],`Raag’s lyrics for ${t}, ${SCR[k].toLowerCase()}`)}
 choose($('#rgSongs'),Object.entries(RLY).map(([k,[t,l]])=>[k,`${art(k)}<span><span class="rg-b rg-only-wide">${t}</span><span class="rg-s">${l}</span></span>`]),rSong,v=>{rSong=v;drawLyrics()});drawLyrics(true);
 
 /* library */
-const RTAB={album:['Albums','An album page: Paper Moons by The Lantern Hours'],songs:['Songs','All songs in a table'],artists:['Artists','Artists with their photos'],mixes:['Mixes','Seven mixes made from what you play'],queue:['Up Next','Seven songs up next beside the player']};
+const RTAB={album:['Albums','An album page: By the Light of the Silvery Moon by the Haydn Quartet'],songs:['Songs','All songs in a table'],artists:['Artists','Artists in a grid, Gauhar Jaan with her photo'],mixes:['Mixes','Seven mixes made from what you play'],queue:['Up Next','Ten songs up next beside the player']};
 choose($('#rgTabs'),Object.entries(RTAB).map(([k,[n]])=>[k,n]),'album',v=>swapShot($('#rgTabShot'),v,RTAB[v][1]));
 
 /* player and seek bar styles */
-const RLEN=197,CHO=[.27,.56,.84],SK={line:'Line',squiggle:'Squiggle',bars:'Live Bars',comet:'Comet',shape:'Song Shape'};
-const WAVE=Array.from({length:107},(_,i)=>{const x=i/106,loud=CHO.some(c=>x>=c&&x<c+.13)?1:.5,ends=Math.min(1,x*9,(1-x)*9);return Math.max(2,26*loud*ends*(.55+.45*Math.abs(Math.sin(i*1.7)*Math.cos(i*.61))))});
-let rPos=.31,rPlay=false,rSk='shape',rBeat=0,rRaf,rLast;
+/* the 1909 record: its real length, choruses, loudness and sung lines */
+const RLEN=169.7,CHO=[.281,.73],SK={line:'Line',squiggle:'Squiggle',bars:'Live Bars',comet:'Comet',shape:'Song Shape'};
+const WAVE=[.42,.47,.56,.53,.48,.29,.40,.21,.26,.41,.32,.49,.89,.55,.62,.54,.55,.55,.60,.70,.55,.66,.99,1.00,.78,.85,.48,.46,.58,.63,.46,.82,.82,.79,.64,.81,.54,.47,.70,1.00,.53,.74,.77,.81,.64,.92,.79,.84,1.00,1.00,.93,.71,.49,.22,.30,.22,.32,.26,.34,.35,.46,.86,.46,.50,.45,.40,.62,.48,.69,.51,.65,.77,.98,.61,.28,.52,.68,.99,.45,.78,.72,.76,.64,.75,.49,.40,.56,.96,.46,.57,.70,.67,.60,.72,.60,.69,.69,.93,.82,.71,.59,.39,.66,.51,.44,.26,.06].map(v=>Math.max(2,26*v));
+const RLINES=[[16,'Place, park; scene, dark'],[20.7,'Silv’ry moon is shining through the trees'],[24.7,'Cast, two: me, you'],[28.5,'Sound of kisses floating on the breeze'],[32.4,'Act one, begun'],[35.9,'Dialogue: “Where would you like to spoon?”'],[40.4,'My cue, with you'],[43.6,'Underneath the silv’ry moon'],[47.8,'By the light of the silvery moon'],[54.2,'I want to spoon'],[58.2,'To my honey I’ll croon love’s tune'],[63.2,'Honeymoon, keep a-shining in June'],[70.9,'Your silv’ry beams will bring love dreams'],[75.2,'We’ll be cuddling soon'],[78.8,'By the silvery moon'],[84,'♪'],[123.9,'By the light of the silvery moon'],[130.3,'♪']];
+const rAud=new Audio();rAud.preload='none';rAud.src='assets/audio/by-the-light-of-the-silvery-moon.mp3';
+let rPos=.26,rPlay=false,rSk='shape',rBeat=0,rRaf,rLast;
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function drawSeek(){const x=640*rPos,b=rBeat,p=(c,d,w,fix=1)=>`<path class="${c}" d="${d||'M0 0'}" stroke-width="${w}"${fix?' vector-effect="non-scaling-stroke"':''}/>`;let g='';
  if(rSk==='shape'||rSk==='bars'){const bar=(_,i)=>{const h=rSk==='shape'?WAVE[i]:4+24*Math.abs(Math.sin(i*.9+b*.7)*Math.cos(i*.37-b*.4)),bx=(3+i*5.98).toFixed(1);return[+bx<=x,`M${bx} ${(28-h).toFixed(1)}V${(28+h).toFixed(1)}`]},all=WAVE.map(bar),of=d=>all.filter(a=>a[0]===d).map(a=>a[1]).join('');
@@ -1169,10 +1208,11 @@ function drawSeek(){const x=640*rPos,b=rBeat,p=(c,d,w,fix=1)=>`<path class="${c}
  else{g=p('rest',`M${x} 28H640`,4);
   if(rSk==='squiggle'){let d='';for(let i=0;i<=x;i+=2)d+=`${i?'L':'M'}${i} ${(28+7*Math.sin(i/8-b*.5)).toFixed(1)}`;g+=p('',d,4)+p('',`M${x} 18V38`,4)}
   else g+=(rSk==='comet'?p('tail',`M${Math.max(0,x-260)} 28L${x} 20V36Z`,0):p('',`M0 28H${x}`,4))+p('',`M${x} 28h.01`,18)}
- const s=$('#rgSeek'),t=RLEN*rPos;s.innerHTML=g;s.setAttribute('aria-valuenow',Math.round(t));s.setAttribute('aria-valuetext',`${mmss(t)} of ${mmss(RLEN)}`);$('#rgNow').textContent=mmss(t)}
-function rTick(t){if(!rPlay)return;if(rLast){const d=(t-rLast)/1000;rPos+=d/RLEN;if(rPos>=1)rPos=0;if(!reduce.matches)rBeat+=d*10}rLast=t;drawSeek();rRaf=requestAnimationFrame(rTick)}
-function setPlay(on){rPlay=on;$('#rgPlay').innerHTML=I(on?'pause':'play','i i20');$('#rgPlay').setAttribute('aria-label',on?'Pause':'Play');rLast=0;cancelAnimationFrame(rRaf);if(on)rRaf=requestAnimationFrame(rTick)}
-function seekTo(v){rPos=Math.max(0,Math.min(.999,v));drawSeek()}
+ const s=$('#rgSeek'),t=RLEN*rPos;s.innerHTML=g;s.setAttribute('aria-valuenow',Math.round(t));s.setAttribute('aria-valuetext',`${mmss(t)} of ${mmss(RLEN)}`);$('#rgNow').textContent=mmss(t);const ln=(RLINES.findLast(l=>l[0]<=t+.05)||[0,'♪'])[1],lb=$('#rgLine');if(lb.textContent!==ln)lb.textContent=ln}
+function rTick(t){if(!rPlay)return;if(cur!=='/raag'){setPlay(false);return}if(rAud.readyState>1&&!rAud.seeking){rPos=Math.min(.999,rAud.currentTime/RLEN);if(rLast&&!reduce.matches)rBeat+=(t-rLast)/100}rLast=t;drawSeek();rRaf=requestAnimationFrame(rTick)}
+function setPlay(on){rPlay=on;$('#rgPlay').innerHTML=I(on?'pause':'play','i i20');$('#rgPlay').setAttribute('aria-label',on?'Pause':'Play');rLast=0;cancelAnimationFrame(rRaf);if(on){$('#rgFilm').pause();rAud.currentTime=rPos*RLEN;rAud.play().catch(e=>{if(e.name!=='AbortError'&&rPlay)setPlay(false)});rRaf=requestAnimationFrame(rTick)}else rAud.pause()}
+rAud.onended=()=>{setPlay(false);seekTo(0)};$('#rgFilm').addEventListener('play',()=>{if(rPlay)setPlay(false)});
+function seekTo(v){rPos=Math.max(0,Math.min(.999,v));if(rPlay)rAud.currentTime=rPos*RLEN;drawSeek()}
 const drawStyles=()=>choose($('#rgSeeks'),Object.entries(SK),rSk,v=>{rSk=v;drawSeek()});
 $('#rgPlay').onclick=()=>setPlay(!rPlay);
 $('#rgJump').onclick=()=>{rSk='shape';drawStyles();seekTo(CHO.find(c=>c>rPos+.005)??CHO[0])};
@@ -1180,7 +1220,6 @@ $('#rgJump').onclick=()=>{rSk='shape';drawStyles();seekTo(CHO.find(c=>c>rPos+.00
  s.onpointerdown=e=>{s.setPointerCapture(e.pointerId);at(e)};s.onpointermove=e=>{if(s.hasPointerCapture(e.pointerId))at(e)};
  s.onkeydown=e=>{const d={ArrowRight:5,ArrowUp:5,ArrowLeft:-5,ArrowDown:-5}[e.key];if(d){e.preventDefault();seekTo(rPos+d/RLEN)}else if(e.key==='Home'||e.key==='End'){e.preventDefault();seekTo(e.key==='Home'?0:1)}}}
 drawStyles();setPlay(false);drawSeek();
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&rPlay)setPlay(false)});
 
 /* sleep timer: one timer, shown in three places */
 let slMode='30',slAll=1800,slLeft=1320,slOwn=20;
@@ -1196,16 +1235,16 @@ $('#rgStart').onclick=()=>setSleep(String(slOwn),slOwn*60);$('#rgOff').onclick=(
 setInterval(()=>{if(slMode===null||document.hidden||cur!=='/raag')return;if(--slLeft<=0){slMode=null;slLeft=1;setPlay(false)}drawSleep()},1000);drawSleep();
 
 /* search: the fewest edits needed to find the words somewhere inside a title, artist or lyric */
-const RSONGS=[['Paper Moons','The Lantern Hours','moons','Now the glue has lost its patience'],['Lighthouse Keeper','The Lantern Hours','moons'],['Write Me in Gold','Mira Sol','golden','When the evening light gets old'],['Honey and Static','Mira Sol','golden'],['Paper Planes','Mira Sol','golden'],['Sarson Da Khet','Pind Da Chann','sarson','Sarhon de khet vich sooraj dubbda'],['Charkha','Pind Da Chann','sarson'],['Chai at Midnight','Kavi Rao','chai','Khirki pe baitha chaand savaali'],['Raat Ka Safar','Sham-e-Ghazal Ensemble','mehfil'],['Tum Jo Mile','Sham-e-Ghazal Ensemble','mehfil']];
+const RSONGS=[['By the Light of the Silvery Moon','Haydn Quartet','haydn','We’ll be cuddling soon by the silvery moon'],['Home, Sweet Home','Haydn Quartet','haydn','Be it ever so humble, there’s no place like home'],['Songs My Mother Taught Me','Fritz Kreisler','kreisler'],['’O Sole Mio','Enrico Caruso','caruso'],['Bersay Badarva','Gauhar Jaan','gauhar'],['Little Grey Home in the West','John McCormack','mccormack'],['Down Hearted Blues','Bessie Smith','smith'],['After You’ve Gone','Marion Harris','harris'],['Träumerei','Pablo Casals','casals'],['Dil-e-Nadan','Mirza Ghalib','ghalib','Aakhir is dard ki dava kya hai'],['Mabel’s Dream','King Oliver’s Creole Jazz Band','oliver']];
 const plain=t=>norm(t).replace(/[^a-z0-9]/g,'');
 function edits(q,t){let row=new Array(t.length+1).fill(0);for(let i=1;i<=q.length;i++){const n=[i];for(let j=1;j<=t.length;j++)n[j]=Math.min(row[j]+1,n[j-1]+1,row[j-1]+(q[i-1]!==t[j-1]));row=n}return Math.min(...row)}
 const songRow=([t,a,c],sub=a)=>`${art(c)}<span><span class="rg-b">${t}</span><span class="rg-s rg-dim">${sub}</span></span>`;
 function find(){const q=plain($('#rgFind').value).slice(0,60),hits=[];if(q)RSONGS.forEach(s=>{const a=Math.min(edits(q,plain(s[0])),edits(q,plain(s[1]+s[0]))),w=s[3]?edits(q,plain(s[3])):99;if(Math.min(a,w)<=Math.floor(q.length/4))hits.push([Math.min(a,w+.5),songRow(s,w<a?`“${s[3]}”`:s[1])])});
- hits.sort((a,b)=>a[0]-b[0]);$('#rgHits').innerHTML=hits.slice(0,2).map(h=>`<li>${h[1]}</li>`).join('')||(q?'<li class="rg-note">Nothing like that among the ten sample songs.</li>':'')}
+ hits.sort((a,b)=>a[0]-b[0]);$('#rgHits').innerHTML=hits.slice(0,2).map(h=>`<li>${h[1]}</li>`).join('')||(q?'<li class="rg-note">Nothing like that among these eleven songs.</li>':'')}
 $('#rgFind').oninput=find;$$('.rg-tries button').forEach(b=>b.onclick=()=>{$('#rgFind').value=b.textContent;find()});find();
 
 /* Up Next: drag a handle with mouse or finger, or use the arrow keys */
-{const ol=$('#rgQueue');ol.innerHTML=[2,3,0,8].map(i=>`<li>${songRow(RSONGS[i])}<button type="button" aria-label="Move ${RSONGS[i][0]}, use the up and down arrow keys">${I('grip-vertical')}</button></li>`).join('');
+{const ol=$('#rgQueue');ol.innerHTML=[2,3,4,1].map(i=>`<li>${songRow(RSONGS[i])}<button type="button" aria-label="Move ${RSONGS[i][0]}, use the up and down arrow keys">${I('grip-vertical')}</button></li>`).join('');
  const told=li=>$('#rgMoved').textContent=`${$('.rg-b',li).textContent}, number ${[...ol.children].indexOf(li)+1} of ${ol.children.length}`;
  $$('button',ol).forEach(b=>{const li=b.parentElement;
   b.onpointerdown=e=>{e.preventDefault();b.focus({preventScroll:true});li.classList.add('held');
