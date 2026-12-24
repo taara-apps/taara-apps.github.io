@@ -39,6 +39,10 @@ Then open http://localhost:8000.
 3. Under **Build and deployment**, choose **Deploy from a branch**, then the `main` branch and the `/ (root)` folder.
 4. Save. The site is live a minute or two later.
 
+## Updating Raag's downloads
+
+Change `RVER` and the file sizes in `RSYS` in `index.html`, then the version labels (search for the old number). The download list and the install commands take their file names from `RVER`. Publish the release first, because the links go straight to its files.
+
 ## Adding an app
 
 Add the app to the `APPS` list in `index.html` (name, tagline, description, platforms and version), and put its icon in `app-icons/`. Planned apps show Linux · Planned, because Taara is Linux first.
