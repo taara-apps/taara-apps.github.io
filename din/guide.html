@@ -12,7 +12,7 @@
   <meta property="og:description" content="Everything Din can do, and how to do it.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="taara.css">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="../assets/css/chrome.css?v=4">
   <script>document.documentElement.classList.add("js");</script>
   <script src="../assets/js/theme.js"></script>
@@ -126,6 +126,9 @@
             <li><a href="#new-events">New events</a></li>
             <li><a href="#changing-events">Changing events</a></li>
             <li><a href="#repeating">Repeating events</a></li>
+            <li><a href="#templates">Templates and countdowns</a></li>
+            <li><a href="#touch">Touchscreens</a></li>
+            <li><a href="#deleted">Recently deleted</a></li>
             <li><a href="#reminders">Reminders</a></li>
             <li><a href="#places">Places and weather</a></li>
             <li><a href="#tasks">Tasks</a></li>
@@ -134,6 +137,7 @@
             <li><a href="#bottom-bar">Bottom bar</a></li>
             <li><a href="#printing">Printing</a></li>
             <li><a href="#calendars">Managing calendars</a></li>
+            <li><a href="#backups">Data and backups</a></li>
             <li><a href="#preferences">Preferences</a></li>
             <li><a href="#shortcuts">Keyboard shortcuts</a></li>
             <li><a href="#accessibility">Accessibility</a></li>
@@ -144,7 +148,7 @@
       <article class="doc-body">
         <section id="getting-started">
           <h2>Getting started</h2>
-          <p>Din keeps the calendars on your computer as plain iCalendar files, and shows them in GNOME Calendar and the top bar too. The first time it starts, it moves over the calendars GNOME already had. If you use Google, Microsoft 365, Nextcloud or iCloud, add the account in <b>Settings → Online Accounts</b> (Din has a button for it in <b>Preferences → Calendars</b>) and its calendars appear on their own. Without an account, you can start right away with the calendar on your computer.</p>
+          <p>Din keeps the calendars on your computer as plain iCalendar files, and shows them in GNOME Calendar and the top bar too. The first time it starts, a welcome page asks which calendars to bring over from the other apps on your computer, or to start fresh. Nothing is copied until you choose, and nothing is deleted. If you use Google, Microsoft 365, Nextcloud or iCloud, add the account in <b>Settings → Online Accounts</b> (Din has a button for it in <b>Preferences → Calendars</b>) and its calendars appear on their own. Without an account, you can start right away with the calendar on your computer.</p>
           <p>Din is laid out like every Taara app, so it works the way you'd expect if you know another one:</p>
           <ul>
             <li><b>The header bar</b>, with the sidebar button and <b>Today</b> on the left, the views in the middle (Day, Week, Month and Agenda, and Year if you turn it on in Preferences), and <b>+</b> for a new event, search and the main menu on the right. Under it, the period you're looking at, with arrows to go back and forward.</li>
@@ -153,7 +157,7 @@
           </ul>
           <div class="callout">
             <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
-            <p>Right-click anything, or long-press on a touch screen, for a menu of what you can do with it.</p>
+            <p>Right-click anything for a menu of what you can do with it. With a finger, see <a href="#touch">Touchscreens</a>.</p>
           </div>
         </section>
 
@@ -203,12 +207,13 @@
               </tbody>
             </table>
           </div>
+          <p>As you type, each phrase Din understood is <b>underlined with dots</b>, and the date, time, repeat and place are highlighted too. What will be added shows below.</p>
           <p>Quick add understands English phrasing:</p>
           <ul>
-            <li><b>Dates:</b> today, tomorrow, a weekday ("friday" is the coming one, "next friday" the one after), sep 30, 30 september, 9/30, in 3 days.</li>
+            <li><b>Dates:</b> today, tomorrow, a weekday ("friday" is the coming one, "next friday" the one in next week), sep 30, 30 september, 9/30, the 1st, in 3 days, or several days: oct 3-7, this weekend.</li>
             <li><b>Times:</b> 1pm, 13:00, noon, midnight, 1-2pm, from 9 to 11am, and morning, afternoon, evening or tonight.</li>
             <li><b>Lengths:</b> for 2 hours, for 45 min, all day. Without one, events last an hour (or the length set in Preferences).</li>
-            <li><b>Repeats:</b> every day, every weekday, every monday and thursday, weekly, monthly, yearly, every other week.</li>
+            <li><b>Repeats:</b> every day, every weekday, every monday and thursday, weekly, monthly, yearly, every other week. Say when it ends, too: until june, for 10 days, 6 times.</li>
             <li><b>Places:</b> "@ Room 4", or "at" followed by a name that starts with a capital letter.</li>
           </ul>
           <p>You can also double-click a day or a time, or drag across the hours in the day and week views, to make an event right there.</p>
@@ -217,7 +222,7 @@
           <ul>
             <li><b>Location</b>, with address suggestions as you type, a button to show it on a map, the forecast there and opening hours. See <a href="#places">Places and weather</a>.</li>
             <li><b>Repeat</b> rules. See <a href="#repeating">Repeating events</a>.</li>
-            <li><b>Reminders</b>, as many as you like.</li>
+            <li><b>Reminders</b>, as many as you like. <b>Custom…</b> sets one at a time of your own, such as three days before at 9:00 in the morning.</li>
             <li><b>Travel time</b>: pick a length, or <b>Custom…</b> for any number of minutes.</li>
             <li><b>Time zone</b>, when the event happens somewhere else. The editor shows the time there and your own time.</li>
             <li><b>Links and files</b> attached to the event, and notes.</li>
@@ -231,13 +236,14 @@
             <table>
               <thead><tr><th scope="col">To</th><th scope="col">Do this</th></tr></thead>
               <tbody>
-                <tr><td>Move</td><td>Drag the event to another time or day, in any view.</td></tr>
-                <tr><td>Change the length</td><td>Drag the bottom edge of the event in the day or week view.</td></tr>
+                <tr><td>Move</td><td>Drag the event to another time or day, in any view. Every selected event comes along. Hold <kbd>Shift</kbd> to keep the day or the time. The arrow keys move the selected events too.</td></tr>
+                <tr><td>Change the length</td><td>Drag the top or bottom edge of the event in the day or week view; hold <kbd>Alt</kbd> to move both ends at once. Or <kbd>Ctrl</kbd> <kbd>↑</kbd> and <kbd>Ctrl</kbd> <kbd>↓</kbd>.</td></tr>
                 <tr><td>Make all-day, or give it a time</td><td>Drag it between the all-day row and the hours.</td></tr>
-                <tr><td>Duplicate</td><td>Hold <kbd>Ctrl</kbd> while dragging, or press <kbd>Ctrl</kbd> <kbd>D</kbd>.</td></tr>
-                <tr><td>Select several</td><td><kbd>Ctrl</kbd> or <kbd>Shift</kbd> and click. <kbd>Ctrl</kbd> <kbd>A</kbd> selects all you can see; <kbd>Esc</kbd> clears.</td></tr>
+                <tr><td>Duplicate</td><td>Hold <kbd>Alt</kbd> while dragging, or press <kbd>Ctrl</kbd> <kbd>D</kbd>.</td></tr>
+                <tr><td>Select several</td><td>Hold <kbd>Ctrl</kbd> and drag a box around them, or <kbd>Ctrl</kbd> or <kbd>Shift</kbd> and click. <kbd>Ctrl</kbd> <kbd>A</kbd> selects all you can see; <kbd>Esc</kbd> clears.</td></tr>
+                <tr><td>Line several up</td><td>With several selected, a bar offers <b>Align Start Times</b>, <b>Make Same Length</b> and <b>Space Evenly</b>.</td></tr>
                 <tr><td>Copy, cut and paste</td><td><kbd>Ctrl</kbd> <kbd>C</kbd> or <kbd>Ctrl</kbd> <kbd>X</kbd>, click a day or a time, then <kbd>Ctrl</kbd> <kbd>V</kbd>. Several events keep their spacing.</td></tr>
-                <tr><td>Delete</td><td><kbd>Delete</kbd>. A message offers <b>Undo</b>.</td></tr>
+                <tr><td>Delete</td><td><kbd>Delete</kbd>. A message offers <b>Undo</b>, and it stays in <a href="#deleted">Recently deleted</a> for 30 days.</td></tr>
                 <tr><td>Undo and redo</td><td><kbd>Ctrl</kbd> <kbd>Z</kbd> and <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd>: your last 50 changes, even after restarting.</td></tr>
               </tbody>
             </table>
@@ -246,11 +252,11 @@
             <picture>
               <source srcset="images/copydrag-dark.webp" media="(prefers-color-scheme: dark)">
               <img src="images/copydrag-light.webp" width="800" height="360" loading="lazy"
-                   alt="Copying the design review to Tuesday with Ctrl held: the original stays on Monday, a faded copy follows the pointer and a dashed outline shows where it will land.">
+                   alt="Copying the design review to Tuesday with Alt held: the original stays on Monday, faded, and lines across the week show when the copy would begin and end.">
             </picture>
-            <figcaption>Duplicating with <kbd>Ctrl</kbd> held: a faded copy follows the pointer, and the outline shows where it will land.</figcaption>
+            <figcaption>Duplicating with <kbd>Alt</kbd> held: the original stays, faded, and lines show when the copy would begin and end.</figcaption>
           </figure>
-          <p>While dragging, press or let go of <kbd>Ctrl</kbd> to switch between moving and copying.</p>
+          <p>While dragging, press or let go of <kbd>Alt</kbd> to switch between moving and copying. <kbd>Esc</kbd> puts everything back.</p>
         </section>
 
         <section id="repeating">
@@ -262,20 +268,49 @@
             <li>monthly on a day number, on "the second Tuesday", or on "the last Friday";</li>
             <li>forever, until a date, or a number of times.</li>
           </ul>
-          <p>When you change, move or delete one occurrence, Din asks whether it's for <b>this event</b> or <b>all events</b>. Rules made in other apps that the editor can't show are kept as they are.</p>
+          <p>When you change, move or delete one occurrence, Din asks whether it's for <b>this event</b>, <b>this and the following events</b>, or <b>all events</b>. Rules made in other apps that the editor can't show are kept as they are.</p>
+        </section>
+
+        <section id="templates">
+          <h2>Templates and countdowns</h2>
+          <p><b>Templates…</b>, in the main menu, keeps the events you add often, with their length, calendar, place, notes and reminders. Pick one there, or type its name when you add an event: "gym session friday 6pm". As you type, Din also offers events you've used before. To make a template from an event you have, choose <b>Save as Template…</b> in it.</p>
+          <p>Looking forward to something? Turn on <b>Count Down</b> in any event, and the sidebar shows how many days are left. <b>Countdowns</b> lists them all.</p>
+        </section>
+
+        <section id="touch">
+          <h2>Touchscreens</h2>
+          <ul>
+            <li><b>Tap an event</b> to pick it up. A bar at the bottom has copy, cut, delete and undo. Tap it again to open it.</li>
+            <li><b>Drag it</b> to another time or day, or drag one of its round handles to make it longer or shorter.</li>
+            <li><b>Hold another event</b> to add it to those you picked up, and hold it again to take it out.</li>
+            <li><b>Hold an empty place</b> for the menu, with New Event and Paste.</li>
+            <li>Anywhere else, a finger scrolls, and two fingers zoom the hours.</li>
+          </ul>
+        </section>
+
+        <section id="deleted">
+          <h2>Recently deleted</h2>
+          <p>Events and tasks you delete or cut stay in <b>Recently Deleted…</b>, in the main menu, for 30 days. <b>Restore</b> puts one back where it was:</p>
+          <ul>
+            <li>One event of a repeating one goes back into its series, which keeps what you changed since. If the series has no place for it any more, it comes back on its own.</li>
+            <li>"This and the following events" come back as a repeating event of their own.</li>
+            <li>If the calendar was removed in the meantime, it goes to your default calendar.</li>
+          </ul>
+          <p>You can undo restoring too. <b>Delete All for Good…</b> empties the list; after that, not even <b>Undo</b> brings them back.</p>
         </section>
 
         <section id="reminders">
           <h2>Reminders</h2>
-          <p>Reminders are desktop notifications with <b>Snooze 10 Minutes</b> and <b>Open</b> (or <b>Join</b> for a video meeting). They include reminders set in other apps, such as a calendar on your phone. With <b>Show in GNOME Calendar</b> on (the default), GNOME sends them, even while Din is closed. Otherwise Din sends them while it runs, and ones that came due while it wasn't running are shown the next time it starts, up to two days back.</p>
+          <p>Reminders are desktop notifications. They include reminders set in other apps, such as a calendar on your phone. Din's own have <b>Snooze</b> and <b>Open</b> (or <b>Join</b> for a video meeting). Ones that came due while the computer was off are shown the next time Din starts, up to two days back.</p>
           <p>With <b>travel time</b> set, the time before the event is shaded in the day and week views, and a "Time to Leave" notification tells you when to go. It's saved the same way Apple Calendar saves it, so it also shows on iPhones and Macs.</p>
-          <h3 id="background">Running in the background</h3>
-          <p>Closing the window (<kbd>Ctrl</kbd> <kbd>W</kbd>) keeps Din running, hidden, so reminders still arrive; opening it again brings the window back. <kbd>Ctrl</kbd> <kbd>Q</kbd> quits. In Preferences:</p>
+          <p><b>Preferences → Notifications</b> has a switch for each kind: events, time to leave, tasks due (with <b>Mark as Done</b>), and a summary of the day each morning. You also choose there how long Snooze waits.</p>
+          <h3 id="background">While Din is closed</h3>
+          <p>On GNOME, the desktop shows your reminders itself (with <b>Show in GNOME Calendar</b> on, the default), so closing the window (<kbd>Ctrl</kbd> <kbd>W</kbd>) quits Din completely. On other desktops, and for what GNOME can't show, such as when to leave, a small helper takes over. It sleeps until the next reminder, so it's easy on the battery. In Preferences, under Notifications:</p>
           <ul>
-            <li><b>Run in background</b>: turn off to make closing the window quit Din.</li>
-            <li><b>Start at login</b>: starts Din hidden when you log in, so reminders come from the start.</li>
+            <li><b>Keep Reminding Me</b>: turn off to have no helper.</li>
+            <li><b>Start at Login</b>: reminders come before you open Din.</li>
           </ul>
-          <p>If GNOME's own reminder service is running, Din leaves reminders to it, so you don't get each one twice.</p>
+          <p>Din leaves to GNOME the reminders GNOME shows, so you don't get each one twice.</p>
         </section>
 
         <section id="places">
@@ -304,12 +339,14 @@
 
         <section id="tasks">
           <h2>Tasks</h2>
-          <p>The sidebar lists your tasks with a check box each, from the same task lists GNOME's task apps and Nextcloud or Google Tasks use. Type in <b>New task</b> and press <kbd>Enter</kbd> to add one. It understands due dates too, like "Buy milk tomorrow" or "Call Sam 5pm", and shows what it understood, and which list the task goes in, as you type. <kbd>Esc</kbd>, or clicking anywhere else, leaves the field and forgets the text. The <b>⋮</b> button beside it opens the full task form, filled in from what you typed, to pick the list, add notes or set the due date exactly. Click a task to change its due date, list or notes. Tasks due on a day also show in the Agenda view, next to that day's events.</p>
+          <p>The sidebar lists your tasks with a check box each, from the same task lists GNOME's task apps and Nextcloud or Google Tasks use. Type in <b>New task</b> and press <kbd>Enter</kbd> to add one. It understands due dates too, like "Buy milk tomorrow" or "Call Sam 5pm", and shows what it understood, and which list the task goes in, as you type. <kbd>Esc</kbd>, or clicking anywhere else, leaves the field and forgets the text. The <b>⋮</b> button beside it opens the full task form, filled in from what you typed, to pick the list, add notes or set the due date exactly. Click a task to change its due date, list or notes. <b>Drag a task onto the hours</b> of the day or week view to set time aside for it: an event with its name, while the task stays (or press <b>Set Time Aside…</b> in the task). Drag it to another day, in the month view or among the all-day events, to make it due then. Tasks due on a day also show in the Agenda view, next to that day's events.</p>
+          <p>A task can have <b>steps</b> to tick off, a <b>priority</b>, a <b>reminder</b>, and it can <b>repeat</b>: when you finish one that repeats, the next is set up for you. <b>Preferences → Calendars</b> has your task lists; <b>New Task List…</b> makes one that's kept on your computer.</p>
         </section>
 
         <section id="time-zones">
           <h2>World clocks and time zones</h2>
           <p>Add cities under <b>World Clocks</b> in the sidebar to see their time and how far ahead or behind they are. In Preferences, you can also show a <b>second time zone</b> next to the hours in the day and week views.</p>
+          <p><b>Copy My Free Times…</b>, in the main menu, writes down when you're free on the next days, between the times you choose and in any time zone, for you to paste in a message. Nothing is shared or sent.</p>
           <p>Each event can have its own time zone. It shows at the right time wherever you are, daylight saving included.</p>
         </section>
 
@@ -324,7 +361,8 @@
             </picture>
             <figcaption>Each result shows when, where and in which calendar.</figcaption>
           </figure>
-          <p>Your events also show up when you search in GNOME's Activities overview. With the Flatpak this works right away.</p>
+          <p>Before you type, your last few searches are listed to use again, with <b>Clear Recent Searches</b> under them.</p>
+          <p>Your events also show up when you search in GNOME's Activities overview. This works right away.</p>
         </section>
 
         <section id="bottom-bar">
@@ -373,19 +411,32 @@
             <li>open a calendar's own page to rename it, change its color, show or hide it, export it or remove it (removing asks first, and offers to export);</li>
             <li>create a calendar on this computer;</li>
             <li>subscribe to a calendar link (webcal or https .ics);</li>
-            <li><b>Add Public Holidays…</b> for your country, with no account needed;</li>
-            <li>open Online Accounts to add Google, Microsoft 365, Nextcloud or iCloud.</li>
+            <li><b>Add Public Holidays…</b> for your country or region, worked out on your computer, with no account needed.</li>
           </ul>
           <p>Events take their calendar's color, unless you pick one for an event. Birthdays from your contacts, holidays and subscriptions are read-only.</p>
+          <h3 id="accounts">Accounts</h3>
+          <p><b>Preferences → Accounts → Add Account…</b> connects Din to iCloud, Nextcloud or any other CalDAV server, such as Fastmail or your own. Sign in, then choose which calendars and task lists to use; you can change that at any time on the account's page.</p>
+          <ul>
+            <li><b>iCloud</b> needs an app-specific password, made at account.apple.com under Sign-In and Security.</li>
+            <li><b>Nextcloud</b> needs your server's address and an app password, made under Settings, then Security.</li>
+            <li><b>Google, Microsoft 365 and Exchange</b> accounts are added in GNOME Settings → Online Accounts, and show in Din too.</li>
+          </ul>
+          <p>Your changes show at once, also without a connection, and are sent when there is one. If an event was changed in two places, the server's version stays and yours goes to <b>Recently Deleted</b>. Accounts sync only while Din is open: every 15 minutes, after a change, and when you press <b>Sync Now</b>. Passwords are kept in your computer's password store, never in Din's files.</p>
+          <p><b>Preferences → Accounts</b> also has <b>Bring Calendars Over…</b>, which copies calendars from the other apps on your computer. <b>Work Offline</b>, under Online Extras, turns off weather, places and looking for updates, and pauses syncing the accounts you added in Din.</p>
           <h3 id="import-export">Import, export and backups</h3>
           <p>Each calendar on your computer is a plain .ics file in Din's folder, and Din keeps a backup of each file's previous version. <b>Import From File…</b> and <b>Export Events…</b> read and write standard .ics files, which other calendar apps understand. Exporting "All calendars" is a full backup, and importing it brings everything back. Importing takes seconds even for thousands of events, and importing the same file again updates the events it added the first time instead of adding them twice.</p>
           <p>You can also open an .ics file straight from Files, open an invitation attached to an email, or drop files on Din's window. An import can be undone from its toast, and a big one shows its progress, with <b>Stop</b>. For a single event Din asks "Add "Quarterly review"?", with its date and the calendar it goes in.</p>
           <p><b>Refresh</b> in the main menu (<kbd>Ctrl</kbd> <kbd>R</kbd>) asks your online calendars to sync now.</p>
           <h3 id="invitations">Invitations and meetings</h3>
-          <p>Events with guests show who's invited and their answers: going, maybe, not going or no reply yet. When someone else invited you, <b>Going?</b> in the event answers Yes, Maybe or No, and your calendar's account (Google, Nextcloud, iCloud…) lets the organizer know. Invitations you declined look faded in the views.</p>
+          <p>Events with guests show who's invited and their answers: going, maybe, not going or no reply yet. When someone else invited you, <b>Going?</b> in the event answers Yes, Maybe or No, and your calendar's account (Google, Nextcloud, iCloud…) lets the organizer know. Invitations you declined look faded in the views; ones you may go to, and events shown as Tentative, have a dashed outline.</p>
           <p>In your own events, in an online account, <b>Add Guest…</b> invites people by their email address. Calendars on this computer can't send invitations.</p>
           <p>A Google Meet, Zoom, Microsoft Teams, Jitsi, Webex, Whereby or GoTo link in the location, link or notes gives the event a <b>Join</b> button: in the event, in its reminder, and in its right-click menu.</p>
           <p><b>Show as busy</b> and <b>Private</b> are in every event. A free event, like a reminder or a holiday, doesn't block your time for others, or in the overlap warning. A private one shows others only the time.</p>
+        </section>
+
+        <section id="backups">
+          <h2>Data and backups</h2>
+          <p>Din makes a backup of your calendars and task lists every day. To go back to one, open <b>Preferences → Data and Backups</b>, pick the day and press <b>Restore</b>. You can undo that too. Backups are plain .ics files in Din's folder, and files that didn't change take no extra room.</p>
         </section>
 
         <section id="preferences">
@@ -395,12 +446,15 @@
             <table>
               <thead><tr><th scope="col">Section</th><th scope="col">Settings</th></tr></thead>
               <tbody>
-                <tr><td>New events</td><td>Default reminder and default length.</td></tr>
-                <tr><td>Calendar View</td><td>First day of the week; 7, 4 or 3 days in the week view; hiding weekends; week numbers; a second time zone.</td></tr>
+                <tr><td>Appearance</td><td>The system's style, light or dark, and a compact mode.</td></tr>
+                <tr><td>New Events</td><td>The calendar they go in, their length and reminders, and what dragging snaps to.</td></tr>
+                <tr><td>Calendar View</td><td>First day of the week; 7, 4 or 3 days in the week view; hiding weekends; tasks in the calendar; week numbers; the Year view; a second time zone; and Hijri, Hebrew or Chinese dates beside the usual ones.</td></tr>
+                <tr><td>Accounts</td><td>Your calendar servers, how often they sync, and syncing on mobile data.</td></tr>
                 <tr><td>Weather and Places</td><td>Looking things up online, showing the weather, your place, and °C or °F.</td></tr>
-                <tr><td>Working Hours</td><td>Shade the time outside them in the day and week views, with their start and end.</td></tr>
-                <tr><td>Background</td><td>Run in background and start at login.</td></tr>
-                <tr><td>Bottom bar</td><td>Showing the bar, and what's in it.</td></tr>
+                <tr><td>Working Hours</td><td>Different ones for each day, and whether to shade the time outside them in the day and week views.</td></tr>
+                <tr><td>Notifications</td><td>A switch for each kind, how long Snooze waits, and missed reminders.</td></tr>
+                <tr><td>While Din Is Closed</td><td>Keep reminding, and start at login.</td></tr>
+                <tr><td>Bottom Bar</td><td>Showing the bar, and what's in it.</td></tr>
                 <tr><td>Calendars</td><td>Everything under <a href="#calendars">Managing calendars</a>.</td></tr>
               </tbody>
             </table>
@@ -419,6 +473,7 @@
               <table>
                 <thead><tr><th scope="col">General</th><th scope="col">Keys</th></tr></thead>
                 <tbody>
+                  <tr><td>Help (this guide)</td><td><kbd>F1</kbd></td></tr>
                   <tr><td>Show keyboard shortcuts</td><td><kbd>Ctrl</kbd> <kbd>?</kbd></td></tr>
                   <tr><td>Preferences</td><td><kbd>Ctrl</kbd> <kbd>,</kbd></td></tr>
                   <tr><td>Show or hide the sidebar</td><td><kbd>F9</kbd></td></tr>
@@ -459,13 +514,16 @@
                   <tr><td>New event</td><td><kbd>Ctrl</kbd> <kbd>N</kbd></td></tr>
                   <tr><td>Open the selected event, or create one</td><td><kbd>Enter</kbd></td></tr>
                   <tr><td>Select more events</td><td><kbd>Ctrl</kbd> and click</td></tr>
+                  <tr><td>Select in a box</td><td><kbd>Ctrl</kbd> and drag</td></tr>
                   <tr><td>Select all visible events</td><td><kbd>Ctrl</kbd> <kbd>A</kbd></td></tr>
                   <tr><td>Clear the selection</td><td><kbd>Esc</kbd></td></tr>
                   <tr><td>Copy</td><td><kbd>Ctrl</kbd> <kbd>C</kbd></td></tr>
                   <tr><td>Cut</td><td><kbd>Ctrl</kbd> <kbd>X</kbd></td></tr>
                   <tr><td>Paste</td><td><kbd>Ctrl</kbd> <kbd>V</kbd></td></tr>
                   <tr><td>Duplicate</td><td><kbd>Ctrl</kbd> <kbd>D</kbd></td></tr>
-                  <tr><td>Duplicate by dragging</td><td><kbd>Ctrl</kbd> and drag</td></tr>
+                  <tr><td>Duplicate by dragging</td><td><kbd>Alt</kbd> and drag</td></tr>
+                  <tr><td>Move the selected events</td><td>Arrow keys; with <kbd>Shift</kbd>, an hour at a time</td></tr>
+                  <tr><td>Resize the selected events</td><td><kbd>Ctrl</kbd> <kbd>↑</kbd> and <kbd>Ctrl</kbd> <kbd>↓</kbd></td></tr>
                   <tr><td>Delete</td><td><kbd>Delete</kbd></td></tr>
                   <tr><td>Undo</td><td><kbd>Ctrl</kbd> <kbd>Z</kbd></td></tr>
                   <tr><td>Redo</td><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd></td></tr>

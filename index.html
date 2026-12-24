@@ -887,7 +887,7 @@ a.cat:hover{box-shadow:var(--sh2)}
         <img class="icon" src="assets/din/icon.svg" width="264" height="264" alt="Din app icon">
         <div class="clip"><img class="rg-phone" src="assets/din/phone-week-l.webp" width="368" height="750" alt="Three days in a phone-sized window"></div>
         <div class="txt">
-          <span class="rg-b">Coming in the next version: a new look, and a lot more to do with it</span>
+          <span class="rg-b">New in 2.0: a new look, and a lot more to do with it</span>
           <h1>Din</h1><p class="tag">Plan your days.</p>
           <p style="max-width:440px">A calendar that understands what you type, moves when your plans do, and keeps everything in plain files on your computer.</p>
           <ul class="meta"><li>Linux</li><li>Free, open source</li><li>No account</li></ul>
@@ -898,7 +898,7 @@ a.cat:hover{box-shadow:var(--sh2)}
 
     <section id="d-film" aria-label="The film">
       <video class="rg-film" id="dnFilm" controls preload="none" playsinline width="1920" height="1080" poster="assets/video/din-film-poster.jpg" aria-label="Din: the film. 82 seconds, with music and no speech"><source src="assets/video/din-film-hq.mp4" type="video/mp4" media="(min-width:1200px)"><source src="assets/video/din-film.mp4" type="video/mp4"><a href="assets/video/din-film.mp4">Watch the film</a></video>
-      <p class="rg-note">82 seconds, best with sound. The film is made with recordings of the app. It and this page show the next version of Din. The one you can download today, 1.0.0, has an older look and doesn’t have everything here yet. The people and plans are made up.</p>
+      <p class="rg-note">82 seconds, best with sound. The film is made with recordings of the app. The people and plans are made up.</p>
     </section>
 
     <section class="rg-stack rv" id="d-views">
@@ -961,14 +961,15 @@ a.cat:hover{box-shadow:var(--sh2)}
 
     <section class="rg-two rv" id="d-private">
       <div><h2 class="rg-big">No account.<br>No tracking.<br>Just your days.</h2><p>Your calendars are plain files on your computer. Din only goes online for what you add or turn on.</p></div>
-      <dl class="card rg-net"><div><dt>Online calendars</dt><dd>Google, Microsoft 365, Nextcloud, iCloud and other accounts you’ve added to your system, and calendar links you subscribe to.</dd></div><div><dt>Places and weather</dt><dd>Addresses and opening hours from OpenStreetMap, forecasts from Open-Meteo. Off until you turn it on.</dd></div><div><dt>Update checks</dt><dd>Asks GitHub for the newest version, when you press the button, or once a day if you like. Never installs on its own.</dd></div></dl>
+      <dl class="card rg-net"><div><dt>Online calendars</dt><dd>iCloud, Nextcloud and other calendar servers you add in Din, Google and Microsoft 365 from GNOME’s settings, and calendar links you subscribe to.</dd></div><div><dt>Places and weather</dt><dd>Addresses and opening hours from OpenStreetMap, forecasts from Open-Meteo. Off until you turn it on.</dd></div><div><dt>Update checks</dt><dd>Asks GitHub for the newest version, when you press the button, or once a day if you like. Never installs on its own.</dd></div></dl>
     </section>
 
     <section class="rg-g rg-get rg-two rv" data-tone="dawn" id="d-install">
-      <div><img src="assets/din/icon.svg" width="84" height="84" alt=""><h2>Get Din</h2><p>Download the Flatpak, then run this line in your Downloads folder. This is version 1.0.0; the new version on this page isn’t out yet. The <a class="link" href="din/guide.html">guide</a> tells you the rest.</p><a class="btn btn-primary btn-lg" href="https://github.com/taara-apps/din/releases/latest"><svg class="i i20"><use href="#i-download"/></svg>Download 1.0.0</a></div>
+      <div><img src="assets/din/icon.svg" width="84" height="84" alt=""><h2>Get Din</h2><p>Choose the file for your system. This is version 2.0.0, for 64-bit Intel and AMD computers. The <a class="link" href="din/guide.html">guide</a> tells you the rest.</p></div>
       <div class="rg-in">
-        <div class="rg-code"><code>flatpak install --user din-1.0.0.flatpak</code><button type="button" class="copy" id="dnCopy" data-copy="flatpak install --user din-1.0.0.flatpak"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div>
-        <p class="rg-note">Works on any Linux with Flatpak. The parts it shares with other GNOME apps come from Flathub by themselves. More ways, and help if something goes wrong: <a class="link" href="din/download.html">installing Din</a>.</p>
+        <ul class="rg-dls" id="dnSys" aria-label="Downloads"></ul>
+        <div id="dnRun" role="status" hidden><p class="rg-note" id="dnSysNote"></p><div class="rg-code"><code id="dnCmd"></code><button type="button" class="copy" id="dnCopy"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div></div>
+        <p class="rg-note">Help if something goes wrong: <a class="link" href="din/download.html">installing Din</a>. Also: <a class="link" href="https://github.com/taara-apps/din/releases">older versions and checksums</a>.</p>
       </div>
     </section>
 
@@ -1362,12 +1363,20 @@ const RSYS=[
  ['Ubuntu, Debian','Ubuntu 26.04 or later, Debian testing','deb, 5.8 MB',`raag-${RVER}-x86_64.deb`,f=>`sudo apt install ./${f}`],
  ['Any Linux','Other systems, and older versions','Flatpak, 5.3 MB',`raag-${RVER}.flatpak`,f=>`flatpak install ./${f}`],
  ['Without sudo','GNOME 49 or later, in your home folder','tar.gz, 7.7 MB',`raag-${RVER}-x86_64-linux.tar.gz`,f=>`tar xf ${f}\ncd ${f.replace('.tar.gz','')}\n./install.sh`]];
-$('#rgSys').innerHTML=RSYS.map(([name,on,kind,file],i)=>`<li><a href="${RDL+file}" data-i="${i}"><span><b>${name}</b>${on}</span><span>${kind}</span>${I('download','i i20')}</a></li>`).join('');
+/* a list of files; picking one downloads it and shows the line that installs it */
+const picks=(k,list,url)=>{$(`#${k}Sys`).innerHTML=list.map(([name,on,kind,file],i)=>`<li><a href="${url+file}" data-i="${i}"><span><b>${name}</b>${on}</span><span>${kind}</span>${I('download','i i20')}</a></li>`).join('');
+ $(`#${k}Sys`).onclick=e=>{const a=e.target.closest('a');if(!a)return;const [,,,file,cmd]=list[a.dataset.i];
+  $(`#${k}Run`).hidden=false;$(`#${k}SysNote`).textContent=`When ${file} has downloaded, open a terminal in your Downloads folder and run:`;$(`#${k}Cmd`).textContent=$(`#${k}Copy`).dataset.copy=cmd(file);$(`#${k}Run`).scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'})}};
+picks('rg',RSYS,RDL);
 $('#rgAlso').innerHTML=`Also: <a class="link" href="${RDL}raag-${RVER}.tar.gz">source code</a> (14.6 MB), <a class="link" href="https://github.com/taara-apps/raag/releases">older versions and checksums</a>.`;
-$('#rgSys').onclick=e=>{const a=e.target.closest('a');if(!a)return;const [,,,file,cmd]=RSYS[a.dataset.i];
- $('#rgRun').hidden=false;$('#rgSysNote').textContent=`When ${file} has downloaded, open a terminal in your Downloads folder and run:`;$('#rgCmd').textContent=$('#rgCopy').dataset.copy=cmd(file);$('#rgRun').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'})};
 
 /* ---------- Din ---------- */
+/* a new release changes DVER and the sizes here, and the version in the page */
+const DVER='2.0.0';
+picks('dn',[
+ ['Fedora','Fedora 43 or later','RPM, 6.2 MB',`din-${DVER}-x86_64.rpm`,f=>`sudo dnf install ./${f}`],
+ ['Ubuntu, Debian','Ubuntu 26.04, Debian 13, or later','deb, 5.3 MB',`din-${DVER}-x86_64.deb`,f=>`sudo apt install ./${f}`],
+ ['Any Linux','Other systems, and older versions','Flatpak, 15.4 MB',`din-${DVER}.flatpak`,f=>`flatpak install --user ./${f}`]],`https://github.com/taara-apps/din/releases/download/v${DVER}/`);
 $('#dnWatch').onclick=()=>{const v=$('#dnFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
 {let v='month',m='light';const alt={day:'One day, hour by hour',week:'A week, with all-day events on top',month:'A month of sample events',agenda:'A list of what’s next'},draw=()=>{const i=$('#dnShot');i.src=`assets/din/${v}-${m}.webp`;i.alt=`${alt[v]}, ${m} style`};
  choose($('#dnViews'),[['day','Day'],['week','Week'],['month','Month'],['agenda','Agenda']],v,x=>{v=x;draw()});choose($('#dnStyle'),[['light','Light'],['dark','Dark']],m,x=>{m=x;draw()});draw()}
