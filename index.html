@@ -551,6 +551,10 @@ a.cat:hover{box-shadow:var(--sh2)}
 .rg-code{display:flex;flex-direction:column;gap:12px;min-height:120px;padding:16px;border-radius:var(--r16,16px);background:var(--rg-code);color:#fff}
 .rg-code code{font:400 14px/24px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .rg-code .copy{align-self:flex-end;margin-top:auto;display:flex;align-items:center;gap:6px;height:36px;padding:0 16px;border:0;border-radius:var(--r-pill);corner-shape:round;background:#2c2c2e;color:#fff;font:600 14px var(--font);cursor:pointer}.rg-code :focus-visible{outline-color:#deddda}
+.rg .rg-dls{margin:0 -8px}.rg-dls li+li{border-top:1px solid var(--separator)}
+.rg-dls a{display:flex;align-items:center;gap:12px;min-height:44px;padding:12px 8px;border-radius:var(--r-md);text-decoration:none;font-size:14px;line-height:20px;color:var(--text-2);transition:background var(--dur) var(--ease)}.rg-dls a:hover{background:var(--hover)}
+.rg-dls a>span:first-child{flex:1;min-width:0}.rg-dls b{display:block;font-size:16px;line-height:24px;font-weight:600;color:var(--text)}.rg-dls .i{color:var(--text)}@media (max-width:480px){.rg-dls a{flex-wrap:wrap;gap:0 12px;position:relative;padding-right:40px}.rg-dls a>span:first-child{flex:1 0 100%}.rg-dls .i{position:absolute;right:8px;top:50%;margin-top:-10px}}
+.rg-get #rgRun .rg-note{padding:4px 4px 12px;color:var(--text)}.rg-get #rgRun{animation:rise var(--dur) var(--ease)}
 .rg-get .rg-note{padding:0 4px}.rg-get .rg-note+.rg-note{padding:12px 4px 4px;border-top:1px solid var(--separator)}
 .rg-word{font-size:64px;line-height:88px;font-weight:600}
 .rg-dl{margin:0;display:grid;grid-template-columns:112px 1fr;font-size:14px;line-height:20px}.rg-dl>*{margin:0;padding:12px 0;overflow-wrap:anywhere}.rg-dl>:nth-child(n+3){border-top:1px solid var(--separator)}.rg-dl dt{color:var(--text-2)}
@@ -692,10 +696,10 @@ a.cat:hover{box-shadow:var(--sh2)}
     <div class="band split rv">
       <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
         <img src="app-icons/raag.png" alt="" style="width:72px">
-        <span class="labels" style="justify-content:flex-start"><span class="plabel"><svg class="i"><use href="#i-monitor"/></svg>Linux</span><span class="ver">v0.4.0</span></span>
+        <span class="labels" style="justify-content:flex-start"><span class="plabel"><svg class="i"><use href="#i-monitor"/></svg>Linux</span><span class="ver">v0.4.1</span></span>
         <h2 style="font-size:32px">Raag is ready</h2>
         <p class="lead" style="font-size:20px">Raag runs on Linux. Get the RPM, the deb or the Flatpak from GitHub, or install it for your user only in three commands, no administrator password needed.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/taara-apps/raag/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download for Linux</a><a class="btn btn-fill" href="#/raag">Tour Raag</a></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#/raag#r-install"><svg class="i"><use href="#i-download"/></svg>Download for Linux</a><a class="btn btn-fill" href="#/raag">Tour Raag</a></div>
       </div>
       <div class="code"><span class="cap">After downloading, in a terminal</span><button class="copy" data-copy="tar xf raag-*-x86_64-linux.tar.gz&#10;cd raag-*-x86_64-linux&#10;./install.sh"><svg class="i"><use href="#i-copy"/></svg>Copy</button><span class="p">$ </span>tar xf raag-*-x86_64-linux.tar.gz<br><span class="p">$ </span>cd raag-*-x86_64-linux<br><span class="p">$ </span>./install.sh</div>
     </div>
@@ -732,7 +736,7 @@ a.cat:hover{box-shadow:var(--sh2)}
         <img class="icon" src="raag/icon.svg" width="264" height="264" alt="Raag app icon">
         <div class="clip"><img class="rg-phone" src="raag/images/phone-playing.webp" width="368" height="730" alt="A record from 1909 playing in a phone-sized window"></div>
         <div class="txt">
-          <span class="rg-b">New in 0.4.0: a new look, and an ear for music</span>
+          <span class="rg-b">New in 0.4: a new look, and an ear for music</span>
           <h1>Raag</h1><p class="tag">Play your music.</p>
           <p style="max-width:440px">A music player for the songs you already have. It shows their lyrics as they’re sung, learns what you like, and works offline.</p>
           <ul class="meta"><li>Linux</li><li>Free, open source</li><li>No account</li></ul>
@@ -854,12 +858,12 @@ a.cat:hover{box-shadow:var(--sh2)}
     </section>
 
     <section class="rg-g rg-get rg-two rv" data-tone="coral" id="r-install">
-      <div><img src="raag/icon.svg" width="84" height="84" alt=""><h2>Get Raag</h2><p>Download the file for your system, then run its line in your Downloads folder. For x86_64 computers. The <a class="link" href="https://github.com/taara-apps/raag#install-and-run">install guide</a> has the rest, building from source too.</p><a class="btn btn-primary btn-lg" href="https://github.com/taara-apps/raag/releases/latest"><svg class="i i20"><use href="#i-download"/></svg>Download 0.4.0</a></div>
+      <div><img src="raag/icon.svg" width="84" height="84" alt=""><h2>Get Raag</h2><p>Choose your system to download version 0.4.1. For x86_64 computers. The <a class="link" href="https://github.com/taara-apps/raag#install-and-run">install guide</a> has the rest, building from source too.</p></div>
       <div class="rg-in">
-        <div class="rg-pills" role="group" aria-label="Your system" id="rgSys"></div>
-        <div class="rg-code"><code id="rgCmd"></code><button type="button" class="copy" id="rgCopy"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div>
-        <p class="rg-note" id="rgSysNote"></p>
-        <p class="rg-note">Had Raag in your home folder before? Remove it first with its uninstall.sh. Your library stays.</p>
+        <ul class="rg-dls" id="rgSys" aria-label="Downloads"></ul>
+        <div id="rgRun" role="status" hidden><p class="rg-note" id="rgSysNote"></p><div class="rg-code"><code id="rgCmd"></code><button type="button" class="copy" id="rgCopy"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div></div>
+        <p class="rg-note" id="rgAlso"></p>
+        <p class="rg-note">Had Raag in your home folder before? The new one offers to remove it. Your library stays.</p>
       </div>
     </section>
 
@@ -1066,7 +1070,7 @@ a.cat:hover{box-shadow:var(--sh2)}
     <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><svg class="i"><use href="#i-chevron-right"/></svg><span aria-current="page">Download</span></nav>
     <section style="padding-top:28px"><div class="sec-h"><h1 style="font-size:44px">Get the apps</h1><p>Everything is free. Raag and Din run on Linux today, on any desktop; Peti runs in any modern browser. Taara is Linux first: Windows, macOS, Android and iOS follow.</p></div>
       <div class="grid g3">
-        <div class="card app-card rv"><div class="top"><img src="app-icons/raag.png" alt=""><span class="labels"><span class="plabel"><svg class="i"><use href="#i-monitor"/></svg>Linux</span><span class="ver">v0.4.0</span></span></div><h3>Raag</h3><p class="desc">An RPM for Fedora, a deb for Ubuntu and Debian, a Flatpak for the rest.</p><a class="btn btn-primary" href="https://github.com/taara-apps/raag/releases/latest"><svg class="i"><use href="#i-download"/></svg>Download for Linux</a><a class="btn btn-flat" href="#/raag#r-install">Install Steps</a></div>
+        <div class="card app-card rv"><div class="top"><img src="app-icons/raag.png" alt=""><span class="labels"><span class="plabel"><svg class="i"><use href="#i-monitor"/></svg>Linux</span><span class="ver">v0.4.1</span></span></div><h3>Raag</h3><p class="desc">An RPM for Fedora, a deb for Ubuntu and Debian, a Flatpak for the rest.</p><a class="btn btn-primary" href="#/raag#r-install"><svg class="i"><use href="#i-download"/></svg>Download for Linux</a><a class="btn btn-flat" href="#/raag">Tour Raag</a></div>
         <div class="card app-card rv"><div class="top"><img src="app-icons/din.png" alt=""><span class="labels"><span class="plabel"><svg class="i"><use href="#i-monitor"/></svg>Linux</span><span class="ver">v1.0</span></span></div><h3>Din</h3><p class="desc">Install with Flatpak on any Linux distribution.</p><a class="btn btn-primary" href="din/download.html"><svg class="i"><use href="#i-download"/></svg>Download for Linux</a><a class="btn btn-flat" href="din/guide.html">Read the Guide</a></div>
         <div class="card app-card rv"><div class="top"><img src="app-icons/peti.png" alt=""><span class="labels"><span class="plabel"><svg class="i"><use href="#i-globe"/></svg>Web</span><span class="ver">v1.2</span></span></div><h3>Peti</h3><p class="desc">Nothing to download. Open it and pick a tool.</p><a class="btn btn-primary" href="https://taara-apps.github.io/peti/">Open Peti <svg class="i"><use href="#i-arrow-up-right"/></svg></a><a class="btn btn-flat" href="#/peti">About Peti</a></div>
       </div>
@@ -1143,7 +1147,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- data ---------- */
 const APPS=[
- {id:'raag',name:'Raag',tag:'Play your music',desc:'A player for the music on your computer, with lyrics in time, mixes that learn, and Punjabi and Hindi in Latin letters.',status:'out',kind:'linux',plats:['Linux'],ver:'v0.4.0'},
+ {id:'raag',name:'Raag',tag:'Play your music',desc:'A player for the music on your computer, with lyrics in time, mixes that learn, and Punjabi and Hindi in Latin letters.',status:'out',kind:'linux',plats:['Linux'],ver:'v0.4.1'},
  {id:'din',name:'Din',tag:'Plan your days',desc:'A calendar that joins the ones you already have, on this computer or in Google, Microsoft 365, Nextcloud and iCloud.',status:'out',kind:'linux',plats:['Linux'],ver:'v1.0'},
  {id:'peti',name:'Peti',tag:'Small tools in your browser',desc:'More than a hundred little tools for PDFs, images, text, time and numbers. Your files stay on your device.',status:'out',kind:'web',plats:['Web'],ver:'v1.2'},
  {id:'yaad',name:'Yaad',tag:'Keep your photos close',desc:'A quiet home for your photos, coming later in the family.',status:'planned',kind:'linux',word:'याद',mean:'Yaad is Hindi and Urdu for memory.'},
@@ -1171,7 +1175,7 @@ $$('[data-theme-set]').forEach(b=>b.onclick=()=>{pref=b.dataset.themeSet;try{loc
 dark.addEventListener('change',applyTheme);applyTheme();
 
 /* ---------- toast ---------- */
-let tt;function toast(msg,act){const t=$('#toast');t.innerHTML=I('check')+msg+(act?` <button class="btn btn-flat" style="height:28px;padding:0 10px;color:inherit;margin-left:6px">${act}</button>`:'');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+let tt;function toast(msg,act){const t=$('#toast');t.innerHTML=I('check')+(act?` <button class="btn btn-flat" style="height:28px;padding:0 10px;color:inherit;margin-left:6px">${act}</button>`:'');$('svg',t).after(msg);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 document.addEventListener('click',e=>{const c=e.target.closest('.copy');if(!c)return;const txt=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied to the clipboard'),()=>toast('Select the text to copy it'))});
 $('#demoToast').onclick=()=>toast('Item removed','Undo');
 $('#demoSw').onclick=e=>e.currentTarget.setAttribute('aria-checked',e.currentTarget.getAttribute('aria-checked')!=='true');
@@ -1197,6 +1201,8 @@ function route(){
  booted=true;
 }
 addEventListener('hashchange',route);
+/* a link to the section already in the address bar still scrolls to it */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"]');if(a&&a.getAttribute('href')===location.hash)route()});
 
 /* ---------- planned ---------- */
 function fillPlanned(a){$('#plName').textContent=a.name;$('#plTitle').textContent=a.name;$('#plTag').textContent=a.tag;$('#plLead').textContent=a.desc+' It is planned as a later member of the family and will come to Linux first. Its shape is being worked out in the open.';
@@ -1349,10 +1355,17 @@ $('#rgFind').oninput=find;$$('.rg-tries button').forEach(b=>b.onclick=()=>{$('#r
 choose($('#rgOuts'),[['Desk speakers','USB · Stereo','speaker'],['Living room','HDMI · Stereo','speaker'],['Over-ear headphones','Bluetooth · 82%','headphones'],['Earbuds','Bluetooth · 46%','headphones']].map(([n,s,i])=>[n,`<span class="o">${I(i,'i i20')}</span><span><span class="rg-b">${n}</span><span class="rg-s">${s}</span></span>`]),'Living room',()=>{});
 const levels=m=>{$('#rgL').style.width=m==='Mono'?'58%':'64%';$('#rgR').style.width=m==='Mono'?'58%':'52%'};choose($('#rgChans'),[['Stereo','Stereo'],['Mono','Mono']],'Stereo',levels);levels('Stereo');
 
-/* install */
-const RSYS={Fedora:['sudo dnf install ./raag-*.rpm','Get the .rpm. For Fedora 43 or later. Everything Raag needs comes along.'],'Ubuntu, Debian':['sudo apt install ./raag-*.deb','Get the .deb. For Ubuntu 26.04 or later, and Debian testing. Everything Raag needs comes along.'],'Any Linux':['flatpak install ./raag-*.flatpak','Get the .flatpak. For everything else, and for older versions. It only sees the folders you choose.'],'Without sudo':['tar xf raag-*-x86_64-linux.tar.gz\ncd raag-*-x86_64-linux\n./install.sh','Get the .tar.gz. Installs in your home folder only, and needs GNOME 49 or later.']};
-function showSys(k){$('#rgCmd').textContent=$('#rgCopy').dataset.copy=RSYS[k][0];$('#rgSysNote').textContent=RSYS[k][1]}
-choose($('#rgSys'),Object.keys(RSYS).map(k=>[k,k]),'Fedora',showSys);showSys('Fedora');
+/* install: a new release changes RVER and the sizes here, and the version labels in the page */
+const RVER='0.4.1',RDL=`https://github.com/taara-apps/raag/releases/download/v${RVER}/`;
+const RSYS=[
+ ['Fedora','Fedora 43 or later','RPM, 6.2 MB',`raag-${RVER}-x86_64.rpm`,f=>`sudo dnf install ./${f}`],
+ ['Ubuntu, Debian','Ubuntu 26.04 or later, Debian testing','deb, 5.8 MB',`raag-${RVER}-x86_64.deb`,f=>`sudo apt install ./${f}`],
+ ['Any Linux','Other systems, and older versions','Flatpak, 5.3 MB',`raag-${RVER}.flatpak`,f=>`flatpak install ./${f}`],
+ ['Without sudo','GNOME 49 or later, in your home folder','tar.gz, 7.7 MB',`raag-${RVER}-x86_64-linux.tar.gz`,f=>`tar xf ${f}\ncd ${f.replace('.tar.gz','')}\n./install.sh`]];
+$('#rgSys').innerHTML=RSYS.map(([name,on,kind,file],i)=>`<li><a href="${RDL+file}" data-i="${i}"><span><b>${name}</b>${on}</span><span>${kind}</span>${I('download','i i20')}</a></li>`).join('');
+$('#rgAlso').innerHTML=`Also: <a class="link" href="${RDL}raag-${RVER}.tar.gz">source code</a> (14.6 MB), <a class="link" href="https://github.com/taara-apps/raag/releases">older versions and checksums</a>.`;
+$('#rgSys').onclick=e=>{const a=e.target.closest('a');if(!a)return;const [,,,file,cmd]=RSYS[a.dataset.i];
+ $('#rgRun').hidden=false;$('#rgSysNote').textContent=`When ${file} has downloaded, open a terminal in your Downloads folder and run:`;$('#rgCmd').textContent=$('#rgCopy').dataset.copy=cmd(file);$('#rgRun').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'})};
 
 /* ---------- Din ---------- */
 $('#dnWatch').onclick=()=>{const v=$('#dnFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
