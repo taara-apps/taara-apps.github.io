@@ -17,7 +17,7 @@ Every colour comes from the Taara palette, defined as CSS variables at the top o
 | `raag/`, `apps/peti/`, `design/*.html` | Old addresses. Each now redirects to its section of the new site, so existing links keep working |
 | `assets/din/` | Pictures on the Din page: screenshots of the app and phone-sized windows, with made-up events |
 | `raag/images/` | Pictures on the Raag page: screenshots of the app, phone-sized windows, album covers (public-domain paintings) and the banner grain |
-| `assets/video/`, `assets/audio/` | The Din film (1080p, and a sharper copy, `din-film-hq.mp4`, for wide screens), the Raag film (1080p, and 4K for large or sharp screens) and the 1909 record that you can play on the Raag page. The recording and the art are in the public domain; the page lists every source |
+| `assets/video/`, `assets/audio/` | The Din film (1080p, and a sharper copy, `din-film-hq.mp4`, for wide screens), the Raag film (1080p, and a sharper copy, `raag-film-hq.mp4`, for wide screens) and the 1909 record that you can play on the Raag page. The recording and the art are in the public domain, and the laptop in the Raag film is a CC BY 4.0 model from Framework; the page lists every source |
 | `design/files/` | Token files to download (`tokens.json`, GTK CSS, Slint) |
 | `assets/fonts/` | Lexend and JetBrains Mono (SIL Open Font License). The site loads its fonts from here and makes no calls to other servers |
 | `taara-brand/` | The brand kit: logos, icon rules and tokens |
