@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Download Din</title>
-  <meta name="description" content="Download Din 1.0 for Linux as a Flatpak, build it yourself, and see what's new.">
+  <meta name="description" content="Download Din for Linux as an RPM, a deb, a Flatpak or an AppImage, and see what's new.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f1f3f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -109,7 +109,7 @@
   <main id="main">
     <header class="page-head">
       <div class="wrap narrow">
-        <span class="eyebrow">Version 2.0.1</span>
+        <span class="eyebrow">Version 2.1.0</span>
         <h1>Download Din</h1>
         <p>For Fedora, Ubuntu, Debian and any other Linux. Din is free, and always will be.</p>
         <div class="actions left" hidden data-repo-only>
@@ -117,9 +117,9 @@
           <a class="button" data-repo-link href="#"><svg class="icon" aria-hidden="true"><use href="#code"/></svg> Source Code</a>
         </div>
         <ul class="requirements">
-          <li><b>Linux</b><span>Made for GNOME; works on other desktops too.</span></li>
-          <li><b>GNOME's calendar service</b><span>To show Din's calendars in GNOME Calendar. Comes with GNOME, and with the RPM.</span></li>
-          <li><b>5 to 15 MB</b><span>Plus the GNOME libraries it shares with other apps, which come by themselves.</span></li>
+          <li><b>Linux</b><span>Made for GNOME; works on KDE Plasma, Xfce and other desktops too.</span></li>
+          <li><b>GNOME's calendar service</b><span>To show Din's calendars in GNOME Calendar. Also for calendars from a link. Comes with GNOME and with the RPM; on KDE, the deb leaves it out so your wallet stays as it is.</span></li>
+          <li><b>5 to 16 MB</b><span>Plus the GNOME libraries it shares with other apps, which come by themselves. The AppImage has them inside: 73 MB.</span></li>
         </ul>
       </div>
     </header>
@@ -132,54 +132,57 @@
           <li>
             <div>
               <h3>Fedora 43 or later</h3>
-              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.0.1/din-2.0.1-x86_64.rpm"><code>din-2.0.1-x86_64.rpm</code></a>, then run this in your Downloads folder:</p>
-              <pre><code>sudo dnf install ./din-2.0.1-x86_64.rpm</code></pre>
+              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.1.0/taara-din-2.1.0-x86_64.rpm"><code>taara-din-2.1.0-x86_64.rpm</code></a>, then run this in your Downloads folder:</p>
+              <pre><code>sudo dnf install ./taara-din-2.1.0-x86_64.rpm</code></pre>
             </div>
           </li>
           <li>
             <div>
-              <h3>Ubuntu and Debian</h3>
-              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.0.1/din-2.0.1.flatpak"><code>din-2.0.1.flatpak</code></a>, then run this in your Downloads folder:</p>
-              <pre><code>sudo apt install flatpak
-flatpak install --user ./din-2.0.1.flatpak</code></pre>
-              <p>Restart the computer, and Din is among your apps.</p>
+              <h3>Ubuntu 26.04, Debian 13, or later</h3>
+              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.1.0/taara-din-2.1.0-x86_64.deb"><code>taara-din-2.1.0-x86_64.deb</code></a>, then run this in your Downloads folder:</p>
+              <pre><code>sudo apt install ./taara-din-2.1.0-x86_64.deb</code></pre>
             </div>
           </li>
           <li>
             <div>
               <h3>Any other Linux, or an older one</h3>
-              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.0.1/din-2.0.1.flatpak"><code>din-2.0.1.flatpak</code></a>, then run this in your Downloads folder:</p>
-              <pre><code>flatpak install --user ./din-2.0.1.flatpak</code></pre>
+              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.1.0/din-2.1.0.flatpak"><code>din-2.1.0.flatpak</code></a>, then run this in your Downloads folder:</p>
+              <pre><code>flatpak install --user ./din-2.1.0.flatpak</code></pre>
+              <p>Ubuntu and Debian don't come with Flatpak. Run <code>sudo apt install flatpak</code> first (on Arch, <code>sudo pacman -S flatpak</code>), and restart the computer once Din is installed, so it shows among your apps.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Nothing to install: the AppImage</h3>
+              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.1.0/din-2.1.0-x86_64.AppImage"><code>din-2.1.0-x86_64.AppImage</code></a>. In Files, right-click it, choose <b>Properties</b>, and turn on <b>Executable as Program</b>. Then double-click it. Keep the file where it is: it is Din.</p>
+              <p>Nothing opens? Then your system lacks FUSE, which most have. Install it with <code>sudo apt install fuse3</code>, <code>sudo dnf install fuse3</code> or <code>sudo pacman -S fuse3</code>.</p>
             </div>
           </li>
         </ul>
-        <p>Then find Din among your apps. New here? The <a href="guide.html#getting-started">User Guide</a> shows you around. The <a href="https://github.com/taara-apps/din/releases/tag/v2.0.1">release page</a> has the checksums.</p>
+        <p>Then find Din among your apps. New here? The <a href="guide.html#getting-started">User Guide</a> shows you around. The <a href="https://github.com/taara-apps/din/releases/tag/v2.1.0">release page</a> has the checksums.</p>
         <p>The first time, Flatpak also downloads GNOME's runtime, which other GNOME apps share. If it asks to add Flathub for that, say yes.</p>
         <div class="callout">
           <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
           <p>Another system, and no Flatpak yet? Flathub has <a href="https://flathub.org/setup">instructions for every distribution</a>.</p>
         </div>
 
-        <h3 id="deb">Installed the deb?</h3>
-        <p>We took the deb away. Ubuntu has another app called <code>din</code>, a synthesizer, and a system update can put it in Din's place. The next version brings a deb with a new name. Until then, use the Flatpak:</p>
-        <ul>
-          <li>If Din still opens, choose <b>Export Events…</b> in it first.</li>
-          <li>If it's gone, your calendars are still there, as .ics files in <code>~/.local/share/din/calendars</code>. The folder is hidden: press <kbd>Ctrl</kbd> <kbd>H</kbd> in Files to see it.</li>
-          <li>Run <code>sudo apt remove din</code>, install the Flatpak, and choose <b>Import From File…</b> in it. Online accounts need signing in again.</li>
-        </ul>
-
         <h3 id="update">Update</h3>
-        <p>Download the new file and install it the same way. Your events and settings stay as they are.</p>
+        <p>Download the new file and install it the same way. Your events and settings stay as they are. Coming from Din 2.0 with the RPM or deb? Open Din once afterwards, so <b>Start at Login</b> works again, and change a Quick Add shortcut to <code>taara-din --quick-add</code>.</p>
+
+        <div class="callout">
+          <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
+          <p id="deb">Do you have the deb of Din 2.0? Run <code>sudo apt remove din</code> before you install this one, also if Din is gone. Ubuntu and Debian have another program called <code>din</code>, a synthesizer, and an update of the system may have put it in Din's place. That's why the package is called <code>taara-din</code> now. Your calendars are still there, and the new Din opens with them.</p>
+        </div>
 
         <h3 id="uninstall">Uninstall</h3>
-        <p>Remove Din in your software app, or run the line for your file:</p>
-        <pre><code>sudo dnf remove din
-sudo apt remove din
+        <p>Remove Din in your software app, or run the line for your file. For the AppImage, turn off <b>Start at Login</b> in Din, then delete the file.</p>
+        <pre><code>sudo dnf remove taara-din
+sudo apt remove taara-din
 flatpak uninstall io.github.taara_apps.Din</code></pre>
-        <p>Your calendars and settings stay on the computer for when you install Din again: in <code>~/.var/app/io.github.taara_apps.Din</code> for the Flatpak, and in <code>~/.local/share/din</code> for the RPM and deb. Deleting that folder, or adding <code>--delete-data</code> to the Flatpak's line, deletes <b>every event in the calendars Din keeps on this computer</b>: choose <b>Export Events…</b> in Din first. Events in online accounts stay in the account.</p>
+        <p>Your calendars and settings stay on the computer for when you install Din again: in <code>~/.var/app/io.github.taara_apps.Din</code> for the Flatpak, and in <code>~/.local/share/din</code> for the RPM, deb and AppImage. Deleting that folder, or adding <code>--delete-data</code> to the Flatpak's line, deletes <b>every event in the calendars Din keeps on this computer</b>: choose <b>Export Events…</b> in Din first. Events in online accounts stay in the account.</p>
 
         <h3 id="switch">Changing from one kind to another</h3>
-        <p>The Flatpak keeps its calendars apart from the RPM and deb. To take them with you, choose <b>Export Events…</b> in the one you have, and <b>Import From File…</b> in the new one, before you uninstall.</p>
+        <p>The Flatpak keeps its calendars apart from the RPM, deb and AppImage, which share theirs. To take them with you, choose <b>Export Events…</b> in the one you have, and <b>Import From File…</b> in the new one, before you uninstall.</p>
       </section>
 
       <section class="dl-section" id="build" aria-labelledby="build-title">
@@ -218,25 +221,44 @@ meson install -C build</code></pre>
           </details>
           <details>
             <summary>My calendars don't show up <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>The calendars on your computer are in Din's folder (<code>~/.var/app/io.github.taara_apps.Din/data/din/calendars/</code> in the Flatpak, <code>~/.local/share/din/calendars/</code> otherwise); the first time it starts, Din moves over the ones GNOME had. Add iCloud, Nextcloud and other servers in <b>Preferences → Accounts</b>, and Google or Microsoft 365 in GNOME's <b>Settings → Online Accounts</b>. Then check that the calendars are shown in <b>Preferences → Calendars</b>.</p></div>
+            <div><p>The calendars on your computer are in Din's folder (<code>~/.var/app/io.github.taara_apps.Din/data/din/calendars/</code> in the Flatpak, <code>~/.local/share/din/calendars/</code> otherwise); the first time it starts, Din moves over the ones GNOME had. Add iCloud, Nextcloud and other servers in <b>Preferences → Accounts</b>, and Google or Microsoft 365 in GNOME's <b>Settings → Online Accounts</b>. On other desktops, Din can't sign in to those two yet. Then check that the calendars are shown in <b>Preferences → Calendars</b>.</p></div>
           </details>
           <details>
             <summary>Reminders don't come when Din is closed <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>In Preferences, under Notifications, turn on <b>Show in GNOME Calendar</b> if you use GNOME. On other desktops, turn on <b>Keep Reminding Me</b> and <b>Start at Login</b>.</p></div>
+            <div><p>If you use GNOME, turn on <b>Show in GNOME Calendar</b> in <b>Preferences → Advanced</b>. On other desktops, turn on <b>Keep Reminding Me</b> and <b>Start at Login</b> in <b>Preferences → Notifications</b>.</p></div>
           </details>
           <details>
             <summary>There's no weather under the dates <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>In <b>Preferences → Weather and Places</b>, set your place, and check that <b>Look up places and weather online</b> and <b>Show weather</b> are on. The forecast covers about the next two weeks.</p></div>
+            <div><p>In <b>Preferences → Online Extras</b>, set your place, and check that <b>Look Up Places and Weather Online</b> and <b>Show Weather</b> are on. The forecast covers about the next two weeks.</p></div>
           </details>
           <details>
             <summary>My events don't appear in the Activities search <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
-            <div><p>GNOME Shell looks for search providers when you log in, so log out and back in once after installing Din.</p></div>
+            <div><p>With the Flatpak, turn on Din in GNOME's <b>Settings → Search</b>. With the RPM or deb, log out and back in once after installing Din. The AppImage can't show events there.</p></div>
           </details>
         </div>
       </section>
 
       <section class="dl-section" id="release-notes" aria-labelledby="notes-title">
         <h2 id="notes-title">What's new</h2>
+        <article class="release">
+          <header>
+            <h3>Din 2.1</h3>
+            <time datetime="2026-12-26">December 26, 2026</time>
+          </header>
+          <p>Din is quicker, harder to lose a change in, and comes as an AppImage too, for Linux systems the other files are too new for.</p>
+          <ul>
+            <li>Add an event from any app: a small Quick Add window, opened with a keyboard shortcut of your own.</li>
+            <li>Changes show as soon as you make them. Preferences open in under half the time, and search results come sooner.</li>
+            <li>A change that couldn't be saved can be tried again, and Undo leaves alone what was changed somewhere else since.</li>
+            <li>Moving or dragging an event never loses it, also when the connection breaks off.</li>
+            <li>Swipe sideways on a touchpad or touchscreen to go to the next or previous days.</li>
+            <li>Tasks can show at the time they're due, in the day and week views.</li>
+            <li>Five looks for the app icon, and Din can call itself Calendar.</li>
+            <li>Preferences are sorted anew, with an Advanced page.</li>
+            <li>French is complete.</li>
+            <li>The RPM and the deb are now called taara-din, as Debian and Ubuntu have another program called din. The command is taara-din as well.</li>
+          </ul>
+        </article>
         <article class="release">
           <header>
             <h3>Din 2.0</h3>

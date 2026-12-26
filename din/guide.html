@@ -167,7 +167,7 @@
           <ul>
             <li><b>Day</b> and <b>Week</b> show the hours, with all-day events in a row at the top. The week can show 7, 4 or 3 days, and can leave out weekends.</li>
             <li><b>Month</b> shows the whole month; events spanning several days stretch across them. When a day has more than fits, its last line says <b>+3 more</b>: click it to see them all. In a narrow window each event is a dot, and the selected day's events are listed under the month.</li>
-            <li><b>Year</b> (turn it on under <b>Preferences → General</b>) shows twelve months, with a dot in each event's color under the busy days. Double-click a day to open it.</li>
+            <li><b>Year</b> (turn it on under <b>Preferences → Views and Time</b>) shows twelve months, with a dot in each event's color under the busy days. Double-click a day to open it.</li>
             <li><b>Agenda</b> lists the coming days' events and the tasks due each day.</li>
           </ul>
           <figure>
@@ -180,7 +180,7 @@
           </figure>
           <h3 id="moving-around">Moving around</h3>
           <ul>
-            <li><kbd>Alt</kbd> <kbd>←</kbd> and <kbd>Alt</kbd> <kbd>→</kbd> go to the previous or next day, week, month or year. <kbd>Ctrl</kbd> <kbd>T</kbd> goes back to today, and <kbd>Ctrl</kbd> <kbd>G</kbd> to any date.</li>
+            <li><kbd>Alt</kbd> <kbd>←</kbd> and <kbd>Alt</kbd> <kbd>→</kbd> go to the previous or next day, week, month or year. On a touchpad, swipe sideways with two fingers. <kbd>Ctrl</kbd> <kbd>T</kbd> goes back to today, and <kbd>Ctrl</kbd> <kbd>G</kbd> to any date.</li>
             <li>Click a day in the sidebar's month calendar to go there.</li>
             <li>In the day and week views, zoom the hours in and out by pinching, by scrolling with <kbd>Ctrl</kbd> held, or with <kbd>Ctrl</kbd> <kbd>+</kbd> and <kbd>Ctrl</kbd> <kbd>−</kbd>. <kbd>Ctrl</kbd> <kbd>0</kbd> resets the zoom.</li>
           </ul>
@@ -208,6 +208,7 @@
             </table>
           </div>
           <p>As you type, each phrase Din understood is <b>underlined with dots</b>, and the date, time, repeat and place are highlighted too. What will be added shows below.</p>
+          <p>To add an event or a task from any app, make a shortcut in your system's keyboard settings that runs the command in <b>Preferences → Advanced</b>, under Quick Add from Any App. It opens a small window that closes when you press Enter; Shift+Enter keeps it open for the next one.</p>
           <p>Quick add understands English phrasing:</p>
           <ul>
             <li><b>Dates:</b> today, tomorrow, a weekday ("friday" is the coming one, "next friday" the one in next week), sep 30, 30 september, 9/30, the 1st, in 3 days, or several days: oct 3-7, this weekend.</li>
@@ -284,7 +285,9 @@
             <li><b>Drag it</b> to another time or day, or drag one of its round handles to make it longer or shorter.</li>
             <li><b>Hold another event</b> to add it to those you picked up, and hold it again to take it out.</li>
             <li><b>Hold an empty place</b> for the menu, with New Event and Paste.</li>
-            <li>Anywhere else, a finger scrolls, and two fingers zoom the hours.</li>
+            <li><b>Swipe sideways</b> to go to the next or previous day, week, month or year.</li>
+            <li>Anywhere else, a finger scrolls up and down, and two fingers zoom the hours.</li>
+            <li><b>In the Agenda,</b> tap an event to open it, and hold it for its menu.</li>
           </ul>
         </section>
 
@@ -315,7 +318,7 @@
 
         <section id="places">
           <h2>Places and weather</h2>
-          <p>Set your place in <b>Preferences → Weather and Places</b>. The forecast for about the next two weeks then shows under each date in the day, week and month views, with the day's high and low, in °C or °F as you prefer.</p>
+          <p>Set your place in <b>Preferences → Online Extras</b>. The forecast for about the next two weeks then shows under each date in the day, week and month views, with the day's high and low, in °C or °F as you prefer.</p>
           <p>Events with a location get the forecast for when they start. When the location is a business, such as a café, a shop, a museum or a pharmacy, the editor says what it found and whether it's open then. If it's closed, or closes before the event ends, a warning sign shows on the event.</p>
           <figure>
             <picture>
@@ -362,7 +365,7 @@
             <figcaption>Each result shows when, where and in which calendar.</figcaption>
           </figure>
           <p>Before you type, your last few searches are listed to use again, with <b>Clear Recent Searches</b> under them.</p>
-          <p>Your events also show up when you search in GNOME's Activities overview. This works right away.</p>
+          <p>Your events also show up when you search in GNOME's Activities overview. With the RPM or the deb, this works right away. With the Flatpak, first turn on Din in GNOME's <b>Settings → Search</b>. The AppImage can't do this.</p>
         </section>
 
         <section id="bottom-bar">
@@ -410,7 +413,7 @@
           <ul>
             <li>open a calendar's own page to rename it, change its color, show or hide it, export it or remove it (removing asks first, and offers to export);</li>
             <li>create a calendar on this computer;</li>
-            <li>subscribe to a calendar link (webcal or https .ics);</li>
+            <li>subscribe to a calendar link (webcal or https .ics), where GNOME's calendar service is installed;</li>
             <li><b>Add Public Holidays…</b> for your country or region, worked out on your computer, with no account needed.</li>
           </ul>
           <p>Events take their calendar's color, unless you pick one for an event. Birthdays from your contacts, holidays and subscriptions are read-only.</p>
@@ -419,7 +422,7 @@
           <ul>
             <li><b>iCloud</b> needs an app-specific password, made at account.apple.com under Sign-In and Security.</li>
             <li><b>Nextcloud</b> needs your server's address and an app password, made under Settings, then Security.</li>
-            <li><b>Google, Microsoft 365 and Exchange</b> accounts are added in GNOME Settings → Online Accounts, and show in Din too.</li>
+            <li><b>Google, Microsoft 365 and Exchange</b> accounts are added in GNOME Settings → Online Accounts, and show in Din too. On KDE and other desktops, Din can't sign in to these yet.</li>
           </ul>
           <p>Your changes show at once, also without a connection, and are sent when there is one. If an event was changed in two places, the server's version stays and yours goes to <b>Recently Deleted</b>. Accounts sync only while Din is open: every 15 minutes, after a change, and when you press <b>Sync Now</b>. Passwords are kept in your computer's password store, never in Din's files.</p>
           <p><b>Preferences → Accounts</b> also has <b>Bring Calendars Over…</b>, which copies calendars from the other apps on your computer. <b>Work Offline</b>, under Online Extras, turns off weather, places and looking for updates, and pauses syncing the accounts you added in Din.</p>
@@ -444,18 +447,17 @@
           <p>Preferences (<kbd>Ctrl</kbd> <kbd>,</kbd>) apply right away:</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th scope="col">Section</th><th scope="col">Settings</th></tr></thead>
+              <thead><tr><th scope="col">Page</th><th scope="col">Settings</th></tr></thead>
               <tbody>
-                <tr><td>Appearance</td><td>The system's style, light or dark, and a compact mode.</td></tr>
-                <tr><td>New Events</td><td>The calendar they go in, their length and reminders, and what dragging snaps to.</td></tr>
-                <tr><td>Calendar View</td><td>First day of the week; 7, 4 or 3 days in the week view; hiding weekends; tasks in the calendar; week numbers; the Year view; a second time zone; and Hijri, Hebrew or Chinese dates beside the usual ones.</td></tr>
+                <tr><td>General</td><td>The system's style, light or dark; a compact mode; the look of the app icon (not in the Flatpak yet); the view Din opens with; and for new events, the calendar they go in, their length and reminders, and what dragging snaps to.</td></tr>
+                <tr><td>Views and Time</td><td>First day of the week; 7, 4 or 3 days in the week view; hiding weekends; week numbers; tasks in the calendar, all day or at the time they're due; the Year view; Hijri, Hebrew or Chinese dates beside the usual ones; 12 or 24-hour times; time zones; and working hours, different for each day.</td></tr>
+                <tr><td>Calendars</td><td>Everything under <a href="#calendars">Managing Calendars</a>.</td></tr>
                 <tr><td>Accounts</td><td>Your calendar servers, how often they sync, and syncing on mobile data.</td></tr>
-                <tr><td>Weather and Places</td><td>Looking things up online, showing the weather, your place, and °C or °F.</td></tr>
-                <tr><td>Working Hours</td><td>Different ones for each day, and whether to shade the time outside them in the day and week views.</td></tr>
-                <tr><td>Notifications</td><td>A switch for each kind, how long Snooze waits, and missed reminders.</td></tr>
-                <tr><td>While Din Is Closed</td><td>Keep reminding, and start at login.</td></tr>
+                <tr><td>Notifications</td><td>A switch for each kind, how long Snooze waits, missed reminders, and reminders while Din is closed.</td></tr>
                 <tr><td>Bottom Bar</td><td>Showing the bar, and what's in it.</td></tr>
-                <tr><td>Calendars</td><td>Everything under <a href="#calendars">Managing calendars</a>.</td></tr>
+                <tr><td>Online Extras</td><td>Looking up places and weather online, your place, °C or °F, and checking for updates. Work Offline turns all of it off.</td></tr>
+                <tr><td>Data and Backups</td><td>The folder with your calendars, the daily backup, and Recently Deleted.</td></tr>
+                <tr><td>Advanced</td><td>Calling the app Calendar instead of Din in its window, the command for quick add from any app, and showing your calendars in GNOME Calendar and your events in the system's search.</td></tr>
               </tbody>
             </table>
           </div>
