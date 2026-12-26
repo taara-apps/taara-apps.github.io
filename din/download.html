@@ -118,7 +118,7 @@
         </div>
         <ul class="requirements">
           <li><b>Linux</b><span>Made for GNOME; works on other desktops too.</span></li>
-          <li><b>GNOME's calendar service</b><span>To show Din's calendars in GNOME Calendar. Comes with GNOME, and with the RPM and deb.</span></li>
+          <li><b>GNOME's calendar service</b><span>To show Din's calendars in GNOME Calendar. Comes with GNOME, and with the RPM.</span></li>
           <li><b>5 to 15 MB</b><span>Plus the GNOME libraries it shares with other apps, which come by themselves.</span></li>
         </ul>
       </div>
@@ -138,9 +138,11 @@
           </li>
           <li>
             <div>
-              <h3>Ubuntu 26.04, Debian 13, or later</h3>
-              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.0.1/din-2.0.1-x86_64.deb"><code>din-2.0.1-x86_64.deb</code></a>, then run this in your Downloads folder:</p>
-              <pre><code>sudo apt install ./din-2.0.1-x86_64.deb</code></pre>
+              <h3>Ubuntu and Debian</h3>
+              <p>Get <a href="https://github.com/taara-apps/din/releases/download/v2.0.1/din-2.0.1.flatpak"><code>din-2.0.1.flatpak</code></a>, then run this in your Downloads folder:</p>
+              <pre><code>sudo apt install flatpak
+flatpak install --user ./din-2.0.1.flatpak</code></pre>
+              <p>Restart the computer, and Din is among your apps.</p>
             </div>
           </li>
           <li>
@@ -157,6 +159,14 @@
           <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
           <p>Another system, and no Flatpak yet? Flathub has <a href="https://flathub.org/setup">instructions for every distribution</a>.</p>
         </div>
+
+        <h3 id="deb">Installed the deb?</h3>
+        <p>We took the deb away. Ubuntu has another app called <code>din</code>, a synthesizer, and a system update can put it in Din's place. The next version brings a deb with a new name. Until then, use the Flatpak:</p>
+        <ul>
+          <li>If Din still opens, choose <b>Export Events…</b> in it first.</li>
+          <li>If it's gone, your calendars are still there, as .ics files in <code>~/.local/share/din/calendars</code>. The folder is hidden: press <kbd>Ctrl</kbd> <kbd>H</kbd> in Files to see it.</li>
+          <li>Run <code>sudo apt remove din</code>, install the Flatpak, and choose <b>Import From File…</b> in it. Online accounts need signing in again.</li>
+        </ul>
 
         <h3 id="update">Update</h3>
         <p>Download the new file and install it the same way. Your events and settings stay as they are.</p>
@@ -243,7 +253,7 @@ meson install -C build</code></pre>
             <li><b>More about your days:</b> tasks with steps and reminders, working hours, holidays of 250 countries, and Hijri, Hebrew or Chinese dates beside the usual ones.</li>
             <li><b>Quick Add understands more,</b> and marks what it understood as you type.</li>
             <li><b>On touchscreens,</b> tap an event to pick it up, and hold another to bring it along.</li>
-            <li><b>An RPM and a deb</b> beside the Flatpak, for Fedora, Ubuntu and Debian.</li>
+            <li><b>An RPM</b> beside the Flatpak, for Fedora.</li>
             <li><b>The Flatpak has its translations again.</b> French was missing from 1.0.0.</li>
           </ul>
         </article>

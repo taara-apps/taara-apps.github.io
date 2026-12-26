@@ -1375,7 +1375,7 @@ $('#rgAlso').innerHTML=`Also: <a class="link" href="${RDL}raag-${RVER}.tar.gz">s
 const DVER='2.0.1';
 picks('dn',[
  ['Fedora','Fedora 43 or later','RPM, 6.2 MB',`din-${DVER}-x86_64.rpm`,f=>`sudo dnf install ./${f}`],
- ['Ubuntu, Debian','Ubuntu 26.04, Debian 13, or later','deb, 5.3 MB',`din-${DVER}-x86_64.deb`,f=>`sudo apt install ./${f}`],
+ ['Ubuntu, Debian','Any version, then restart the computer','Flatpak, 15.4 MB',`din-${DVER}.flatpak`,f=>`sudo apt install flatpak\nflatpak install --user ./${f}`],
  ['Any Linux','Other systems, and older versions','Flatpak, 15.4 MB',`din-${DVER}.flatpak`,f=>`flatpak install --user ./${f}`]],`https://github.com/taara-apps/din/releases/download/v${DVER}/`);
 $('#dnWatch').onclick=()=>{const v=$('#dnFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
 {let v='month',m='light';const alt={day:'One day, hour by hour',week:'A week, with all-day events on top',month:'A month of sample events',agenda:'A list of what’s next'},draw=()=>{const i=$('#dnShot');i.src=`assets/din/${v}-${m}.webp`;i.alt=`${alt[v]}, ${m} style`};
