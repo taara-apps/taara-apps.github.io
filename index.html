@@ -961,7 +961,7 @@ a.cat:hover{box-shadow:var(--sh2)}
 
     <section class="rg-two rv" id="d-private">
       <div><h2 class="rg-big">No account.<br>No tracking.<br>Just your days.</h2><p>Your calendars are plain files on your computer. Din only goes online for what you add or turn on.</p></div>
-      <dl class="card rg-net"><div><dt>Online calendars</dt><dd>iCloud, Nextcloud and other calendar servers you add in Din, Google and Microsoft 365 from GNOME’s settings, and calendar links you subscribe to.</dd></div><div><dt>Places and weather</dt><dd>Addresses and opening hours from OpenStreetMap, forecasts from Open-Meteo. Off until you turn it on.</dd></div><div><dt>Update checks</dt><dd>Asks GitHub for the newest version, when you press the button, or once a day if you like. Never installs on its own.</dd></div></dl>
+      <dl class="card rg-net"><div><dt>Online calendars</dt><dd>iCloud, Nextcloud and other calendar servers you add in Din, Google and Microsoft 365 from GNOME’s settings, and calendar links you subscribe to.</dd></div><div><dt>Places and weather</dt><dd>Addresses and opening hours from OpenStreetMap, forecasts from Open-Meteo. Off until you turn it on.</dd></div><div><dt>Update checks</dt><dd>Asks GitHub for the newest version, when you press the button, or once a day if you like. Installs it only when you say so.</dd></div></dl>
     </section>
 
     <section class="rg-g rg-get rg-two rv" data-tone="dawn" id="d-install">
@@ -1376,7 +1376,7 @@ const DVER='2.1.1';
 picks('dn',[
  ['Fedora','Fedora 43 or later','RPM, 6.2 MB',`taara-din-${DVER}-x86_64.rpm`,f=>`sudo dnf install ./${f}`],
  ['Ubuntu, Debian','Ubuntu 26.04, Debian 13, or later','deb, 5.4 MB',`taara-din-${DVER}-x86_64.deb`,f=>`sudo apt install ./${f}`],
- ['Any Linux','Other systems, and older versions','Flatpak, 16.1 MB',`din-${DVER}.flatpak`,f=>`flatpak install --user ./${f}`],
+ ['Any Linux','Other systems, and older versions','Flatpak, 16.2 MB',`din-${DVER}.flatpak`,f=>`flatpak install --user ./${f}`],
  ['Nothing to install','One file that runs on most systems','AppImage, 73.1 MB',`din-${DVER}-x86_64.AppImage`,f=>`chmod +x ./${f}\n./${f}`]],`https://github.com/taara-apps/din/releases/download/v${DVER}/`);
 $('#dnWatch').onclick=()=>{const v=$('#dnFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
 {let v='month',m='light';const alt={day:'One day, hour by hour',week:'A week, with all-day events on top',month:'A month of sample events',agenda:'A list of what’s next'},draw=()=>{const i=$('#dnShot');i.src=`assets/din/${v}-${m}.webp`;i.alt=`${alt[v]}, ${m} style`};

@@ -167,7 +167,13 @@
         </div>
 
         <h3 id="update">Update</h3>
-        <p>Quit Din with <kbd>Ctrl</kbd>+<kbd>Q</kbd>, or the old version stays open. Then download the new file and install it the same way. Your events and settings stay as they are. Coming from Din 2.0 with the RPM or deb? Open Din once afterwards, so <b>Start at Login</b> works again, and change a Quick Add shortcut to <code>taara-din --quick-add</code>.</p>
+        <p>Choose <b>Check for Updates…</b> in Din's main menu, then <b>Download and Install</b>. Din downloads the new version, checks it, installs it and offers to restart. Your events and settings stay as they are.</p>
+        <ul>
+          <li><b>RPM and deb:</b> your system asks for your password, in its own window, because Din is installed for the whole computer. Din never sees it, and if you cancel, nothing changes.</li>
+          <li><b>AppImage:</b> no password. The new file takes the old one's place.</li>
+          <li><b>Flatpak:</b> Din shows you the steps.</li>
+        </ul>
+        <p>This works from Din 2.1.1 on. For an older Din, or to do it by hand: quit Din with <kbd>Ctrl</kbd>+<kbd>Q</kbd>, or the old version stays open, then download the new file and install it the same way. Coming from Din 2.0 with the RPM or deb? Open Din once afterwards, so <b>Start at Login</b> works again, and change a Quick Add shortcut to <code>taara-din --quick-add</code>.</p>
 
         <div class="callout">
           <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
@@ -245,8 +251,9 @@ meson install -C build</code></pre>
             <h3>Din 2.1.1</h3>
             <time datetime="2026-12-26">December 26, 2026</time>
           </header>
-          <p>Updating Din is smoother, and narrow windows show everything.</p>
+          <p>Din updates itself now, and narrow windows show everything.</p>
           <ul>
+            <li><b>Din updates itself:</b> choose <b>Check for Updates…</b> in the main menu, then <b>Download and Install</b>. The RPM and deb ask for your password, in your system's own window, and Din says why first. The AppImage doesn't need one, and the Flatpak shows you the steps.</li>
             <li>If Din is open while it's being updated, it tells you, with a button to quit, so that the new version opens next. An AppImage of a newer Din takes the place of an older one that's open.</li>
             <li>In a narrow window, no view runs past the edge anymore once the agenda has been open.</li>
             <li>Trying out app icons is easier on the desktop: it loads its icons again once, when you've chosen.</li>
