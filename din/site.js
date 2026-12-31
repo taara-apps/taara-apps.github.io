@@ -242,6 +242,12 @@ function startDemo(demo) {
     return p;
   }
 
+  function describeReminder(ev) {
+    const [n, unit] = ev.reminder % 60 || !ev.reminder ? [ev.reminder, "minute"]
+      : ev.reminder % 1440 ? [ev.reminder / 60, "hour"] : [ev.reminder / 1440, "day"];
+    return `Reminder ${n} ${unit}${n === 1 ? "" : "s"} before`;
+  }
+
   let current = null;
   function update() {
     current = parse(input.value, new Date());
@@ -254,6 +260,7 @@ function startDemo(demo) {
     preview.append(row("", current.title, "qa-title"), row("clock", describeWhen(current)));
     if (current.location) preview.append(row("pin", current.location));
     if (current.freq !== "none") preview.append(row("repeat", describeRepeat(current)));
+    if (current.reminder !== null) preview.append(row("", describeReminder(current)));
   }
 
   function addEvent() {

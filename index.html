@@ -965,7 +965,7 @@ a.cat:hover{box-shadow:var(--sh2)}
     </section>
 
     <section class="rg-g rg-get rg-two rv" data-tone="dawn" id="d-install">
-      <div><img src="assets/din/icon.svg" width="84" height="84" alt=""><h2>Get Din</h2><p>Choose the file for your system. This is version 2.1.1, for 64-bit Intel and AMD computers. The <a class="link" href="din/guide.html">guide</a> tells you the rest.</p></div>
+      <div><img src="assets/din/icon.svg" width="84" height="84" alt=""><h2>Get Din</h2><p>Choose the file for your system. This is version 2.2.0, for 64-bit Intel and AMD computers. The <a class="link" href="din/guide.html">guide</a> tells you the rest.</p></div>
       <div class="rg-in">
         <ul class="rg-dls" id="dnSys" aria-label="Downloads"></ul>
         <div id="dnRun" role="status" hidden><p class="rg-note" id="dnSysNote"></p><div class="rg-code"><code id="dnCmd"></code><button type="button" class="copy" id="dnCopy"><svg class="i"><use href="#i-copy"/></svg>Copy</button></div></div>
@@ -1149,7 +1149,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- data ---------- */
 const APPS=[
  {id:'raag',name:'Raag',tag:'Play your music',desc:'A player for the music on your computer, with lyrics in time, mixes that learn, and Punjabi and Hindi in Latin letters.',status:'out',kind:'linux',plats:['Linux'],ver:'v0.4.2'},
- {id:'din',name:'Din',tag:'Plan your days',desc:'A calendar that joins the ones you already have, on this computer or in Google, Microsoft 365, Nextcloud and iCloud.',status:'out',kind:'linux',plats:['Linux'],ver:'v2.1'},
+ {id:'din',name:'Din',tag:'Plan your days',desc:'A calendar that joins the ones you already have, on this computer or in Google, Microsoft 365, Nextcloud and iCloud.',status:'out',kind:'linux',plats:['Linux'],ver:'v2.2'},
  {id:'peti',name:'Peti',tag:'Small tools in your browser',desc:'More than a hundred little tools for PDFs, images, text, time and numbers. Your files stay on your device.',status:'out',kind:'web',plats:['Web'],ver:'v1.2'},
  {id:'yaad',name:'Yaad',tag:'Keep your photos close',desc:'A quiet home for your photos, coming later in the family.',status:'planned',kind:'linux',word:'याद',mean:'Yaad is Hindi and Urdu for memory.'},
  {id:'panna',name:'Panna',tag:'Write, sketch and plan',desc:'Words, sketches and small tables together on one page.',status:'planned',kind:'linux',word:'पन्ना',mean:'Panna is Hindi and Urdu for page.'},
@@ -1372,12 +1372,12 @@ $('#rgAlso').innerHTML=`Also: <a class="link" href="${RDL}raag-${RVER}.tar.gz">s
 
 /* ---------- Din ---------- */
 /* a new release changes DVER and the sizes here, and the version in the page */
-const DVER='2.1.1';
+const DVER='2.2.0';
 picks('dn',[
- ['Fedora','Fedora 43 or later','RPM, 6.2 MB',`taara-din-${DVER}-x86_64.rpm`,f=>`sudo dnf install ./${f}`],
+ ['Fedora','Fedora 43 or later','RPM, 6.3 MB',`taara-din-${DVER}-x86_64.rpm`,f=>`sudo dnf install ./${f}`],
  ['Ubuntu, Debian','Ubuntu 26.04, Debian 13, or later','deb, 5.4 MB',`taara-din-${DVER}-x86_64.deb`,f=>`sudo apt install ./${f}`],
  ['Any Linux','Other systems, and older versions','Flatpak, 16.2 MB',`din-${DVER}.flatpak`,f=>`flatpak install --user ./${f}`],
- ['Nothing to install','One file that runs on most systems','AppImage, 73.1 MB',`din-${DVER}-x86_64.AppImage`,f=>`chmod +x ./${f}\n./${f}`]],`https://github.com/taara-apps/din/releases/download/v${DVER}/`);
+ ['Nothing to install','One file that runs on most systems','AppImage, 73.2 MB',`din-${DVER}-x86_64.AppImage`,f=>`chmod +x ./${f}\n./${f}`]],`https://github.com/taara-apps/din/releases/download/v${DVER}/`);
 $('#dnWatch').onclick=()=>{const v=$('#dnFilm');v.scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});v.play().catch(()=>{});v.focus({preventScroll:true})};
 {let v='month',m='light';const alt={day:'One day, hour by hour',week:'A week, with all-day events on top',month:'A month of sample events',agenda:'A list of what’s next'},draw=()=>{const i=$('#dnShot');i.src=`assets/din/${v}-${m}.webp`;i.alt=`${alt[v]}, ${m} style`};
  choose($('#dnViews'),[['day','Day'],['week','Week'],['month','Month'],['agenda','Agenda']],v,x=>{v=x;draw()});choose($('#dnStyle'),[['light','Light'],['dark','Dark']],m,x=>{m=x;draw()});draw()}
